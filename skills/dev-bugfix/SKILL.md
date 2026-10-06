@@ -17,7 +17,7 @@ win over this file (naming: see pm-evolve (howls-pm) references/constitution.md)
 
 - `batch <bug-NN>`: the PM forwards a tester bug batch after the dev tasks are done.
 - `diagnose`: an error, stack trace, failing screenshot, regression or failed build outside a batch; diagnosis
-  only, then the fix goes through `batch`-style steps 3–5 once the user or PM says go.
+  only, then the fix goes through `batch`-style steps 3–6 once the user or PM says go.
 - Not for: a feature, a refactor, a review, or a bug whose reproducing test already exists — that goes straight
   to `dev-implement red` (`strict`).
 
@@ -42,8 +42,10 @@ win over this file (naming: see pm-evolve (howls-pm) references/constitution.md)
    ([references/diagnose.md](references/diagnose.md)).
 3. Regression unit test first, `strict` cycle of `dev-implement`: `RED` for the stated reason → minimal fix →
    `GREEN`. A mechanism no unit test can reach (pure layout, browser-only) → `runtime-only: <why>`.
-4. After the last fix: the full unit suite once and the coverage gate of `dev-implement` on the changed files.
-5. Write `fix-NN.md`: one row per fixed bug, Status `fixed`; everything else under `## Not fixed` with the reason.
+4. Sweep: per fixed mechanism, run the matched case's Sweep command (`pm-case-study`), else one grep for the
+   faulty pattern; same-mechanism hits are fixed in this batch or listed under `## Not fixed` as `sweep: <path>`.
+5. After the last fix: the full unit suite once and the coverage gate of `dev-implement` on the changed files.
+6. Write `fix-NN.md`: one row per fixed bug, Status `fixed`; everything else under `## Not fixed` with the reason.
    Report to the PM, who hands it to `tester-run retest fix-NN`.
 
 ## References to load
@@ -81,6 +83,7 @@ win over this file (naming: see pm-evolve (howls-pm) references/constitution.md)
 
 - `fix-NN.md` written: fixed N · not fixed N (one sub-bullet each with the reason).
 - Per fixed row: `Testcase_ID` · root cause · regression test.
+- `SWEEP:` hits fixed N · listed N.
 - Suite `<cmd>` exit 0 · `COVERAGE:` line.
 - Next: PM → `tester-run retest fix-NN` (howls-tester); `Not fixed` items to the PM.
 

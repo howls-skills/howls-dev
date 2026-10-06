@@ -16,6 +16,9 @@ graded against them. `review` section B cites it; `ba-design` owns layering and 
 - Unknown role, group or membership type → deny (default deny) → `block` if it grants.
 - Object-level authorization on **every** endpoint that takes an id, including export, batch, attachment and
   download → `block`.
+- Scope fails closed: a resolver returning `null`/empty for "unrestricted" read as `if (scope) where.x = scope`
+  silently drops the filter (`if (x) where.<scope_field> = x` with no `else`) → `block`. Fix: an explicit
+  `ALL | <unit>` result the caller must branch on, or deny when scope is missing.
 - Scope is applied inside the list/count/detail/export query, not by loading broadly and filtering in memory →
   `block`.
 - A record outside the caller's scope answers `404`, not `403`, so existence does not leak → `should`.

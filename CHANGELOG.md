@@ -2,6 +2,15 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [2.1.0] - 2026-10-07
+
+### Added
+
+- `dev-bugfix`: thêm bước Sweep sau khi sửa. Chạy lệnh Sweep của case khớp (`pm-case-study`), không có thì grep mẫu lỗi. Chỗ dính cùng cơ chế được sửa luôn trong batch, hoặc ghi `sweep: <path>` dưới `## Not fixed`. `fix-NN.md` có dòng `SWEEP:`.
+- `dev-review` security §1: biến scope `null`/rỗng làm mất bộ lọc (`if (scope) where.x = scope`, không có `else`) bị chấm `block`, scope phải fail-closed.
+- `dev-review` D: màn hình gắn dữ liệu cứng/rỗng (`data={[]}`) hoặc form không có submit handler bị chấm `block`.
+- `dev-review` G: bảng/cột mới không code nào đọc ghi (zombie schema), hoặc field form/DTO bị rơi khi `create`/`update`, bị chấm `should`.
+
 ## [2.0.0] - 2026-10-07
 
 ### Changed

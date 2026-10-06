@@ -70,6 +70,8 @@ Rules owned by `dev-implement`; this section only grades:
 
 - Business rule or query in the transport layer (handler/controller/component) → `should`
   (layering: `ba-design`).
+- UI wired to hard-coded or empty data (`data={[]}`, stub arrays) or a form with no submit handler in a
+  handed-over screen → `block`. Fix: bind it to the service layer, or report it unfinished.
 - UI calling the API directly instead of through the project's service/client layer → `should`.
 - Client-side filter/sort/pagination over a dataset that can grow → `block`.
 - N+1 queries, unbounded loops over remote calls → `should`.
@@ -109,6 +111,8 @@ Rules owned by `dev-implement`; this section only grades:
 
 - Destructive or non-reversible migration without an ADR → `block`.
 - An already-applied migration edited, reordered or removed → `block` (migrations are append-only).
+- New table or column that no code in the diff reads or writes (zombie schema), or a form/DTO field absent from
+  the persisted `create`/`update` data (silent drop) → `should`.
 - Missing index for a new filter/sort/scope column → `should`.
 - Log line missing correlation id/operation/outcome → `should`.
 - Readiness check that does not cover a new dependency or migration → `should`.

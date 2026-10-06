@@ -15,8 +15,9 @@ created: YYYY-MM-DD
 
 ## Not fixed
 
-- `<ID>` — not reproduced: needs <what> | hypothesis only: <H1> | not a bug per SRS §<n>: <why> (to PM) | design gap: <what> (to PM).
+- `<ID>` — not reproduced: needs <what> | hypothesis only: <H1> | not a bug per SRS §<n>: <why> (to PM) | design gap: <what> (to PM) | sweep: `<path>` same mechanism, out of batch scope.
 
 ## Evidence
 
+- `SWEEP: <cmd> → <n> hits` per mechanism (hits fixed here or under Not fixed as `sweep: <path>`).
 - RED → GREEN per regression test; `COVERAGE:` line for the changed files.
