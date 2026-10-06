@@ -1,0 +1,19 @@
+{
+  "name": "howls-dev",
+  "version": "1.0.0",
+  "description": "Bộ skill lập trình viên dùng chung mọi dự án, mọi tech stack: lập bản đồ codebase đã xác minh, kiến trúc module + ADR, TDD red → green → refactor, chẩn đoán lỗi theo bằng chứng từng tầng, review + một lần lint/typecheck/build/test cuối run, tài liệu README/CHANGELOG/flow; đầu ra nằm dưới .howl/dev/.",
+  "author": {
+    "name": "Howl"
+  },
+  "keywords": [
+    "development",
+    "codebase-map",
+    "architecture",
+    "adr",
+    "tdd",
+    "debugging",
+    "code-review",
+    "documentation",
+    "vietnamese"
+  ]
+}
