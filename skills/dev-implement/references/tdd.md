@@ -1,6 +1,6 @@
 # The TDD cycle
 
-Load before starting an implementation task, and again whenever you catch yourself arguing with the Iron Law.
+Load before `red`/`green`, and again whenever you catch yourself arguing with the Iron Law.
 
 ## Modes
 
@@ -8,10 +8,10 @@ The mode decides **when** a test runs, never **whether** it is written first.
 
 | Mode | `red` | `green` | Evidence |
 | --- | --- | --- | --- |
-| `deferred` | Write the test, do not run it | Once, in the run's end-of-run `dev-verify test` pass | `TEST-FIRST:` lines + that single log |
-| `strict` | Write and run | Right after the minimal code, per task | `RED` → `GREEN` per task |
+| `deferred` | Write the test, do not run it | Once, in the task-end `coverage` run | `TEST-FIRST:` lines + that single log |
+| `strict` | Write and run | Right after the minimal code, per behaviour | `RED` → `GREEN` per behaviour |
 
-- `deferred` buys one compile/test pass per run instead of two per task. It keeps the ordering guarantee — the
+- `deferred` buys one test pass per task instead of two per behaviour. It keeps the ordering guarantee — the
   `TEST-FIRST:` line predates the production edit — and gives up only the per-task observation of the failure.
 - Pick `strict` for a bug fix (you need to *see* the reproduction), for standalone use, or when the user asks.
 
@@ -35,7 +35,7 @@ then implement again from the test.
 | **verify GREEN** | `strict`: same command, then the whole file | `GREEN: <cmd> exit 0 · <n> passed` |
 | **REFACTOR** | Remove duplication, improve names — behaviour unchanged | Same command still exits 0 |
 
-Verify-RED outcomes (under `deferred`, read the same three cases off the end-of-run log):
+Verify-RED outcomes (under `deferred`, read the same three cases off the task-end log):
 
 - Fails with the expected message → GREEN.
 - Fails to compile/import because the unit does not exist yet → a legitimate RED for a new unit; say so. A typo
@@ -54,7 +54,7 @@ Verify-RED outcomes (under `deferred`, read the same three cases off the end-of-
 | "It is only a copied template" | Unmodified → out of scope. Change one line of logic and it needs a test. |
 | "This framework is hard to test" | Inject the boundary (storage, client, clock) through the constructor/parameters. A unit that truly needs the whole runtime is a design finding. |
 | "The test runner is not installed" | That is `pending`, not "no test". Write it and name the install command. |
-| "The spec is not final yet" | Then the behaviour is not ready. Test the agreed row; leave the rest. |
+| "The SRS is not final yet" | Then the behaviour is not ready. Test the agreed row; leave the rest. |
 
 ## Red flags — stop and restart the cycle
 
@@ -74,8 +74,8 @@ Verify-RED outcomes (under `deferred`, read the same three cases off the end-of-
 | Test needs six mocks | The unit is too coupled. Inject the boundary; keep the rest real. |
 | Setup longer than the test | Extract a fixture/builder in the test tree, never in production code. |
 | Behaviour needs the database | Split: the rule goes to a service test with a stubbed repository; the query goes to a real-engine test (`pending` if none). |
-| Behaviour needs a running app/browser | Not a unit test. Hand it to `dev-verify test --runtime`. |
-| The test keeps changing shape | The requirement is ambiguous. Go back to the spec (`ba-spec`); do not guess. |
+| Behaviour needs a running app/browser | Not a unit test. Blackbox runtime checks belong to the tester (`tester-run`); unit-test the logic underneath. |
+| The test keeps changing shape | The requirement is ambiguous. Report it to the PM for the BA (`ba-srs`); do not guess. |
 
 ## Bug fix, worked example
 

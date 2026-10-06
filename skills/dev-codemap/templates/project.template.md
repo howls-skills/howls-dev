@@ -6,8 +6,8 @@ modules:
   - <module path>
 ---
 
-<!-- Written by dev-learn. Pointers only: every path below existed at verified_sha. -->
-<!-- ≤ 120 lines. Sections and caps: dev-learn/references/project-map.md. -->
+<!-- Written by dev-codemap. Pointers only: every path below existed at verified_sha. -->
+<!-- ≤ 120 lines. Sections and caps: dev-codemap/references/project-map.md. -->
 
 # <project> — project map
 

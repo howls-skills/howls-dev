@@ -6,7 +6,7 @@ root_cause: <confirmed | hypothesis>
 
 # Diagnosis — <one-line symptom>
 
-> < 30 lines. Written by `dev-debug diagnose`. Delete the `>` lines when done.
+> < 30 lines. Written by `dev-bugfix diagnose`. Delete the `>` lines when done.
 
 - **Symptom**: `<exact error text or console line>`
   - seen at <screen / endpoint / command / log>, as <role or user type>, since <commit | deploy | unknown>.

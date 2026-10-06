@@ -1,6 +1,6 @@
 ---
 feature: <feature>
-spec: .howl/ba/specs/<slug>.md
+srs: .howl/ba/srs/<slug>.md
 verified_at: <YYYY-MM-DD>
 verified_sha: <full sha of HEAD when the trace was verified>
 ---
@@ -11,7 +11,7 @@ verified_sha: <full sha of HEAD when the trace was verified>
 
 ## Context
 
-<What the feature does, for whom, ≤ 3 lines.> Spec: `.howl/ba/specs/<slug>.md` (or `none`).
+<What the feature does, for whom, ≤ 3 lines.> SRS: `.howl/ba/srs/<slug>.md` (or `none`).
 
 ## Entry points
 
@@ -43,7 +43,7 @@ sequenceDiagram
 | --- | --- | --- | --- |
 | `submit` | `DRAFT` → `PENDING_APPROVAL` | `<path>:<line>` (guard), `<path>:<line>` (role) | `<path>:<line>` |
 
-<!-- Spec ≠ code → the row records what the code does; the discrepancy goes to Known pitfalls. -->
+<!-- SRS ≠ code → the row records what the code does; the discrepancy goes to Known pitfalls. -->
 
 ## Key files
 
@@ -62,8 +62,8 @@ sequenceDiagram
 ## Known pitfalls
 
 - <One line, imperative> — `<path>:<line>`.
-- spec says <X> · code does <Y> — `<path>:<line>`.
+- SRS says <X> · code does <Y> — `<path>:<line>`.
 
 ## Related
 
-- Spec `.howl/ba/specs/<slug>.md` · ADR `.howl/dev/adr/NNNN-<slug>.md` · `CHANGELOG.md` `[Unreleased]`.
+- SRS `.howl/ba/srs/<slug>.md` · ADR `.howl/ba/adr/NNNN-<slug>.md` · `CHANGELOG.md` `[Unreleased]`.

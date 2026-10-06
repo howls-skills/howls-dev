@@ -1,8 +1,8 @@
 # Interface security checklist
 
 Owner of the security rules for any interface (HTTP API, RPC, CLI, job/consumer, UI calling a backend).
-`ba-spec` declares roles, capabilities, lifecycles and audit events; this file says how an implementation is
-graded against them. `review` section B cites it; `dev-architecture` owns layering and error codes.
+`ba-srs` declares roles, capabilities, lifecycles and audit events; this file says how an implementation is
+graded against them. `review` section B cites it; `ba-design` owns layering and error codes.
 
 ## 1. Identity and authorization
 
@@ -72,4 +72,4 @@ A step missing or reordered → `block`.
 ## 7. Tests that must exist
 
 Role × action, out-of-scope access, invalid transition, stale version, duplicate key, and a direct API call that
-bypasses the UI — each has a test (rules for writing them: `dev-tdd`) → missing row is `should`.
+bypasses the UI — each has a test (rules for writing them: `dev-implement`) → missing row is `should`.

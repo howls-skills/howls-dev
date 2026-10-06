@@ -28,7 +28,7 @@ that does not apply says `none found` in one line.
 
 ## Staleness rule
 
-The map is stale when **any** of these holds; `pm-hub` (or the user) then runs `dev-learn --refresh`:
+The map is stale when **any** of these holds; `pm-orchestrate` (or the user) then runs `dev-codemap --refresh`:
 
 1. `.howl/dev/project.md` is missing.
 2. `verified_sha` is more than 30 commits behind `HEAD` (`git rev-list --count <verified_sha>..HEAD`).
@@ -45,11 +45,12 @@ The map is stale when **any** of these holds; `pm-hub` (or the user) then runs `
 
 | Consumer | What it reads | Why it breaks without it |
 | --- | --- | --- |
-| `pm-hub` | Module count, known screens/endpoints | Sizing degenerates to guessing blast radius |
-| `ba-spec` | Existing entities, screens, endpoints | Re-specifies what already exists |
-| `dev-architecture` | The module layout actually in use | Writes an ADR against the wrong layout |
-| `dev-debug` | The chain the symptom sits on | Re-explores the repo for every bug |
-| `dev-verify` | Run & verify caveats | Runs the obvious command that is known to fail |
+| `pm-orchestrate` | Module count, known screens/endpoints | Sizing degenerates to guessing blast radius |
+| `ba-srs` | Existing entities, screens, endpoints | Re-specifies what already exists |
+| `ba-design` | The module layout actually in use | Writes an ADR against the wrong layout |
+| `dev-implement` | Modules, conventions, test layout | Plans a task against the wrong module |
+| `dev-bugfix` | The chain the symptom sits on | Re-explores the repo for every bug |
+| `dev-review` | Run & verify caveats | Runs the obvious command that is known to fail |
 | `dev-docs` | Rows for the feature, modules, caveats | README and flow docs re-explore or invent |
 
 ## The five subagent briefs
@@ -125,13 +126,13 @@ Return ≤40 lines, each `path:line — role`.
 Goal: map the documentation and recent history of <dir> as pointers.
 Scope: README*, docs/**, any ADR directory, .howl/**/*.md, CLAUDE.md, AGENTS.md, .howl/pm/study/index.md.
 Do: (a) one line per document: path — what it is authoritative about;
-    (b) existing specs: path and title only;
+    (b) existing SRS documents: path and title only;
     (c) ADRs: number, title, status;
     (d) top-10 churn files: `git log --since=6.months --name-only --pretty=format: | sort | uniq -c |
         sort -rn | head -10` (run it, report the counts);
     (e) lesson ids already in .howl/pm/study/index.md;
     (f) any caveat CLAUDE.md/AGENTS.md states that is NOT derivable from the repo.
-Do not: copy document content or summarise a spec.
+Do not: copy document content or summarise an SRS.
 Return ≤40 lines, each `path:line — role` (the churn list may use `path — n commits`).
 ```
 

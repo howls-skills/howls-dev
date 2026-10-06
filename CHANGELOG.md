@@ -2,6 +2,31 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [2.0.0] - 2026-10-07
+
+### Changed
+
+- Đổi tên skill theo vai (`<vai>-<chức năng>`):
+
+  | Cũ | Mới |
+  |---|---|
+  | `dev-learn` | `dev-codemap` |
+  | `dev-tdd` | `dev-implement` |
+  | `dev-debug` | `dev-bugfix` |
+  | `dev-verify` | `dev-review` |
+  | `dev-architecture` | `ba-design` (chuyển sang howls-ba) |
+
+- `dev-implement`: thêm lệnh `plan <task>` ghi plan task `.howl/dev/plans/<task>.md` (PM duyệt trước khi code), lệnh `coverage` với gate C1 (branch coverage) ≥ 90% trên file đổi, bảng lệnh coverage theo hệ sinh thái (`references/coverage.md`; công cụ chỉ có statement coverage thì ghi rõ); chế độ `deferred` chạy test một lần ở cuối task thay vì cuối run; bằng chứng ghi vào plan task.
+- `dev-bugfix`: nhận batch bug `.howl/tester/batches/bug-NN.md`, tái hiện + xác nhận nguyên nhân gốc, viết test hồi quy trước rồi sửa, ghi batch fix `.howl/dev/fixes/fix-NN.md` (`Testcase_ID | Root cause | Fix (files) | Regression unit test | Status`) để tester `retest`; `diagnose` / `reproduce` giữ cho lỗi lẻ.
+- `dev-review`: review chéo do dev khác chạy; lệnh `test` đổi thành `check` (lint → typecheck → build → unit → C1 ≥ 90% → parity); thêm kiểm tra khớp design; bỏ `--runtime`, kiểm acceptance, bằng chứng integration/migration/deploy (thuộc tester và devops).
+- SRS đọc từ `.howl/ba/srs/<slug>.md`, ADR ở `.howl/ba/adr/` (do BA sở hữu); dev chỉ đọc, thấy thiếu thì báo PM.
+- Mỗi skill đọc trước override dự án `.claude/skills/<skill>-x-*/SKILL.md` nếu có; luật trong override thắng.
+- `.howl/config.yaml`: thêm `commands.coverage` và `envs` (`test` / `prod`: `deploy`, `url`, `health`) dùng cho howls-devops; schema mô tả một chỗ trong README.
+
+### Removed
+
+- Skill `dev-architecture` (chuyển thành `ba-design` của howls-ba; ADR chuyển từ `.howl/dev/adr/` sang `.howl/ba/adr/`).
+
 ## [1.0.0] - 2026-10-06
 
 ### Added

@@ -6,4 +6,4 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ### Added
 
-- <area>: <what the user can now do> — spec `<slug>`
+- <area>: <what the user can now do> — SRS `<slug>`

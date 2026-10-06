@@ -1,6 +1,6 @@
 # Review checklist
 
-Load for `review`. Input: the diff since the run's baseline commit, or a path. Output is **only** this block:
+Load for `review`. Input: the diff since the task's base commit, or a path. Output is **only** this block:
 
 ```md
 ### Findings — <scope>
@@ -29,22 +29,23 @@ line is the single last line.
 
 | Pass | Sections | When |
 | --- | --- | --- |
-| **basic** (default) | A · B · C · D | every run; on a small (S) run report `block` lines only, count line still full |
-| **deep** (`--deep`) | A–G | large runs, or the user asks |
+| **basic** (default) | A · B · C · D | every task; on a small (S) run report `block` lines only, count line still full |
+| **deep** (`--deep`) | A–G | large runs, Gate 2 without a tester, or the user asks |
 
 A basic pass never reads a deep section; a deep finding reported from a basic pass is a reviewer defect.
 
-## A. Spec parity — basic
+## A. SRS and design parity — basic
 
-The spec is `.howl/ba/specs/<slug>.md` (from `ba-spec`). No spec (S run, or `howls-ba` not installed) → skip A
-and say so.
+The SRS is `.howl/ba/srs/<slug>.md` (from `ba-srs`), the design `.howl/ba/design/<slug>.md` (from `ba-design`),
+the task plan `.howl/dev/plans/<task>.md`. None present (S run, or `howls-ba` not installed) → skip A and say so.
 
-- A field, column, DTO property, form field or label key with no row in the spec's field tables → `block`.
-  Fix: remove it, or stop and ask the user to amend the spec.
-- A spec field or acceptance criterion with no implementation → `should`.
-- A state, transition or role not in the spec's lifecycle/role matrix → `block`.
-- Label or status wording differing from the spec's status vocabulary → `should`.
-- A comment citing a spec section that does not contain the claim → `should`.
+- A field, column, DTO property, form field or label key with no row in the SRS's field tables → `block`.
+  Fix: remove it, or report the gap to the PM for the BA.
+- A table, column, endpoint or error code differing from the design → `block`.
+- A behaviour row of the task plan with no implementation → `should`.
+- A state, transition or role not in the SRS's lifecycle/role matrix → `block`.
+- Label or status wording differing from the SRS's status vocabulary → `should`.
+- A comment citing an SRS section that does not contain the claim → `should`.
 
 ## B. Security — basic
 
@@ -53,21 +54,22 @@ touches is checked; items the diff does not touch are not reported.
 
 ## C. Tests — basic
 
-Rules owned by `dev-tdd`; this section only grades:
+Rules owned by `dev-implement`; this section only grades:
 
 - Logic change with no test written before it (no `TEST-FIRST:` / `RED:` evidence) → `block`.
 - A test edited, loosened, skipped or widened to make a failure pass → `block`. Fix: revert, fix the code.
 - Mirror assertion (expected value computed by the code under test) → `should`.
 - Asserting a mock's own calls instead of the outcome → `should`.
-- A spec acceptance criterion, transition or role × action row with no test that ran (or, under `deferred`, none
-  written first) → `should`. Fix: add the case; `ba-test-cases` audit when installed.
+- C1 of the changed source files < 90%, or no `COVERAGE:` line → `block` (statement-only tool: statements;
+  rules in `dev-implement` `references/coverage.md`). Coverage exclusion or pragma added in the diff → `block`.
+- A transition or role × action row the task implements with no unit test → `should`.
 - A user-visible change with no bullet under `## [Unreleased]` in `CHANGELOG.md` → `should`. Fix: `dev-docs
   changelog`.
 
 ## D. Code quality — basic
 
 - Business rule or query in the transport layer (handler/controller/component) → `should`
-  (layering: `dev-architecture`).
+  (layering: `ba-design`).
 - UI calling the API directly instead of through the project's service/client layer → `should`.
 - Client-side filter/sort/pagination over a dataset that can grow → `block`.
 - N+1 queries, unbounded loops over remote calls → `should`.

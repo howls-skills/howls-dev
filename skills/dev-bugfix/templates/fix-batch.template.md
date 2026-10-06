@@ -1,0 +1,22 @@
+---
+batch: fix-NN
+answers: .howl/tester/batches/bug-NN.md
+created: YYYY-MM-DD
+---
+
+# Fix batch `fix-NN`
+
+> Written by `dev-bugfix batch`. `NN` = the number of the bug batch it answers. Canonical format:
+> pm-orchestrate (howls-pm) `references/handoff.md`. Only fixed bugs are rows; delete the `>` lines.
+
+| Testcase_ID | Root cause | Fix (files) | Regression unit test | Status |
+| --- | --- | --- | --- | --- |
+| `<ID>` | <mechanism, one sentence> · `<confirm cmd>` | `<path>`, `<path>` | `<test file> › <name>` \| runtime-only: <why> | fixed |
+
+## Not fixed
+
+- `<ID>` — not reproduced: needs <what> | hypothesis only: <H1> | not a bug per SRS §<n>: <why> (to PM) | design gap: <what> (to PM).
+
+## Evidence
+
+- RED → GREEN per regression test; `COVERAGE:` line for the changed files.

@@ -1,10 +1,13 @@
 ---
-name: dev-learn
-description: 'Build or refresh `.howl/dev/project.md`, a verified map of an existing codebase — modules and entry points, request chains (endpoint → handler → service → storage), screens and client calls, runtime wiring, run caveats — by fanning out at most five read-only Explore agents with fixed scopes and path-checking every claim. Any language or stack. Use when asked to "learn the codebase", "get up to speed", "map this project", "refresh project map", "làm quen codebase", or when pm-hub finds the map missing or stale. Commands: `learn [<dir>]` · `learn [<dir>] --refresh`. Not for: reading every file to summarise it, writing specs (ba-spec) or ADRs (dev-architecture), changing code, or a question one grep answers.'
+name: dev-codemap
+description: 'Dev role: builds or refreshes `.howl/dev/project.md`, a verified map of an existing codebase — modules and entry points, request chains (endpoint → handler → service → storage), screens and client calls, runtime wiring, run caveats — by fanning out at most five read-only Explore agents with fixed scopes and path-checking every claim. Any language or stack. Use when asked to "learn the codebase", "get up to speed", "map this project", "refresh project map", "làm quen codebase", or when pm-orchestrate finds the map missing or stale. Commands: `learn [<dir>]` · `learn [<dir>] --refresh`. Not for: reading every file to summarise it, SRS or design/ADRs (ba-srs, ba-design), test cases (tester-testcase), changing code, or a question one grep answers.'
 argument-hint: "[<dir>] [--refresh]"
 ---
 
-# Learn a codebase
+# Codebase map
+
+Project overrides: if `.claude/skills/dev-codemap-x-*/SKILL.md` exists in the project, read it first; its rules win
+over this file (naming: see pm-evolve (howls-pm) references/constitution.md).
 
 Produces a **map of pointers**, not a narrative. Every line of `.howl/dev/project.md` names a path that existed
 at a known commit, so later phases jump straight to the code instead of re-exploring it. Reading the whole
@@ -14,7 +17,7 @@ codebase to summarise it is the failure mode this skill replaces.
 
 - A repo has no `.howl/dev/project.md` → `learn`.
 - The map is stale (rule in [references/project-map.md](references/project-map.md#staleness-rule)) → `learn --refresh`.
-- Before `ba-spec` or `dev-architecture` on a repo whose entities, screens or endpoints are not known yet.
+- Before `ba-srs` or `ba-design` on a repo whose entities, screens or endpoints are not known yet.
 - Not for: an empty repo (nothing to map), or a question one grep answers.
 
 ## Input / Output
@@ -64,9 +67,9 @@ the document.
    `path:line — role`, never a file dump.
 5. Commands are recorded only as caveats — the non-obvious invocation and why the obvious one fails.
    - Anything readable from manifest scripts or `.howl/config.yaml` is left out.
-6. "Known pitfalls" links lesson ids from `.howl/pm/study/index.md` only — `pm-study` owns the lessons.
+6. "Known pitfalls" links lesson ids from `.howl/pm/study/index.md` only — `pm-case-study` owns the lessons.
    - No study index (or `howls-pm` not installed) → the section says `none yet`.
-7. Existing specs and design docs are recorded as pointers only: never copied, never rewritten.
+7. Existing SRS documents and design docs are recorded as pointers only: never copied, never rewritten.
 8. Show the whole document before writing it. Only the main session writes the file.
 9. `--refresh` re-runs only the scopes whose files changed; re-running all five is a defect, not thoroughness.
 10. No time estimates, no effort ratings, no praise; `Open questions` is capped at 3.
@@ -84,5 +87,5 @@ One block headed `### Done — learn`:
 
 ## Previous / next phase
 
-- Previous: `pm-hub` (when installed), or the user directly.
-- Next: `pm-hub` sizing; then `ba-spec` or `dev-architecture`.
+- Previous: `pm-orchestrate` (when installed), or the user directly.
+- Next: `pm-orchestrate` sizing; then `ba-srs` or `ba-design` (howls-ba); `dev-implement` reads the map per task.

@@ -1,18 +1,18 @@
 # Write docs
 
 Load for every `dev-docs` command. Three documents, one discipline: a line that cannot be traced to
-`.howl/dev/project.md`, the spec, the diff or a verified `path:line` is not written. Everything is read-only until
+`.howl/dev/project.md`, the SRS, the diff or a verified `path:line` is not written. Everything is read-only until
 the final write, which the main session does after showing the result.
 
 ## 0. Sources per document
 
 | Document | Read | Never read |
 | --- | --- | --- |
-| `README.md` | The map (modules, caveats), manifests for toolchain versions, spec frontmatter (`title`, `status`), flow-doc names | Source files |
-| `CHANGELOG.md` | Spec frontmatter (`type`, `title`) or the run ledger, `git diff --stat <range>`, `git log --oneline <range>` | File bodies beyond the stat, unless one bullet cannot be phrased without it |
-| `.howl/dev/flows/<feature>.md` | Map rows for the feature, the spec's entity/lifecycle/role/audit/screen/endpoint sections, the Explore returns | Whole modules; files the map does not name |
+| `README.md` | The map (modules, caveats), manifests for toolchain versions, SRS frontmatter (`title`, `status`), flow-doc names | Source files |
+| `CHANGELOG.md` | SRS frontmatter (`type`, `title`) or the run ledger, `git diff --stat <range>`, `git log --oneline <range>` | File bodies beyond the stat, unless one bullet cannot be phrased without it |
+| `.howl/dev/flows/<feature>.md` | Map rows for the feature, the SRS's entity/lifecycle/role/audit/screen/endpoint sections, the Explore returns | Whole modules; files the map does not name |
 
-Range for `changelog <slug>`: the run's `baseline_commit` from `pm-hub`'s ledger `.howl/pm/runs/<slug>.md` (or
+Range for `changelog <slug>`: the run's `baseline_commit` from `pm-orchestrate`'s ledger `.howl/pm/runs/<slug>.md` (or
 `done/`) when present, else the given `<from>..<to>`, else ask.
 
 ## 1. README
@@ -27,12 +27,12 @@ and level the README already uses.
 ```markdown
 ## Features
 
-| Feature | Spec | Flow doc | Status |
+| Feature | SRS | Flow doc | Status |
 | --- | --- | --- | --- |
-| <title> | `.howl/ba/specs/<slug>.md` | `.howl/dev/flows/<feature>.md` | done |
+| <title> | `.howl/ba/srs/<slug>.md` | `.howl/dev/flows/<feature>.md` | done |
 ```
 
-- `Remaining work`: drop items whose spec is `done`; never add items — plans own future work.
+- `Remaining work`: drop items whose SRS is `done`; never add items — plans own future work.
 - Refresh an owned section from its sources; every other byte of the file stays identical. An owned section absent
   from the file is appended at the end, never inserted between the user's own text.
 
@@ -49,7 +49,7 @@ Keep a Changelog. `CHANGELOG.md` absent → create it from
 | anything removed (endpoint, screen, field, command) | `### Removed` |
 | security fix | `### Security` |
 
-- Bullet: `- <area>: <user-visible change> — spec \`<slug>\`` (drop the suffix when no spec exists). One line, one
+- Bullet: `- <area>: <user-visible change> — SRS \`<slug>\`` (drop the suffix when no SRS exists). One line, one
   change; every bullet has a diff hunk or commit behind it.
 - Bullets go under `## [Unreleased]`, in the matching `###` (created when absent), keeping the file's existing
   order and style. Repo uses another changelog convention → follow it, still only under the unreleased section.
@@ -58,9 +58,9 @@ Keep a Changelog. `CHANGELOG.md` absent → create it from
 ## 3. Flow doc
 
 1. Read the map rows for the feature.
-2. Read the spec sections listed in §0.
+2. Read the SRS sections listed in §0.
 3. Fan out the briefs below (≤ 2, `Explore`, fast read-only model, verbatim, `<feature>`/`<dir>` replaced).
-4. Verify every returned `path:line` with the recipe in `dev-learn` `references/project-map.md` "Merge and
+4. Verify every returned `path:line` with the recipe in `dev-codemap` `references/project-map.md` "Merge and
    verification" step 2 — `test -e` each path, `sed -n '<line>p'` each line that carries meaning.
 5. Fill [../templates/flow.template.md](../templates/flow.template.md).
 6. Show the whole document → write `.howl/dev/flows/<feature>.md` with `verified_sha = git rev-parse HEAD`.
@@ -99,5 +99,5 @@ unknown to git (rebased away) → re-trace.
 - "should", "probably", "likely", "chắc là", "có lẽ" — a guess written as a fact.
 - A CHANGELOG bullet with no hunk or commit behind it; a version heading nobody asked for.
 - A README section rewritten that this skill does not own, or a `Remaining work` item invented.
-- A flow doc for a feature the map does not know — run `dev-learn` first.
-- An ADR-shaped paragraph ("we decided … because …") — belongs to `dev-architecture`; link the ADR instead.
+- A flow doc for a feature the map does not know — run `dev-codemap` first.
+- An ADR-shaped paragraph ("we decided … because …") — belongs to `ba-design`; link the ADR instead.

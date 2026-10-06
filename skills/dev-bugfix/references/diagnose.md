@@ -1,13 +1,15 @@
 # Diagnose
 
-Load for `diagnose` and `reproduce`. Four steps: reproduce → evidence → hypotheses → confirm. The output is the
-file shaped by [../templates/diagnosis.template.md](../templates/diagnosis.template.md); nothing else is written.
+Load for `diagnose`, `reproduce` and the diagnosis step of `batch`. Four steps: reproduce → evidence → hypotheses
+→ confirm. Standalone, the output is the file shaped by
+[../templates/diagnosis.template.md](../templates/diagnosis.template.md); in a batch, the root cause goes into the
+fix-batch row.
 
 ## 0. Before reading code
 
 1. Extract the greppable tokens from the report, verbatim: exact error string, status code, error `code`, class or
    component name, i18n key, endpoint, command.
-2. Grep the repo for them, and recall past cases (`.howl/pm/study/`, via `pm-study` when installed). Each hit
+2. Grep the repo for them, and recall past cases (`.howl/pm/study/`, via `pm-case-study` when installed). Each hit
    becomes a hypothesis with its confirm command pre-filled.
 3. Read `.howl/dev/project.md` for the chain the symptom sits on (endpoint → handler → service → storage, or
    screen → service → API client) and open only the cited lines.
@@ -25,8 +27,8 @@ Goal: see the failure once, on purpose, with a recorded command.
 | Startup / configuration | The server or container log filtered to the tokens | `REPRO: <log cmd> \| grep -n "<token>" · <line>` |
 | Build / compile | The project's build command, then the same with the toolchain version the project pins | `REPRO: <build cmd> exit 1 · <first error line>` |
 
-- A unit-level reproduction is written by `dev-tdd` as the regression test; here only its name and the
-  assertion it will make.
+- A unit-level reproduction becomes the regression test, written in the `fix` step with the `strict` cycle of
+  `dev-implement`; during diagnosis only its name and the assertion it will make.
 - A build that fails only under the build tool/CI: compare the toolchain that actually ran (`<tool> --version`
   inside and outside) and the effective configuration value (parent/inherited config counts).
 - Not reproducible now (no running app, no data, no account, no database) → `repro: not reproduced — needs
