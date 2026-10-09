@@ -24,7 +24,7 @@ win over this file (naming: see pm-evolve (howls-pm) references/constitution.md)
 
 | Command | Input | Output |
 | --- | --- | --- |
-| `review <task\|slug\|path> [--deep]` | The diff since the task's base (or the given path), `.howl/dev/plans/<task>.md`, `.howl/ba/srs/<slug>.md`, `.howl/ba/design/<slug>.md` when present | `### Findings — <scope>` block |
+| `review <task\|slug\|path> [--deep]` | The diff since the task's base (or the given path), `.howl/dev/plans/<task>.md`, `.howl/ba/srs/<slug>.md`, `.howl/ba/design/<slug>.md`, `DESIGN.md` when present | `### Findings — <scope>` block |
 | `check [<dir>]` | Repo or sub-project directory (default: repo root) | `### Check — <scope>` block |
 
 - Both blocks are also written to `.howl/dev/reviews/<task|slug>.md` (review first, check appended). Shown before

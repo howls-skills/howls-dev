@@ -2,7 +2,7 @@
 
 Plugin Claude Code gồm **5 skill vai Dev**, dùng chung cho mọi dự án và mọi tech stack: lập bản đồ codebase đã xác minh, làm task theo plan + TDD + unit test C1 ≥ 90%, sửa bug theo batch, review chéo, viết tài liệu từ bằng chứng. Không skill nào giả định ngôn ngữ hay framework: lệnh build/test/coverage và cấu trúc được phát hiện từ repo (`package.json`, `pyproject.toml`, `pom.xml`, `go.mod`, `Makefile`, `CLAUDE.md` / `AGENTS.md`) hoặc lấy từ `.howl/config.yaml`.
 
-Dùng độc lập được; cài cùng `howls-pm` thì `pm-orchestrate` giao task và chuyển batch bug/fix, cài cùng `howls-ba` thì SRS (`ba-srs`) và design (`ba-design`) là đầu vào chỉ đọc, cài cùng `howls-tester` thì bug đến từ `tester-run`.
+Dùng độc lập được; cài cùng `howls-pm` thì `pm-orchestrate` giao task và chuyển batch bug/fix, cài cùng `howls-ba` thì SRS (`ba-srs`), design (`ba-design`) và `DESIGN.md` gốc repo (`ba-ui`, nguồn sự thật UI: token, component, màn hình) là đầu vào chỉ đọc — task UI chỉ dùng những gì `DESIGN.md` có, thiếu thì báo PM chuyển `ba-ui`, `dev-review` chấm `should` khi UI lệch `DESIGN.md`, cài cùng `howls-tester` thì bug đến từ `tester-run`.
 
 ## Skill
 

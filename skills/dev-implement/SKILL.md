@@ -23,7 +23,7 @@ rules win over this file (naming: see pm-evolve (howls-pm) references/constituti
 
 | Command | Input | Output |
 | --- | --- | --- |
-| `plan <task>` | The task from the PM, `.howl/ba/srs/<slug>.md`, `.howl/ba/design/<slug>.md`, `.howl/dev/project.md` | `.howl/dev/plans/<task>.md` per [templates/task-plan.template.md](templates/task-plan.template.md), status `draft` → PM approves → `approved` |
+| `plan <task>` | The task from the PM, `.howl/ba/srs/<slug>.md`, `.howl/ba/design/<slug>.md`, `DESIGN.md` (UI tasks), `.howl/dev/project.md` | `.howl/dev/plans/<task>.md` per [templates/task-plan.template.md](templates/task-plan.template.md), status `draft` → PM approves → `approved` |
 | `red <behaviour>` | One behaviour row of the approved plan | Test file(s), one behaviour per test, plus the evidence line |
 | `green` | The test(s) from the last `red`, after the minimal implementation | Evidence line; output pristine (no warnings, no stack traces) |
 | `coverage` | The changed source files of the task | `COVERAGE:` line; gate pass or the uncovered branches |
@@ -67,25 +67,29 @@ own filter. Follow the repo's existing test layout, naming and helpers; read one
    implements; a behaviour with no source is a question to the PM, not a guess.
 2. SRS and design are read-only. A gap or contradiction → stop that behaviour, report `design gap: <what>` to the
    PM; never patch the document, never code around it.
-3. Iron Law: **no production logic without its test written first**. `strict` adds "seen failing first". No
+3. A task touching UI reads the root `DESIGN.md` first and uses only its tokens, components and screens. A
+   needed token, component or screen is missing → do not invent it; report `design gap: <what>` to the PM to
+   route to `ba-ui` (howls-ba; not installed → the user decides). Never edit `DESIGN.md`. No `DESIGN.md` at all
+   → note it and ask the PM for `ba-ui` `design init`; non-UI tasks are not blocked.
+4. Iron Law: **no production logic without its test written first**. `strict` adds "seen failing first". No
    exception without an explicit user decision.
-4. Cycle: RED → GREEN (minimal code) → REFACTOR while green. Never batch several behaviours into one RED.
-5. Code written before its test is **deleted**, not adapted, not kept "as reference". Implement again from the
+5. Cycle: RED → GREEN (minimal code) → REFACTOR while green. Never batch several behaviours into one RED.
+6. Code written before its test is **deleted**, not adapted, not kept "as reference". Implement again from the
    test.
-6. A new test that passes without the code it was written for tests existing behaviour: fix the test.
-7. Never edit a test, loosen an assertion, add a skip or widen a matcher to make a suite green. Fix the code.
-8. Never assert on a mock's own behaviour; assert what the real component does. Mock only at process
+7. A new test that passes without the code it was written for tests existing behaviour: fix the test.
+8. Never edit a test, loosen an assertion, add a skip or widen a matcher to make a suite green. Fix the code.
+9. Never assert on a mock's own behaviour; assert what the real component does. Mock only at process
    boundaries: network, database, clock, filesystem, randomness. The authorization component is never mocked in
    its own rules' tests.
-9. Query and migration behaviour need the real database engine; an in-memory substitute or mocked driver is
-   `pending`, naming the command the owner must run.
-10. Coverage gate: branch coverage (C1) of the task's changed source files ≥ 90%, measured by the command in
+10. Query and migration behaviour need the real database engine; an in-memory substitute or mocked driver is
+    `pending`, naming the command the owner must run.
+11. Coverage gate: branch coverage (C1) of the task's changed source files ≥ 90%, measured by the command in
     [references/coverage.md](references/coverage.md). Below → add tests for the uncovered branches (test-first
     rules still apply) or delete the dead branch. Never add an exclusion, pragma or ignore to pass. A
     statement-only tool → gate on statements ≥ 90% and write `C1: statement-only (<tool>)`.
-11. Runner or coverage tool unavailable → `pending: <what is missing>`, never `passed`; the task is not done.
-12. A subagent saying "tests pass" is a claim, not evidence: require command, exit code, test names, percentage.
-13. Test runs: `strict` red/green and the task-end gate only. No dev server, no browser, no deploy, no
+12. Runner or coverage tool unavailable → `pending: <what is missing>`, never `passed`; the task is not done.
+13. A subagent saying "tests pass" is a claim, not evidence: require command, exit code, test names, percentage.
+14. Test runs: `strict` red/green and the task-end gate only. No dev server, no browser, no deploy, no
     migration against a shared database, no commit or push unless the PM's brief says so. Leave unrelated
     changes untouched.
 

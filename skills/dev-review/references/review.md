@@ -37,7 +37,8 @@ A basic pass never reads a deep section; a deep finding reported from a basic pa
 ## A. SRS and design parity — basic
 
 The SRS is `.howl/ba/srs/<slug>.md` (from `ba-srs`), the design `.howl/ba/design/<slug>.md` (from `ba-design`),
-the task plan `.howl/dev/plans/<task>.md`. None present (S run, or `howls-ba` not installed) → skip A and say so.
+the task plan `.howl/dev/plans/<task>.md`. None present (S run, or `howls-ba` not installed) → skip A and say so
+(the `DESIGN.md` item below still applies when that file exists).
 
 - A field, column, DTO property, form field or label key with no row in the SRS's field tables → `block`.
   Fix: remove it, or report the gap to the PM for the BA.
@@ -46,6 +47,9 @@ the task plan `.howl/dev/plans/<task>.md`. None present (S run, or `howls-ba` no
 - A state, transition or role not in the SRS's lifecycle/role matrix → `block`.
 - Label or status wording differing from the SRS's status vocabulary → `should`.
 - A comment citing an SRS section that does not contain the claim → `should`.
+- UI code diverging from the root `DESIGN.md` (owned by `ba-ui`, howls-ba): hard-coded color, spacing or type
+  outside its tokens, a component not in its contract, a screen it does not list → `should`. Fix: use the
+  token/component, or report the gap to the PM for `ba-ui`. No `DESIGN.md` in the repo → skip silently.
 
 ## B. Security — basic
 
@@ -97,7 +101,6 @@ Rules owned by `dev-implement`; this section only grades:
 - Overlay that does not trap focus, close on `Esc`, or return focus → `should`.
 - Focus outline removed without replacement → `block`.
 - Color as the only signal; contrast < 4.5:1; tap target < 40×40 px → `nit`.
-- Hard-coded color/spacing where the project has design tokens → `should`.
 
 ## F. AI tells — deep
 

@@ -2,6 +2,14 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [2.2.0] - 2026-10-09
+
+### Changed
+
+- `dev-implement`: task đụng UI đọc `DESIGN.md` gốc repo trước, chỉ dùng token/component/màn hình có trong đó; thiếu thì không tự chế mà báo `design gap` cho PM chuyển `ba-ui` (howls-ba); không bao giờ sửa `DESIGN.md`. Chưa có `DESIGN.md` → ghi chú và hỏi PM chạy `ba-ui` `design init`, task không phải UI vẫn làm tiếp.
+- `dev-review` A: UI lệch `DESIGN.md` (màu/spacing/chữ cứng ngoài token, component ngoài contract, màn hình không có trong danh sách) bị chấm `should`; repo không có `DESIGN.md` thì bỏ qua. Mục token cứng ở E gộp vào đây.
+- `dev-codemap`: mục Docs & history đọc thêm `DESIGN.md`.
+
 ## [2.1.0] - 2026-10-07
 
 ### Added
