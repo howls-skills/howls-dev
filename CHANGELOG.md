@@ -2,6 +2,12 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [3.0.0] - 2026-10-09
+
+### Changed
+
+- **BREAKING:** `dev-implement` và `dev-review` đọc design UI ở `.howl/ba/DESIGN.md` (theo howls-ba 3.0.0); `DESIGN.md` cũ ở gốc repo vẫn đọc được nhưng được báo để `ba-ui` chuyển vào `.howl/ba/`.
+
 ## [2.2.0] - 2026-10-09
 
 ### Changed

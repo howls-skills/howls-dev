@@ -124,7 +124,7 @@ Return ≤40 lines, each `path:line — role`.
 
 ```text
 Goal: map the documentation and recent history of <dir> as pointers.
-Scope: README*, docs/**, any ADR directory, .howl/**/*.md, CLAUDE.md, AGENTS.md, DESIGN.md,
+Scope: README*, docs/**, any ADR directory, .howl/**/*.md, CLAUDE.md, AGENTS.md,
     .howl/pm/study/index.md.
 Do: (a) one line per document: path — what it is authoritative about;
     (b) existing SRS documents: path and title only;

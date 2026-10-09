@@ -47,9 +47,9 @@ the task plan `.howl/dev/plans/<task>.md`. None present (S run, or `howls-ba` no
 - A state, transition or role not in the SRS's lifecycle/role matrix → `block`.
 - Label or status wording differing from the SRS's status vocabulary → `should`.
 - A comment citing an SRS section that does not contain the claim → `should`.
-- UI code diverging from the root `DESIGN.md` (owned by `ba-ui`, howls-ba): hard-coded color, spacing or type
+- UI code diverging from `.howl/ba/DESIGN.md` (owned by `ba-ui`, howls-ba): hard-coded color, spacing or type
   outside its tokens, a component not in its contract, a screen it does not list → `should`. Fix: use the
-  token/component, or report the gap to the PM for `ba-ui`. No `DESIGN.md` in the repo → skip silently.
+  token/component, or report the gap to the PM for `ba-ui`. No `.howl/ba/DESIGN.md` → skip silently.
 
 ## B. Security — basic
 

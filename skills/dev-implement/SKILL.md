@@ -23,7 +23,7 @@ rules win over this file (naming: see pm-evolve (howls-pm) references/constituti
 
 | Command | Input | Output |
 | --- | --- | --- |
-| `plan <task>` | The task from the PM, `.howl/ba/srs/<slug>.md`, `.howl/ba/design/<slug>.md`, `DESIGN.md` (UI tasks), `.howl/dev/project.md` | `.howl/dev/plans/<task>.md` per [templates/task-plan.template.md](templates/task-plan.template.md), status `draft` → PM approves → `approved` |
+| `plan <task>` | The task from the PM, `.howl/ba/srs/<slug>.md`, `.howl/ba/design/<slug>.md`, `.howl/ba/DESIGN.md` (UI tasks), `.howl/dev/project.md` | `.howl/dev/plans/<task>.md` per [templates/task-plan.template.md](templates/task-plan.template.md), status `draft` → PM approves → `approved` |
 | `red <behaviour>` | One behaviour row of the approved plan | Test file(s), one behaviour per test, plus the evidence line |
 | `green` | The test(s) from the last `red`, after the minimal implementation | Evidence line; output pristine (no warnings, no stack traces) |
 | `coverage` | The changed source files of the task | `COVERAGE:` line; gate pass or the uncovered branches |
@@ -67,10 +67,10 @@ own filter. Follow the repo's existing test layout, naming and helpers; read one
    implements; a behaviour with no source is a question to the PM, not a guess.
 2. SRS and design are read-only. A gap or contradiction → stop that behaviour, report `design gap: <what>` to the
    PM; never patch the document, never code around it.
-3. A task touching UI reads the root `DESIGN.md` first and uses only its tokens, components and screens. A
+3. A task touching UI reads `.howl/ba/DESIGN.md` first and uses only its tokens, components and screens. A
    needed token, component or screen is missing → do not invent it; report `design gap: <what>` to the PM to
-   route to `ba-ui` (howls-ba; not installed → the user decides). Never edit `DESIGN.md`. No `DESIGN.md` at all
-   → note it and ask the PM for `ba-ui` `design init`; non-UI tasks are not blocked.
+   route to `ba-ui` (howls-ba; not installed → the user decides). Never edit `DESIGN.md`. No `.howl/ba/DESIGN.md` (a legacy root `DESIGN.md` is read but
+   reported for `ba-ui` to move) → note it and ask the PM for `ba-ui` `design init`; non-UI tasks are not blocked.
 4. Iron Law: **no production logic without its test written first**. `strict` adds "seen failing first". No
    exception without an explicit user decision.
 5. Cycle: RED → GREEN (minimal code) → REFACTOR while green. Never batch several behaviours into one RED.
