@@ -2,6 +2,12 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [3.0.1] - 2026-10-09
+
+### Fixed
+
+- `dev-implement`: khôi phục số rule 1–13 như 2.1.0 (rule đọc `DESIGN.md` thêm từ 2.2.0 chuyển xuống cuối thành rule 14), để override dự án trích `dev-implement rule 9/10` (DB thật, C1) lại đúng; theo luật "số rule chỉ nối thêm" của hiến pháp skill.
+
 ## [3.0.0] - 2026-10-09
 
 ### Changed
