@@ -10,7 +10,7 @@ Dùng độc lập được; cài cùng `howls-pm` thì `pm-orchestrate` giao ta
 |---|---|---|
 | `dev-codemap` | "learn the codebase", "map this project", "làm quen codebase", "refresh project map" | Dựng / làm mới `.howl/dev/project.md`: bản đồ con trỏ `path:line` (module, entry point, chuỗi endpoint → service → storage, màn hình, lưu ý khi chạy), mọi đường dẫn đều được kiểm tra tồn tại. |
 | `dev-implement` | "làm task", "implement", "TDD", "viết test trước", "coverage" | Plan task `.howl/dev/plans/<task>.md` (PM duyệt) → red → green → refactor → gate C1 (branch coverage) ≥ 90% trên file đổi; chế độ `deferred` / `strict`. |
-| `dev-bugfix` | "sửa batch bug", "lỗi", "không chạy", "regression", stack trace | Nhận batch `.howl/tester/batches/bug-NN.md`, tái hiện, xác nhận nguyên nhân gốc, test hồi quy trước, sửa, ghi batch fix `.howl/dev/fixes/fix-NN.md`; `diagnose` cho lỗi lẻ. |
+| `dev-bugfix` | "sửa batch bug", "lỗi", "không chạy", "regression", stack trace | Nhận batch `.howl/tester/batches/bug-NN.md`, tái hiện, xác nhận nguyên nhân gốc, test hồi quy trước, sửa, ghi batch fix `.howl/dev/fixes/fix-NN.md` (Status `fixed`, hoặc `wontdo` kèm lý do khi user/PM xác nhận không phải bug / không sửa); `diagnose` cho lỗi lẻ. |
 | `dev-review` | "review", "kiểm tra trước khi merge", "chạy lint/test" | Review chéo theo checklist (block / should / nit, có checklist bảo mật) và `check`: lint → typecheck → build → unit → C1 ≥ 90% → parity. |
 | `dev-docs` | "cập nhật README", "thêm changelog", "viết flow của tính năng X" | Mục README do skill sở hữu, bullet `## [Unreleased]` trong CHANGELOG, flow doc trỏ `path:line`. |
 

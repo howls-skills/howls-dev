@@ -7,11 +7,13 @@ created: YYYY-MM-DD
 # Fix batch `fix-NN`
 
 > Written by `dev-bugfix batch`. `NN` = the number of the bug batch it answers. Canonical format:
-> pm-orchestrate (howls-pm) `references/handoff.md`. Only fixed bugs are rows; delete the `>` lines.
+> pm-orchestrate (howls-pm) `references/handoff.md`. Rows: fixed bugs, and `wontdo` bugs (not a bug / not to be
+> fixed) confirmed by the user or PM; delete the `>` lines.
 
 | Testcase_ID | Root cause | Fix (files) | Regression unit test | Status |
 | --- | --- | --- | --- | --- |
 | `<ID>` | <mechanism, one sentence> · `<confirm cmd>` | `<path>`, `<path>` | `<test file> › <name>` \| runtime-only: <why> | fixed |
+| `<ID>` | wontdo: <by design per SRS §<n> \| duplicate of `<ID>` \| intended behaviour> · confirmed by <user\|PM> | - | - | wontdo |
 
 ## Not fixed
 

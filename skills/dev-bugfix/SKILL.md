@@ -30,7 +30,9 @@ win over this file (naming: see pm-evolve (howls-pm) references/constitution.md)
 | `reproduce <slug>` | An existing diagnosis file | The smallest reproduction and its evidence line, appended to the file |
 
 - Bug and fix batch formats are canonical in pm-orchestrate (howls-pm) `references/handoff.md`; the fix table is
-  `Testcase_ID | Root cause | Fix (files) | Regression unit test | Status (fixed)`.
+  `Testcase_ID | Root cause | Fix (files) | Regression unit test | Status (fixed | wontdo)`.
+- `wontdo` = not a bug or not to be fixed (by design, duplicate, intended behaviour), confirmed by the user or PM:
+  the reason goes in Root cause, Fix (files) and Regression unit test are `-`.
 - `fix-NN` answers `bug-NN` (same number). Evidence line: `REPRO: <cmd> exit <code> · <what it showed>`.
 - `<slug>` = the run slug when `pm-orchestrate` has a run open, else a short kebab-case name of the symptom.
 
@@ -45,7 +47,8 @@ win over this file (naming: see pm-evolve (howls-pm) references/constitution.md)
 4. Sweep: per fixed mechanism, run the matched case's Sweep command (`pm-case-study`), else one grep for the
    faulty pattern; same-mechanism hits are fixed in this batch or listed under `## Not fixed` as `sweep: <path>`.
 5. After the last fix: the full unit suite once and the coverage gate of `dev-implement` on the changed files.
-6. Write `fix-NN.md`: one row per fixed bug, Status `fixed`; everything else under `## Not fixed` with the reason.
+6. Write `fix-NN.md`: one row per fixed bug, Status `fixed`; one row per confirmed `wontdo` bug with the reason;
+   everything else under `## Not fixed` with the reason (to PM).
    Report to the PM, who hands it to `tester-run retest fix-NN`.
 
 ## References to load
@@ -69,7 +72,8 @@ win over this file (naming: see pm-evolve (howls-pm) references/constitution.md)
 5. Before reading code: grep the exact error tokens in the repo and `.howl/pm/study/` (recall via `pm-case-study`
    when installed). A past-case hit is a hypothesis with its confirm command, not a conclusion.
 6. The expected behaviour is the SRS (`.howl/ba/srs/<slug>.md`). Tester's Expected disagrees with the SRS, or the
-   SRS is silent → `Not fixed: <why> (to PM)`; never decide the requirement here.
+   SRS is silent → `Not fixed: <why> (to PM)`; never decide the requirement here. A `wontdo` row needs the user's
+   or PM's confirmation.
 7. Never write to a shared database, deploy, migrate or push. Commit only when the PM's brief says so.
 8. Never edit a test, loosen an assertion, or "fix" the symptom (hide the button, swallow the error, add a retry)
    to make a report disappear. Never mark a bug `verified` — only the tester does.
@@ -81,7 +85,7 @@ win over this file (naming: see pm-evolve (howls-pm) references/constitution.md)
 
 ### Done — bugfix `<bug-NN | slug>`
 
-- `fix-NN.md` written: fixed N · not fixed N (one sub-bullet each with the reason).
+- `fix-NN.md` written: fixed N · wontdo N · not fixed N (one sub-bullet each with the reason).
 - Per fixed row: `Testcase_ID` · root cause · regression test.
 - `SWEEP:` hits fixed N · listed N.
 - Suite `<cmd>` exit 0 · `COVERAGE:` line.

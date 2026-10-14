@@ -2,6 +2,12 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [3.1.0] - 2026-10-14
+
+### Changed
+
+- `dev-bugfix`: batch fix `fix-NN.md` có Status `fixed | wontdo`; bug không phải bug / không sửa (theo thiết kế, trùng, hành vi đúng), đã được user hoặc PM xác nhận, ghi một row `wontdo` với lý do ở cột Root cause (Fix files, Regression test = `-`) thay vì bỏ khỏi bảng. Bug dev không sửa được vẫn nằm ở `## Not fixed` chuyển PM.
+
 ## [3.0.2] - 2026-10-12
 
 ### Changed
