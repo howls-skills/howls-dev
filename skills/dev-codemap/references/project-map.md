@@ -28,7 +28,7 @@ that does not apply says `none found` in one line.
 
 ## Staleness rule
 
-The map is stale when **any** of these holds; `pm-orchestrate` (or the user) then runs `dev-codemap --refresh`:
+The map is stale when **any** of these holds; `pm-orchestrate` (or the user) then runs `dev-codemap learn --refresh`:
 
 1. `.howl/dev/project.md` is missing.
 2. `verified_sha` is more than 30 commits behind `HEAD` (`git rev-list --count <verified_sha>..HEAD`).

@@ -1,28 +1,28 @@
 # howls-dev
 
-Plugin Claude Code độc lập (5 skill vai Dev trong `skills/`); marketplace `howls-skills` ở repo riêng: https://scm.howlpendragon.io.vn/howls-skills/howls-skills.git.
+Standalone Claude Code plugin (5 Dev-role skills in `skills/`); the `howls-skills` marketplace lives in its own repo: https://github.com/howls-skills/howls-skills-marketplace.git.
 
-## Nguồn version
+## Version source
 
 - `.claude-plugin/plugin.json` → `version`.
-- Sau khi release: sync `version` của entry `howls-dev` trong `.claude-plugin/marketplace.json` của repo marketplace.
+- After a release: sync the `version` of the `howls-dev` entry in `.claude-plugin/marketplace.json` of the marketplace repo.
 
-## Quy tắc bump version + changelog (bắt buộc)
+## Version bump + changelog rules (mandatory)
 
-- Mọi commit sửa nội dung ⇒ cùng commit đó nâng version + thêm mục `CHANGELOG.md`. Không bump khi chỉ sửa `CLAUDE.md`, `.gitignore`.
-- Semver: patch = fix, docs, refactor không đổi hành vi; minor = thêm skill/reference/template/tính năng, đổi hành vi tương thích ngược; major = đổi tên skill, đường dẫn đầu ra dưới `.howl/`, khoá `.howl/config.yaml`, hành vi mặc định.
-- Nhiều thay đổi một commit ⇒ lấy mức cao nhất, bump một lần.
-- Mục changelog: `## [x.y.z] - YYYY-MM-DD` (ngày hôm nay, ISO), nhóm `### Added / Changed / Fixed / Removed`, mỗi dòng nói việc gì thay đổi cho người dùng.
-- Không có smoke test (plugin chỉ có Markdown); trước khi commit tự rà link tương đối giữa các file còn đúng và grep tên skill cũ.
-- Sau khi commit: `git tag v<version>`.
-- Commit message theo Conventional Commits, tiếng Việt.
+- Every commit that changes content ⇒ the same commit bumps the version and adds a `CHANGELOG.md` entry. No bump when only `CLAUDE.md` or `.gitignore` changes.
+- Semver: patch = fix, docs, refactor with no behaviour change; minor = new skill/reference/template/feature, backward-compatible behaviour change; major = renaming a skill, an output path under `.howl/`, a `.howl/config.yaml` key, or default behaviour.
+- Several changes in one commit ⇒ take the highest level, bump once.
+- Changelog entry: `## [x.y.z] - YYYY-MM-DD` (today, ISO), groups `### Added / Changed / Fixed / Removed`, each line says what changed for the user.
+- No smoke test (the plugin is Markdown only); before committing check that relative links between files still resolve and grep for old skill names.
+- After committing: `git tag v<version>`.
+- Commit messages follow Conventional Commits, in Vietnamese.
 
-## Quy ước
+## Conventions
 
-- Nội dung SKILL.md, reference, template: tiếng Anh. README, CHANGELOG, CLAUDE.md: tiếng Việt.
-- Không ghi tên dự án, URL, tên người, đường dẫn máy cụ thể vào skill; skill không gắn với stack nào — lệnh và cấu trúc luôn phát hiện từ repo hoặc `.howl/config.yaml`.
-- Mỗi quy tắc nằm ở đúng một skill; skill khác chỉ dẫn tên skill đó. Skill của plugin khác (`pm-*`, `ba-*`, `tester-*`, `devops-*`) chỉ được nhắc theo tên, kèm phương án khi chưa cài.
-- Tên skill `dev-<chức năng>`; mỗi skill có 1 dòng nạp override dự án `.claude/skills/<skill>-x-*` (quy tắc đặt tên: `pm-evolve` của howls-pm, `references/constitution.md`).
-- Dev chỉ plan task, code, unit test, review chéo, fix bug, tài liệu dev; không viết test case blackbox, không sửa SRS/design, không deploy.
-- Schema `.howl/config.yaml` chỉ mô tả trong README của plugin này.
-- SKILL.md ≤ 200 dòng; chi tiết ở `references/`, mẫu ở `templates/`.
+- CLAUDE.md in English; README + CHANGELOG follow DOC_LANG (Vietnamese); commit messages Conventional Commits in Vietnamese; skill content (SKILL.md, references, templates) in English.
+- Do not put project names, URLs, personal names or machine paths in skills; skills are not tied to any stack: commands and structure are always detected from the repo or `.howl/config.yaml`.
+- Each rule lives in exactly one skill; other skills only point to that skill by name. Skills of other plugins (`pm-*`, `ba-*`, `tester-*`, `devops-*`) are mentioned by name only, with a fallback when not installed.
+- Skill names are `dev-<function>`; each skill has one line loading the project override `.claude/skills/<skill>-x-*` (naming rules: `pm-evolve` of howls-pm, `references/constitution.md`).
+- Dev only plans tasks, codes, writes unit tests, cross-reviews, fixes bugs and writes dev docs; no blackbox test cases, no SRS/design edits, no deploys.
+- The `.howl/config.yaml` schema is described only in this plugin's README.
+- SKILL.md ≤ 200 lines; details in `references/`, samples in `templates/`.

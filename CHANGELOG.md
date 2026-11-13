@@ -2,6 +2,25 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [3.2.0] - 2026-11-13
+
+### Added
+
+- `dev-docs`: thay đổi phá vỡ tương thích ghi thành bullet bắt đầu bằng `**BREAKING:**` (`devops-release` dựa vào dấu này để chọn bump major).
+- `dev-bugfix`: nêu thứ tự công cụ tự động hoá trình duyệt: CLI trình duyệt nhúng của Orca (`orca snapshot`, `orca console`, `orca network`), rồi Playwright MCP, rồi chrome-devtools MCP; không có thì báo rõ và dùng các lớp bằng chứng khác.
+- `dev-implement`: định nghĩa `<task base>` là commit của `feat/<slug>` khi PM giao task brief.
+
+### Changed
+
+- Link cài đặt và link repo trỏ về GitHub (`github.com/howls-skills`, nguồn chuẩn); scm là bản dự phòng.
+- README: ví dụ `envs.<env>.health` dùng đường dẫn `/health`, ghi chú URL tuyệt đối cũng được chấp nhận (khớp howls-devops).
+- `dev-codemap`: thống nhất một cách viết lệnh `learn [<dir>] [--refresh]` ở SKILL.md, `argument-hint` và `references/project-map.md`.
+- `dev-implement`: rút gọn `description` xuống ≤ 1024 ký tự, giữ nguyên câu kích hoạt và phần `Not for`.
+
+### Fixed
+
+- `dev-docs`: template `CHANGELOG.template.md` bỏ bullet mẫu dưới `## [Unreleased]`, file chưa sửa đọc như rỗng.
+
 ## [3.1.0] - 2026-10-14
 
 ### Changed

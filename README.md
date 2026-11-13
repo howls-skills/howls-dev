@@ -21,24 +21,24 @@ Project override: có `.claude/skills/<skill>-x-*/SKILL.md` trong dự án thì 
 ## Cài đặt
 
 ```bash
-claude plugin marketplace add https://scm.howlpendragon.io.vn/howls-skills/howls-skills.git
+claude plugin marketplace add https://github.com/howls-skills/howls-skills-marketplace.git
 claude plugin install howls-dev@howls-skills
 ```
 
-Repo: https://scm.howlpendragon.io.vn/howls-skills/howls-dev.git
+Repo: https://github.com/howls-skills/howls-dev.git
 
 ## Cài bằng npx skills (claude, codex, agy)
 
 Cài vào dự án (bản gốc ở `.agents/skills/`: codex và agy đọc trực tiếp, claude qua symlink `.claude/skills/`):
 
 ```bash
-npx skills add https://scm.howlpendragon.io.vn/howls-skills/howls-dev.git -a claude-code -a codex -a antigravity-cli -y
+npx skills add https://github.com/howls-skills/howls-dev.git -a claude-code -a codex -a antigravity-cli -y
 ```
 
 Cài global (bản gốc `~/.agents/skills`, symlink sang `~/.claude/skills`, `~/.codex/skills`): thêm `-g`.
 
 ```bash
-npx skills add https://scm.howlpendragon.io.vn/howls-skills/howls-dev.git -a claude-code -a codex -a antigravity-cli -y -g
+npx skills add https://github.com/howls-skills/howls-dev.git -a claude-code -a codex -a antigravity-cli -y -g
 ```
 
 agy global: agy không đọc `~/.gemini/antigravity-cli/skills`; tạo một lần (thư mục config dùng chung cho mọi account hag):
@@ -74,15 +74,16 @@ envs:                     # devops-deploy, devops-monitor (howls-devops)
   test:
     deploy: ./scripts/deploy.sh test     # lệnh deploy, chạy từ thư mục gốc repo
     url: https://test.example.com        # URL môi trường test
-    health: https://test.example.com/health
+    health: /health                      # đường dẫn (nối vào url) hoặc URL tuyệt đối
   prod:
     deploy: ./scripts/deploy.sh prod     # chỉ chạy khi user xác nhận
     url: https://example.com
-    health: https://example.com/health
+    health: /health
 ```
 
 - `commands.*`: mỗi lệnh chạy ở thư mục gốc repo; thiếu khoá nào thì skill tự phát hiện từ repo (`package.json` scripts, `pyproject.toml`, `pom.xml`, `build.gradle`, `go.mod`, `Cargo.toml`, `Makefile`, `CLAUDE.md` / `AGENTS.md`). Không phát hiện được → bước đó báo `pending: no <step> command`, không tự bịa lệnh.
 - `commands.coverage` phải sinh báo cáo đọc được số nhánh (bảng lệnh theo hệ sinh thái: `dev-implement` `references/coverage.md`).
+- `envs.<env>.health`: đường dẫn (`/health`, nối vào `url`) hoặc URL tuyệt đối (`https://…`, dùng nguyên); cả hai đều hợp lệ.
 - `envs`: không ghi secret; secret chỉ qua biến môi trường. Thiếu `envs` thì devops hỏi hoặc PM ghi cách chạy local.
 - Không có file → phát hiện toàn bộ; skill không tự tạo file này.
 

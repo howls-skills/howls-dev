@@ -1,7 +1,7 @@
 ---
 name: dev-codemap
-description: 'Dev role: builds or refreshes `.howl/dev/project.md`, a verified map of an existing codebase — modules and entry points, request chains (endpoint → handler → service → storage), screens and client calls, runtime wiring, run caveats — by fanning out at most five read-only Explore agents with fixed scopes and path-checking every claim. Any language or stack. Use when asked to "learn the codebase", "get up to speed", "map this project", "refresh project map", "làm quen codebase", or when pm-orchestrate finds the map missing or stale. Commands: `learn [<dir>]` · `learn [<dir>] --refresh`. Not for: reading every file to summarise it, SRS or design/ADRs (ba-srs, ba-design), test cases (tester-testcase), changing code, or a question one grep answers.'
-argument-hint: "[<dir>] [--refresh]"
+description: 'Dev role: builds or refreshes `.howl/dev/project.md`, a verified map of an existing codebase — modules and entry points, request chains (endpoint → handler → service → storage), screens and client calls, runtime wiring, run caveats — by fanning out at most five read-only Explore agents with fixed scopes and path-checking every claim. Any language or stack. Use when asked to "learn the codebase", "get up to speed", "map this project", "refresh project map", "làm quen codebase", or when pm-orchestrate finds the map missing or stale. Commands: `learn [<dir>] [--refresh]`. Not for: reading every file to summarise it, SRS or design/ADRs (ba-srs, ba-design), test cases (tester-testcase), changing code, or a question one grep answers.'
+argument-hint: "learn [<dir>] [--refresh]"
 ---
 
 # Codebase map

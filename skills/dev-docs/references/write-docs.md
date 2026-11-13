@@ -49,6 +49,8 @@ Keep a Changelog. `CHANGELOG.md` absent → create it from
 | anything removed (endpoint, screen, field, command) | `### Removed` |
 | security fix | `### Security` |
 
+- A breaking change is written as a bullet starting with `**BREAKING:**` (`devops-release` looks for that marker to
+  pick a major bump).
 - Bullet: `- <area>: <user-visible change> — SRS \`<slug>\`` (drop the suffix when no SRS exists). One line, one
   change; every bullet has a diff hunk or commit behind it.
 - Bullets go under `## [Unreleased]`, in the matching `###` (created when absent), keeping the file's existing

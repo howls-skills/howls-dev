@@ -23,7 +23,7 @@ Goal: see the failure once, on purpose, with a recorded command.
 | Service / domain / authorization logic | A unit test, named but not yet written | `REPRO: <test cmd filtered to it> exit 1 · <message>` (only if it exists) |
 | Client logic (state, API-client error mapping) | A unit test name plus the fake response it needs | same |
 | API (status, body, headers) | `curl -si` with the failing payload, or the browser's network entry | `REPRO: <METHOD> <path> → <status> · <code> · <correlation id>` |
-| UI runtime only (render, navigation, i18n, CSS) | Browser automation: navigate → wait → console + snapshot | `REPRO: <url> · console <n> errors · <first error line>` |
+| UI runtime only (render, navigation, i18n, CSS) | Browser automation (order in §2): navigate → wait → console + snapshot | `REPRO: <url> · console <n> errors · <first error line>` |
 | Startup / configuration | The server or container log filtered to the tokens | `REPRO: <log cmd> \| grep -n "<token>" · <line>` |
 | Build / compile | The project's build command, then the same with the toolchain version the project pins | `REPRO: <build cmd> exit 1 · <first error line>` |
 
@@ -49,6 +49,9 @@ line that matters.
 | Tests | the existing tests for the path, filtered | already covered and passing → the bug is elsewhere; failing → that is the reproduction |
 | Build | toolchain versions, effective configuration, dependency resolution | the version that ran vs what the project pins |
 
+- Browser automation order: Orca's embedded browser CLI when Orca is running (`orca snapshot`, `orca console`,
+  `orca network`), else Playwright MCP, else chrome-devtools MCP; none available → say so and continue with the
+  other evidence layers.
 - A hidden button is not authorization: when UI and direct call differ, the backend gap is a security finding
   regardless of the UI.
 - A line that supports or refutes no hypothesis is dropped.

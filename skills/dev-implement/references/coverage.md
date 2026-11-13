@@ -34,7 +34,8 @@ Take the first that exists:
 
 ## 2. Scope: changed source files
 
-1. Changed files: `git diff --name-only <task base>` plus untracked new files of the task.
+1. Changed files: `git diff --name-only <task base>` plus untracked new files of the task. `<task base>` = the commit of `feat/<slug>` when the PM handed out the
+   task brief (pm-orchestrate flow step 3).
 2. Keep source files only: drop tests, fixtures, generated, vendored, config, markup, styles.
 3. Sum hit / total branches over those files from the report; files with 0 branches count toward nothing.
 4. The whole-repo percentage may be reported, but the gate is the changed-file number.
