@@ -8,12 +8,10 @@ The mode decides **when** a test runs, never **whether** it is written first.
 
 | Mode | `red` | `green` | Evidence |
 | --- | --- | --- | --- |
-| `deferred` | Write the test, do not run it | Once, in the task-end `coverage` run | `TEST-FIRST:` lines + that single log |
-| `strict` | Write and run | Right after the minimal code, per behaviour | `RED` → `GREEN` per behaviour |
+| `deferred` (default inside a `pm-orchestrate` run) | Write the test, do not run it | Once, in the task-end `coverage` run | `TEST-FIRST:` lines + that single log |
+| `strict` (standalone, bug fixes, or the user asks) | Write and run: must fail for the stated reason | Right after the minimal code, same command | `RED` → `GREEN` per behaviour |
 
-- `deferred` buys one test pass per task instead of two per behaviour. It keeps the ordering guarantee — the
-  `TEST-FIRST:` line predates the production edit — and gives up only the per-task observation of the failure.
-- Pick `strict` for a bug fix (you need to *see* the reproduction), for standalone use, or when the user asks.
+`deferred` keeps the ordering guarantee (the `TEST-FIRST:` line predates the production edit).
 
 ## The Iron Law
 
@@ -22,8 +20,9 @@ NO PRODUCTION LOGIC WITHOUT ITS TEST WRITTEN FIRST
 (strict: ...SEEN FAILING FIRST)
 ```
 
-A test written after the code tests what you remembered, not what you forgot. Wrote the code first? Delete it,
-then implement again from the test.
+Wrote the code first? Delete it, then implement again from the test. No exception without an explicit user
+decision. Never edit a test, loosen an assertion, add a skip or widen a matcher to make a suite green: fix the
+code.
 
 ## RED → verify → GREEN → verify → REFACTOR
 
@@ -47,10 +46,8 @@ Verify-RED outcomes (under `deferred`, read the same three cases off the task-en
 | Excuse | Reality |
 | --- | --- |
 | "Too simple to break" | One-line permission checks are where the worst findings live. The test costs a minute. |
-| "I'll write the tests after" | Tests after answer "what does this do?"; tests first answer "what should this do?". |
 | "`deferred` means I can skip the test until the end" | It delays the *run*, never the *writing*. A task with no `TEST-FIRST:` line is a red flag. |
 | "I clicked through it, it works" | No record, no re-run, and no coverage of a direct API call bypassing the UI. |
-| "Deleting two hours of code is wasteful" | The hours are spent either way; untested code is waste with interest. |
 | "It is only a copied template" | Unmodified → out of scope. Change one line of logic and it needs a test. |
 | "This framework is hard to test" | Inject the boundary (storage, client, clock) through the constructor/parameters. A unit that truly needs the whole runtime is a design finding. |
 | "The test runner is not installed" | That is `pending`, not "no test". Write it and name the install command. |
@@ -61,7 +58,6 @@ Verify-RED outcomes (under `deferred`, read the same three cases off the task-en
 - Production code exists and no `TEST-FIRST:` (or `RED:`) line predates it.
 - The new test passed on its first run against code it was not written for.
 - You cannot explain in one sentence why the test failed.
-- You edited an assertion, added a skip or widened a matcher after seeing red.
 - The evidence is "should pass now", "looks right", or a subagent's word.
 - The test only asserts that a mock was called.
 - "And" in a test name; "just this once" in your reasoning.
@@ -100,8 +96,6 @@ def test_reviewer_cannot_approve_own_submission():
 RED: pytest tests/test_approval.py -k own_submission exit 1 · 1 failed: test_reviewer_cannot_approve_own_submission
   DID NOT RAISE Forbidden — status APPROVED
 ```
-
-The record was approved: the bug is reproduced, not a typo.
 
 **GREEN** — minimal, in the application service (not the handler, not the UI):
 

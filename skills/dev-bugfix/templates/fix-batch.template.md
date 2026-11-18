@@ -1,10 +1,9 @@
 ---
-batch: fix-NN
-answers: .howl/tester/batches/bug-NN.md
-created: YYYY-MM-DD
+answers: bug-NN
 ---
 
-# Fix batch `fix-NN`
+# Fix batch fix-NN
+- branch: <branch> · commit: <sha> · created: <yyyy-mm-dd hh:mm>
 
 > Written by `dev-bugfix batch`. `NN` = the number of the bug batch it answers. Canonical format:
 > pm-orchestrate (howls-pm) `references/handoff.md`. Rows: fixed bugs, and `wontdo` bugs (not a bug / not to be

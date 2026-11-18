@@ -2,6 +2,31 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [4.0.0] - 2026-11-18
+
+Đợt hấp thu điểm mạnh từ bộ skill của Matt Pocock (sau benchmark N4 + N6 trên ecommune) và cô đọng: mỗi luật một chủ.
+
+### Added
+
+- `dev-implement`: test đặt theo điểm đặt test (seam). Task plan có cột `Seam` và dòng `Verify`; có design thì seam lấy từ `## Test seams` (thiếu là `design gap:`), không có design thì dev nêu seam trong task plan để PM duyệt. Tại seam, phụ thuộc chạy được ở máy (CSDL, HTTP nội bộ, queue) chạy thật, chỉ mock thứ ngoài hệ thống; không chạy được thì ghi `pending` kèm lệnh.
+- `dev-implement`: không chồng test: hành vi đã chứng minh ở seam thì không viết thêm test tầng dưới; unit test tầng dưới chỉ cho nhánh seam test không chạm tới.
+- `dev-bugfix`: phải có một lệnh tái hiện (đỏ được, xác định, nhanh, agent tự chạy) trước khi sửa; giả thuyết viết dạng kiểm chứng được; log debug gắn `[DEBUG-<4 ký tự>]` và grep sạch trước khi viết fix batch; mọi giả thuyết bị bác thì thu nhỏ ca tái hiện; có `git bisect run` cho lỗi hồi quy.
+- `dev-review`: kiểm tra mức code từng nằm ở mục SOLID của `pm-orchestrate` (nhánh `if status ==` thay cho bảng transition, collaborator tự dựng trong logic).
+
+### Changed
+
+- **BREAKING:** `dev-review` bỏ mức `should`: chỉ còn `block` (phải sửa trước merge) và `nit`. Mọi mục `should` cũ thành `block`.
+- `dev-review`: review theo hai trục, báo riêng `Spec` (mỗi phát hiện trích dòng SRS / design, loại `missing | scope creep | wrong`) và `Standards`; có subagent thì hai reviewer chạy song song.
+- Một chủ cho từng luật: cổng C1 (`coverage.md`), thứ tự tìm lệnh (`check.md` §1), chế độ và Iron Law (`tdd.md`), mock và CSDL thật (`writing-good-tests.md` §4), định dạng fix batch (`pm-orchestrate` `handoff.md`).
+- Mô tả của 5 skill rút từ ~740–1.020 xuống ≤ 450 ký tự; bỏ các mục "When to use" và "Previous / next phase" lặp mô tả.
+
+### Fixed
+
+- Cổng C1: phạm vi rỗng thì ghi `C1: n/a (no source in scope)` và qua cổng; script có logic riêng trong `tests/` vẫn tính là mã nguồn.
+- Assert stdout / file sinh ra không còn bị coi là dấu hiệu xấu khi output chính là hành vi.
+- Task plan ghi rõ `<slug>-t<n>` là task `T-0<n>` trong plan của PM.
+- `dev-docs`: repo không có mục unreleased thì trả bullet cho PM, không tự đặt version.
+
 ## [3.2.0] - 2026-11-13
 
 ### Added

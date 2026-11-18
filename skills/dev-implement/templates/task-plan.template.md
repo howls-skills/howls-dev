@@ -1,5 +1,5 @@
 ---
-task: <slug>-t<n>
+task: <slug>-t<n>       # task T-0<n> of the PM plan .howl/pm/plans/<slug>.md
 srs: .howl/ba/srs/<slug>.md
 design: .howl/ba/design/<slug>.md
 mode: deferred         # deferred | strict
@@ -26,13 +26,14 @@ One sentence: what the task delivers, in the SRS's words.
 
 ## Behaviours → tests
 
-| # | Behaviour (from the source row) | Test (`file › name`) |
-| --- | --- | --- |
-| 1 | <observable result> | `<test file> › <name stating the break>` |
+| # | Behaviour (from the source row) | Seam (design `## Test seams`) | Test (`file › name`) |
+| --- | --- | --- | --- |
+| 1 | <observable result> | <seam> | `<test file> › <name stating the break>` |
 
-## Coverage
+## Verify and coverage
 
-Command `<coverage cmd>` · scope: the source files in Files · target C1 ≥ 90%.
+- Verify: `<the task's Verify command from the PM's plan>`
+- Coverage: `<coverage cmd>` · scope: the source files in Files · the C1 gate.
 
 ## Out of scope / questions
 

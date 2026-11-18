@@ -1,12 +1,12 @@
 # Check — static, unit, coverage, parity
 
-Load for `check`. Runs once per review, in order; the loop is capped: 1 inspect pass → 1 confirmation pass after
-the implementer's fix. Record every command and exit code.
+Load for `check`. Runs once per review, in order (loop cap: rule 5). Record every command and exit code. §1 is the
+single owner of the command lookup order for every howls skill.
 
 ## 1. Resolve commands
 
-For each step `lint`, `typecheck`, `build`, `test`, in this order, take the first that exists (`coverage`: the
-resolution in `dev-implement` `references/coverage.md`):
+For each step `lint`, `typecheck`, `build`, `test`, `coverage`, take the first that exists (`coverage` manifest
+table: `dev-implement` `references/coverage.md`):
 
 1. `.howl/config.yaml` → `commands.<step>` (run from the repo root).
 2. A run/verify caveat in `.howl/dev/project.md` (the non-obvious invocation wins over the obvious one).
@@ -35,10 +35,9 @@ Run in order: lint → typecheck → build → test → coverage.
   disable a rule.
 - Dependencies not installed, offline, database missing → `pending: <what is missing>` and the exact command the
   owner must run.
-- Output must be pristine: a passing suite that prints stack traces or new warnings is a `should`.
+- Output must be pristine: a passing suite that prints stack traces or new warnings is a `block`.
 - The test count vs the `TEST-FIRST:` / `RED:` lines in the task plan's Evidence is the TDD trail (`dev-implement`).
-- Coverage: C1 of the changed source files ≥ 90% (scope and statement-only rule: `dev-implement`
-  `references/coverage.md`); below → `block` listing the uncovered branches.
+- Coverage: the C1 gate (`dev-implement` `references/coverage.md`); below → `block` listing the uncovered branches.
 
 ## 3. Production parity
 
@@ -54,18 +53,18 @@ or matches the deploy origin; no secret or `.env` value inlined (`grep -rIn` for
 
 ## 4. Evidence by change type
 
-A touched row without its unit evidence → `block`, one finding per row.
+A touched row without its unit evidence → `block`, one finding per row. A seam test with real dependencies is
+evidence for every row it exercises.
 
 | Change type | Minimum unit evidence |
 | --- | --- |
 | Domain / service logic | Invariants, authorization, transitions, conflict/idempotency |
-| Query / storage | Tests against the real database engine (not an in-memory substitute): scope, pagination/sort, unique constraints |
+| Query / storage | Real-engine tests (`dev-implement` `references/writing-good-tests.md` §4): scope, pagination/sort, unique constraints |
 | API handler | Status/body/error mapping, validation, authn/authz (service stubbed) |
 | UI component | States (`loading/empty/error/saving`), `allowedActions` gating, error mapping |
 
-An in-memory database or mocked driver for the query row is `pending`, graded `block` until the owner runs the
-named command. Running the app, browser checks and acceptance belong to `tester-run`; pipelines and deploys to
-howls-devops.
+A `pending` query row is graded `block` until the owner runs the named command. Running the app, browser checks
+and acceptance belong to `tester-run`; pipelines and deploys to howls-devops.
 
 ## 5. Report
 

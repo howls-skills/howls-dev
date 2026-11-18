@@ -27,7 +27,8 @@ Good names: `submit_from_approved_is_rejected_as_invalid_transition`,
 
 ## 2. Derive the expected value by hand
 
-An expectation computed by the code under test passes whatever the code does.
+An expectation computed by the code under test is a tautology: it passes whatever the code does. Take it from an
+independent source (the SRS row, a hand calculation).
 
 ```ts
 // ❌ mirror assertion
@@ -55,9 +56,13 @@ these fields") — then capture the argument and assert its fields.
 
 ## 4. Mock only at process boundaries
 
+Unit tests:
+
+In a unit test, below the seam:
+
 | Dependency | Mock it? |
 | --- | --- |
-| Database / repository | Yes — stub reads, capture writes. Query behaviour itself gets a real-engine test |
+| Database / repository | Yes — stub reads, capture writes. Query and migration behaviour get a real-engine test; an in-memory substitute or mocked driver there is `pending`, naming the command the owner must run |
 | HTTP / network / message broker | Yes |
 | Clock, randomness, filesystem | Yes — inject them |
 | Authorization component | **No** — build the real one with a fixture identity; mocking it deletes the rule under test |
@@ -68,6 +73,14 @@ these fields") — then capture the argument and assert its fields.
 - Before mocking a method, list its side effects; if the test depends on one, you are mocking too high.
 - Fake responses mirror the **complete** real shape (`version`, `allowedActions`, pagination fields). A partial
   fixture passes the test and breaks the screen.
+
+Seam tests: each behaviour the task delivers has one test driving the seam in the task plan's `Seam` column (from
+the design's `## Test seams`; no design → named in the plan by the same rule, the highest seam that can drive the
+behaviour, approved with it). At a seam, in-process code is real and local-substitutable dependencies (database,
+internal HTTP, queue, the filesystem in a temp directory) run for real; only remote-owned and true-external dependencies are mocked, at the boundary.
+The real dependency cannot run here → the row is `pending: <command the owner must run>`, never a mock passed off
+as the seam test. Do not layer: a behaviour proved at a seam gets no second test lower down; a lower-level unit
+test exists only for branches the seam test cannot reach (what the C1 gate asks for).
 
 ## 5. Test-only code stays in tests
 
@@ -106,6 +119,7 @@ A mutation nothing catches means the behaviour is unprotected — or the test is
 - Setup and assertion share the same object or builder.
 - The test can only fail by throwing (no assertion on a value).
 - Mock setup is more than half the test.
-- The test asserts a log line, a comment or a file's text.
+- The test asserts a log line, a comment or a file's text — unless that output is the behaviour (CLI stdout, a
+  generated report).
 - The test would still pass if the feature were deleted.
 - A helper on a production unit is called from tests only.

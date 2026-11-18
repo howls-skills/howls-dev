@@ -1,17 +1,14 @@
 # Coverage gate (C1 ≥ 90%)
 
-Load for `coverage`. C1 = branch coverage: every outcome of every decision (`if`/`else`, `case`, `&&`/`||`
+Owner of the C1 gate. C1 = branch coverage: every outcome of every decision (`if`/`else`, `case`, `&&`/`||`
 short-circuit, `?:`, loop entered / skipped) executed by at least one test. Gate: ≥ 90% over the task's changed
-source files. Record `COVERAGE: <cmd> exit <code> · branches <hit>/<total> = <n>% on <k> changed files`.
+source files (§2). Record the `COVERAGE:` evidence line.
 
 ## 1. Resolve the command
 
-Take the first that exists:
-
-1. `.howl/config.yaml` → `commands.coverage` (run from the repo root; must produce a machine-readable report).
-2. A coverage caveat in `.howl/dev/project.md`, or `CLAUDE.md` / `AGENTS.md`.
-3. The table below, using the runner already configured in the repo. Coverage plugin not installed →
-   `pending: install <plugin>` with the exact command; never install it silently.
+Lookup order, launcher and monorepo rules: `dev-review` `references/check.md` §1 (key `commands.coverage`; it must
+produce a machine-readable report). Manifest step: this table, with the runner already configured. Coverage plugin
+not installed → `pending: install <plugin>` with the exact command; never install it silently.
 
 | Ecosystem / runner | Command (branch coverage, machine-readable report) | Branch numbers in |
 | --- | --- | --- |
@@ -28,19 +25,17 @@ Take the first that exists:
 | Go | `go test -coverprofile=cover.out ./...` | **statement-only** |
 | Rust | `cargo llvm-cov --json` (`--branch` needs nightly) | **statement/region-only** on stable |
 
-- Package-manager lockfile decides the launcher (`pnpm`, `yarn`, `npm`, `bun`, `uv`, `poetry`); prefer local
-  binaries over `npx`.
-- Monorepo: run in the affected package only.
-
 ## 2. Scope: changed source files
 
 1. Changed files: `git diff --name-only <task base>` plus untracked new files of the task. `<task base>` = the commit of `feat/<slug>` when the PM handed out the
    task brief (pm-orchestrate flow step 3).
-2. Keep source files only: drop tests, fixtures, generated, vendored, config, markup, styles.
+2. Keep source files only: drop tests, fixtures, generated, vendored, config, markup, styles. A test is a file
+   the runner collects; a script with its own logic stays source even under `tests/`.
 3. Sum hit / total branches over those files from the report; files with 0 branches count toward nothing.
+   Nothing left in scope → `C1: n/a (no source in scope)`; the gate passes.
 4. The whole-repo percentage may be reported, but the gate is the changed-file number.
 
-## 3. Below 90%
+## 3. Below the gate
 
 - List each uncovered branch as `file:line — condition outcome never taken`.
 - For each: write the missing test first (`red` → `green`), or delete the branch if no requirement needs it.
@@ -50,5 +45,5 @@ Take the first that exists:
 
 ## 4. Statement-only tools
 
-Go, Rust stable and line-only PHP drivers cannot measure branches. Gate on statements ≥ 90% over the same scope
-and write `C1: statement-only (<tool>)` in the evidence; `dev-review` treats it as accepted, not as C1 proven.
+Go, Rust stable and line-only PHP drivers cannot measure branches. Gate on statements at the same threshold and
+scope and write `C1: statement-only (<tool>)` in the evidence; `dev-review` treats it as accepted, not as C1 proven.

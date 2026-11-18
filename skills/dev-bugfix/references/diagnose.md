@@ -1,9 +1,8 @@
 # Diagnose
 
-Load for `diagnose`, `reproduce` and the diagnosis step of `batch`. Four steps: reproduce → evidence → hypotheses
-→ confirm. Standalone, the output is the file shaped by
-[../templates/diagnosis.template.md](../templates/diagnosis.template.md); in a batch, the root cause goes into the
-fix-batch row.
+Load for `diagnose`, `reproduce` and the diagnosis step of `batch`: reproduce → evidence → hypotheses → confirm.
+Standalone output: [../templates/diagnosis.template.md](../templates/diagnosis.template.md); in a batch, the root
+cause goes into the fix-batch row.
 
 ## 0. Before reading code
 
@@ -16,7 +15,9 @@ fix-batch row.
 
 ## 1. Reproduce
 
-Goal: see the failure once, on purpose, with a recorded command.
+One reproduction command first: red-capable (fails while the bug exists), deterministic, fast, agent-runnable.
+No fix before it exists. None can be built (no app, no data) → `repro: not reproduced — needs <what>`, continue
+with static evidence only; the row goes under the fix batch's `Not fixed` as `hypothesis only`.
 
 | Where the symptom lives | Smallest reproduction | Evidence line |
 | --- | --- | --- |
@@ -31,9 +32,8 @@ Goal: see the failure once, on purpose, with a recorded command.
   `dev-implement`; during diagnosis only its name and the assertion it will make.
 - A build that fails only under the build tool/CI: compare the toolchain that actually ran (`<tool> --version`
   inside and outside) and the effective configuration value (parent/inherited config counts).
-- Not reproducible now (no running app, no data, no account, no database) → `repro: not reproduced — needs
-  <what>` and continue with static evidence.
 - A reproduction needing a data fixture is still a reproduction: name the fixture precisely.
+- It worked before → `git bisect run <reproduction command>` finds the commit.
 
 ## 2. Evidence by layer
 
@@ -55,12 +55,16 @@ line that matters.
 - A hidden button is not authorization: when UI and direct call differ, the backend gap is a security finding
   regardless of the UI.
 - A line that supports or refutes no hypothesis is dropped.
+- Temporary debug logs carry `[DEBUG-<4 chars>]`; one `grep -rn "\[DEBUG-"` over the changed paths returns
+  nothing before the fix batch is written.
 - Never print secrets from logs or env; redact tokens and personal data.
 
 ## 3. Hypotheses
 
-- At most 3, ordered by evidence. Each: mechanism in one sentence · evidence for · evidence against · confirm
-  command (one command whose output settles it).
+- At most 3, ordered by evidence. Each falsifiable — `If <X> is the cause, then <observable>` · evidence for ·
+  evidence against · confirm command (one command whose output settles it).
+- Every hypothesis refuted → shrink the reproduction until every remaining element is load-bearing, then write a
+  new set.
 - A past-case hit is H1 only if nothing collected so far contradicts it.
 - Two symptoms with different mechanisms are two root causes → note the second under Split out.
 - Ask once per hypothesis "why did the code believe the wrong thing?" — the answer is the mechanism.

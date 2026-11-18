@@ -1,8 +1,7 @@
 # Write docs
 
-Load for every `dev-docs` command. Three documents, one discipline: a line that cannot be traced to
-`.howl/dev/project.md`, the SRS, the diff or a verified `path:line` is not written. Everything is read-only until
-the final write, which the main session does after showing the result.
+Load for every `dev-docs` command. Read-only until the final write, done by the main session after showing the
+result.
 
 ## 0. Sources per document
 
@@ -54,14 +53,16 @@ Keep a Changelog. `CHANGELOG.md` absent → create it from
 - Bullet: `- <area>: <user-visible change> — SRS \`<slug>\`` (drop the suffix when no SRS exists). One line, one
   change; every bullet has a diff hunk or commit behind it.
 - Bullets go under `## [Unreleased]`, in the matching `###` (created when absent), keeping the file's existing
-  order and style. Repo uses another changelog convention → follow it, still only under the unreleased section.
+  order and style. Repo uses another changelog convention → follow it, still only under the unreleased section. The convention has
+  no unreleased section (every change is versioned in its own commit) → return the bullets to the PM as a
+  `changelog:` block; the version heading belongs to `devops-release` or the user.
 - A diff invisible to the user (tests, comments, formatting) → `changelog: none`, no bullet.
 
 ## 3. Flow doc
 
 1. Read the map rows for the feature.
 2. Read the SRS sections listed in §0.
-3. Fan out the briefs below (≤ 2, `Explore`, fast read-only model, verbatim, `<feature>`/`<dir>` replaced).
+3. Fan out the briefs below (SKILL rule 8; `<feature>`/`<dir>` replaced).
 4. Verify every returned `path:line` with the recipe in `dev-codemap` `references/project-map.md` "Merge and
    verification" step 2 — `test -e` each path, `sed -n '<line>p'` each line that carries meaning.
 5. Fill [../templates/flow.template.md](../templates/flow.template.md).

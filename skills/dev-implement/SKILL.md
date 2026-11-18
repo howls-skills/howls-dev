@@ -1,6 +1,6 @@
 ---
 name: dev-implement
-description: 'Dev role: implements one assigned task — writes the task plan `.howl/dev/plans/<task>.md` for the PM to approve, then codes it test-first (`red` → minimal `green` → refactor) with unit tests, and closes it only when branch coverage (C1) of the changed source files is ≥ 90%. Owns the unit-test writing rules (name the break, hand-derived expectations, mock only at process boundaries, table-driven matrices, mutation check) and the per-ecosystem coverage commands. Modes: `deferred` (tests written first, run once at the task-end gate) and `strict` (each test seen failing, then passing). Use for a feature task or logic change, or when asked "implement task", "TDD", "viết test trước", "red green", "coverage". Commands: `plan <task>` · `red <behaviour>` · `green` · `coverage`. Not for: SRS or design (ba-srs, ba-design), blackbox test cases or runs (tester-testcase, tester-run), cross-review and the lint/typecheck/build check (dev-review), fixing a bug batch (dev-bugfix), CI or deploy (devops-pipeline, devops-deploy).'
+description: 'Dev role: implements one assigned task test-first — writes the task plan for the PM to approve, then red → minimal green → refactor with unit tests, closed by the C1 coverage gate on the changed files. Owns the unit-test rules and coverage commands. Use for a feature task or logic change, or "implement task", "TDD", "viết test trước", "red green", "coverage". Not for: cross-review and lint/build checks (dev-review), a bug batch (dev-bugfix).'
 argument-hint: "plan <task> | red <behaviour> | green | coverage"
 ---
 
@@ -11,13 +11,6 @@ task, never edits the SRS or the design, never relaxes a rule to make a suite gr
 
 Project overrides: if `.claude/skills/dev-implement-x-*/SKILL.md` exists in the project, read it first; its
 rules win over this file (naming: see pm-evolve (howls-pm) references/constitution.md).
-
-## When to use
-
-- A task assigned by `pm-orchestrate` (or the user): feature slice, behaviour refactor, any logic change.
-- A bug fix outside a tester batch (a batch goes to `dev-bugfix`, which uses this skill's `strict` cycle).
-- Not for: configuration, markup, styles, generated or vendored code, or a copied template left unmodified —
-  those carry no unit test and are graded by `dev-review`.
 
 ## Input / Output
 
@@ -30,27 +23,20 @@ rules win over this file (naming: see pm-evolve (howls-pm) references/constituti
 
 - `<task>`: kebab-case task id given by the PM (`<slug>-t<n>`), or a short name standalone.
 - No code is written before the plan is `approved` (standalone: the user says yes).
+- Configuration, markup, styles, generated or vendored code, or a copied template left unmodified carry no unit
+  test; `dev-review` grades them.
 - Evidence lines, one each (≤ ~100 chars), appended to the plan's `## Evidence`:
   - `TEST-FIRST: <names> before <files>` (`deferred`)
   - `RED: <cmd> exit <code> · <n> failed: <names>` (`strict`)
   - `GREEN: <cmd> exit 0 · <n> passed` (`strict`)
   - `COVERAGE: <cmd> exit 0 · branches <hit>/<total> = <n>% on <k> changed files` (always)
 
-## Modes
+## Modes and commands
 
-| Mode | `red` | `green` | Evidence |
-| --- | --- | --- | --- |
-| `deferred` (default inside a `pm-orchestrate` run) | Write the test. Do not run it. | Minimal code; the task-end `coverage` run executes everything | `TEST-FIRST:` + `COVERAGE:` |
-| `strict` (default standalone; always for bug fixes) | Write and run: must fail for the stated reason | Run the same command: must pass | `RED:` → `GREEN:` + `COVERAGE:` |
-
-Details and outcomes: [references/tdd.md](references/tdd.md#modes).
-
-## Finding the commands
-
-`.howl/config.yaml` `commands.test` / `commands.coverage` first (schema: howls-dev README), then
-`.howl/dev/project.md` caveats, then `CLAUDE.md` / `AGENTS.md`, then the manifest
-([references/coverage.md](references/coverage.md)). For `strict`, narrow to one file or one test with the runner's
-own filter. Follow the repo's existing test layout, naming and helpers; read one neighbouring test first.
+`deferred` (default inside a `pm-orchestrate` run) or `strict` (standalone, and always for bug fixes):
+[references/tdd.md](references/tdd.md#modes). Commands: the lookup order of `dev-review` `references/check.md`;
+for `strict`, narrow to one file or one test with the runner's own filter. Follow the repo's existing test layout,
+naming and helpers; read one neighbouring test first.
 
 ## References to load
 
@@ -67,32 +53,29 @@ own filter. Follow the repo's existing test layout, naming and helpers; read one
    implements; a behaviour with no source is a question to the PM, not a guess.
 2. SRS and design are read-only. A gap or contradiction → stop that behaviour, report `design gap: <what>` to the
    PM; never patch the document, never code around it.
-3. Iron Law: **no production logic without its test written first**. `strict` adds "seen failing first". No
-   exception without an explicit user decision.
+3. Iron Law, test first: [references/tdd.md](references/tdd.md#the-iron-law).
 4. Cycle: RED → GREEN (minimal code) → REFACTOR while green. Never batch several behaviours into one RED.
 5. Code written before its test is **deleted**, not adapted, not kept "as reference". Implement again from the
    test.
 6. A new test that passes without the code it was written for tests existing behaviour: fix the test.
-7. Never edit a test, loosen an assertion, add a skip or widen a matcher to make a suite green. Fix the code.
-8. Never assert on a mock's own behaviour; assert what the real component does. Mock only at process
-   boundaries: network, database, clock, filesystem, randomness. The authorization component is never mocked in
-   its own rules' tests.
-9. Query and migration behaviour need the real database engine; an in-memory substitute or mocked driver is
-   `pending`, naming the command the owner must run.
-10. Coverage gate: branch coverage (C1) of the task's changed source files ≥ 90%, measured by the command in
-    [references/coverage.md](references/coverage.md). Below → add tests for the uncovered branches (test-first
-    rules still apply) or delete the dead branch. Never add an exclusion, pragma or ignore to pass. A
-    statement-only tool → gate on statements ≥ 90% and write `C1: statement-only (<tool>)`.
+7. Never edit a test to make a suite green: [references/tdd.md](references/tdd.md#the-iron-law).
+8. Mocks and what to assert: [references/writing-good-tests.md](references/writing-good-tests.md) §3–4.
+9. Real database for query and migration behaviour:
+   [references/writing-good-tests.md](references/writing-good-tests.md) §4.
+10. The C1 gate on the task's changed source files: [references/coverage.md](references/coverage.md).
 11. Runner or coverage tool unavailable → `pending: <what is missing>`, never `passed`; the task is not done.
-12. A subagent saying "tests pass" is a claim, not evidence: require command, exit code, test names, percentage.
+12. A subagent's "tests pass" is a claim (`pm-orchestrate` rule 4): require command, exit code, test names,
+    percentage.
 13. Test runs: `strict` red/green and the task-end gate only. No dev server, no browser, no deploy, no
     migration against a shared database, no commit or push unless the PM's brief says so. Leave unrelated
     changes untouched.
 14. A task touching UI reads `.howl/ba/DESIGN.md` first and uses only its tokens, components and screens. A
-    needed token, component or screen is missing → do not invent it; report `design gap: <what>` to the PM to
-    route to `ba-ui` (howls-ba; not installed → the user decides). Never edit `DESIGN.md`. No `.howl/ba/DESIGN.md`
-    (a legacy root `DESIGN.md` is read but reported for `ba-ui` to move) → note it and ask the PM for `ba-ui`
-    `design init`; non-UI tasks are not blocked.
+    needed token, component or screen is missing, or the file is absent (legacy root `DESIGN.md`: `ba-ui`) →
+    `design gap: <what>` to the PM for `ba-ui` (not installed → the user decides); never invent or edit it.
+    Non-UI tasks are not blocked.
+15. Each behaviour's seam test drives the seam in the plan's `Seam` column: one of the design's
+    `## Test seams` (missing → `design gap:` to the PM, never invented); no design → the dev names it in the
+    plan by the same rule and the PM approves it with the plan.
 
 ## Done report (< 30 lines)
 
@@ -103,9 +86,3 @@ own filter. Follow the repo's existing test layout, naming and helpers; read one
 - `COVERAGE:` line · gate ✓ | ✗ uncovered branches (`file:line`).
 - Refactor done while green, or `none`; `design gap:` and `pending:` items, or none.
 - Next: `dev-review` by another dev.
-
-## Previous / next phase
-
-- Before: `pm-orchestrate` assigns the task after Gate 1 (SRS + design from `ba-srs`, `ba-design`); `dev-codemap`
-  for the map; `dev-bugfix` hands over a regression test name.
-- After: `dev-review` (another dev) → merge → `devops-deploy` to test (howls-devops) → `tester-run` (howls-tester).
