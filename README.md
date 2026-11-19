@@ -82,7 +82,7 @@ envs:                     # devops-deploy, devops-monitor (howls-devops)
 ```
 
 - `commands.*`: mỗi lệnh chạy ở thư mục gốc repo; thiếu khoá nào thì skill tự phát hiện từ repo (`package.json` scripts, `pyproject.toml`, `pom.xml`, `build.gradle`, `go.mod`, `Cargo.toml`, `Makefile`, `CLAUDE.md` / `AGENTS.md`). Không phát hiện được → bước đó báo `pending: no <step> command`, không tự bịa lệnh.
-- `commands.coverage` phải sinh báo cáo đọc được số nhánh (bảng lệnh theo hệ sinh thái: `dev-implement` `references/coverage.md`).
+- `commands.coverage` phải sinh báo cáo đọc được số nhánh (bảng lệnh theo hệ sinh thái: `dev-implement` `references/coverage.md`). Repo chưa có công cụ đo nhánh thì dev đo ngoài cây (mục 1b của file đó), không sửa manifest hay lockfile được commit.
 - `envs.<env>.health`: đường dẫn (`/health`, nối vào `url`) hoặc URL tuyệt đối (`https://…`, dùng nguyên); cả hai đều hợp lệ.
 - `envs`: không ghi secret; secret chỉ qua biến môi trường. Thiếu `envs` thì devops hỏi hoặc PM ghi cách chạy local.
 - Không có file → phát hiện toàn bộ; skill không tự tạo file này.

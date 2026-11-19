@@ -2,6 +2,15 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [5.0.0] - 2026-11-19
+
+Sửa theo benchmark ngày 18/11: `C1: statement-only` đã che việc backend chỉ đạt 87,9% nhánh.
+
+### Changed
+
+- **BREAKING:** repo chưa có công cụ đo nhánh thì `dev-implement` đo ngoài cây thay cho `pending: install <plugin>`: Maven chạy plugin JaCoCo bằng toạ độ (không sửa `pom.xml`); Jest / Vitest / Node chép manifest và lockfile ra ngoài, cài provider coverage đúng phiên bản runner vào worktree của task, đo, rồi chép hai tệp về. Bằng chứng ghi `C1: <n>% (out-of-tree <tool>)`. Chỉ khi không tải được công cụ (offline, registry từ chối) mới ghi `pending: <lỗi cài>`.
+- `C1: statement-only` chỉ còn hợp lệ cho Go, Rust stable và driver PHP chỉ đo dòng. Ở hệ sinh thái có công cụ đo nhánh, `dev-review check` coi `statement-only` hoặc số ước lượng là `block` và tự đo ngoài cây.
+
 ## [4.0.0] - 2026-11-18
 
 Đợt hấp thu điểm mạnh từ bộ skill của Matt Pocock (sau benchmark N4 + N6 trên ecommune) và cô đọng: mỗi luật một chủ.

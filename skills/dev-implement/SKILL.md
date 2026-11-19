@@ -44,7 +44,7 @@ naming and helpers; read one neighbouring test first.
 | --- | --- |
 | The cycle, modes, rationalizations, red flags, when stuck, bug-fix example | [references/tdd.md](references/tdd.md) |
 | Writing or changing any test, adding a mock or a helper | [references/writing-good-tests.md](references/writing-good-tests.md) |
-| The coverage gate: command per ecosystem, changed-file scope, statement-only tools | [references/coverage.md](references/coverage.md) |
+| The coverage gate: command per ecosystem, out-of-tree measurement, changed-file scope, statement-only tools | [references/coverage.md](references/coverage.md) |
 | Writing the task plan | [templates/task-plan.template.md](templates/task-plan.template.md) |
 
 ## Rules
@@ -63,7 +63,8 @@ naming and helpers; read one neighbouring test first.
 9. Real database for query and migration behaviour:
    [references/writing-good-tests.md](references/writing-good-tests.md) §4.
 10. The C1 gate on the task's changed source files: [references/coverage.md](references/coverage.md).
-11. Runner or coverage tool unavailable → `pending: <what is missing>`, never `passed`; the task is not done.
+11. Runner unavailable → `pending: <what is missing>`, never `passed`; the task is not done. No coverage tool in
+    the repo → `references/coverage.md` §1b.
 12. A subagent's "tests pass" is a claim (`pm-orchestrate` rule 4): require command, exit code, test names,
     percentage.
 13. Test runs: `strict` red/green and the task-end gate only. No dev server, no browser, no deploy, no

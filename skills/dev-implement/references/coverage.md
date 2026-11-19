@@ -7,8 +7,8 @@ source files (§2). Record the `COVERAGE:` evidence line.
 ## 1. Resolve the command
 
 Lookup order, launcher and monorepo rules: `dev-review` `references/check.md` §1 (key `commands.coverage`; it must
-produce a machine-readable report). Manifest step: this table, with the runner already configured. Coverage plugin
-not installed → `pending: install <plugin>` with the exact command; never install it silently.
+produce a machine-readable report). Manifest step: this table, with the runner already configured. No branch tool
+in the repo → measure out of tree (§1b); `pending` only when §1b itself cannot run.
 
 | Ecosystem / runner | Command (branch coverage, machine-readable report) | Branch numbers in |
 | --- | --- | --- |
@@ -24,6 +24,24 @@ not installed → `pending: install <plugin>` with the exact command; never inst
 | C / C++ (gcov) | `gcovr --branches --json-summary` | `files[].branch_covered` / `branch_total` |
 | Go | `go test -coverprofile=cover.out ./...` | **statement-only** |
 | Rust | `cargo llvm-cov --json` (`--branch` needs nightly) | **statement/region-only** on stable |
+
+## 1b. No tool in the repo: measure out of tree
+
+The measurement never changes what is committed.
+
+- Maven: run the plugin by its coordinates, no `pom.xml` edit:
+  `mvn -q org.jacoco:jacoco-maven-plugin:<latest release>:prepare-agent test org.jacoco:jacoco-maven-plugin:<same>:report`
+  → `target/site/jacoco/jacoco.xml`.
+- Jest / Vitest / Node: copy `<manifest>` and `<lockfile>` to a temp directory, install the runner's coverage
+  provider at the runner's own version into the task worktree
+  (`<package manager> add -D <provider>@<runner version>`), run the §1 command, then copy both files back.
+- Any other ecosystem of §1: the same pattern — a one-off invocation that needs no manifest change when the tool has
+  one, else copy aside, install, measure, copy back.
+- After measuring, `git diff --stat` shows manifest and lockfile exactly as before the measurement and no report
+  file is staged.
+- The tool cannot be fetched (offline, registry refused) → `pending: <the install error>`; the task stays open.
+- Evidence: `C1: <n>% (out-of-tree <tool>)`, and one open question in the return:
+  `Recommended: add <tool> to the repo's coverage gate (devops-pipeline)`.
 
 ## 2. Scope: changed source files
 
@@ -47,3 +65,5 @@ not installed → `pending: install <plugin>` with the exact command; never inst
 
 Go, Rust stable and line-only PHP drivers cannot measure branches. Gate on statements at the same threshold and
 scope and write `C1: statement-only (<tool>)` in the evidence; `dev-review` treats it as accepted, not as C1 proven.
+Only these tools: `statement-only` or an estimate for an ecosystem with a branch tool in §1 is a `block` in
+`dev-review check`, which measures it per §1b.

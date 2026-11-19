@@ -25,7 +25,8 @@ table: `dev-implement` `references/coverage.md`):
 - Package-manager lockfile decides the runner (`pnpm`, `yarn`, `npm`, `bun`, `uv`, `poetry`); prefer local
   binaries (`./node_modules/.bin/…`) over `npx`, which can pick a wrong hoisted binary.
 - Monorepo: run per affected package (from the diff), not the whole workspace, unless the config says otherwise.
-- Nothing found for a step → `pending: no <step> command`. Never add a script or install a tool.
+- Nothing found for a step → `pending: no <step> command`. Never add a script or install a tool; the one
+  exception is the out-of-tree coverage measurement (`dev-implement` `references/coverage.md` §1b).
 
 ## 2. Static and unit tests
 
@@ -38,6 +39,7 @@ Run in order: lint → typecheck → build → test → coverage.
 - Output must be pristine: a passing suite that prints stack traces or new warnings is a `block`.
 - The test count vs the `TEST-FIRST:` / `RED:` lines in the task plan's Evidence is the TDD trail (`dev-implement`).
 - Coverage: the C1 gate (`dev-implement` `references/coverage.md`); below → `block` listing the uncovered branches.
+  No tool in the repo, or `statement-only` reported: its §1b and §4.
 
 ## 3. Production parity
 
@@ -75,7 +77,7 @@ and acceptance belong to `tester-run`; pipelines and deploys to howls-devops.
   - `<cmd>` → exit 0
 - unit: <n> passed · trail ✓ | pending: <missing>
   - `<cmd>` → exit 0
-- coverage: C1 <hit>/<total> = <n>% on <k> changed files ✓ | ✗ | statement-only (<tool>)
+- coverage: C1 <hit>/<total> = <n>% on <k> changed files ✓ | ✗ [(out-of-tree <tool>)] | statement-only (<tool>)
 - parity: grep dev hosts → 0 match | n/a (no build output)
 - evidence: <change type> ✓ … | pending: <row — command for the owner>
 - remaining: none | <list>
