@@ -49,9 +49,10 @@ line that matters.
 | Tests | the existing tests for the path, filtered | already covered and passing → the bug is elsewhere; failing → that is the reproduction |
 | Build | toolchain versions, effective configuration, dependency resolution | the version that ran vs what the project pins |
 
-- Browser automation order: Orca's embedded browser CLI when Orca is running (`orca snapshot`, `orca console`,
-  `orca network`), else Playwright MCP, else chrome-devtools MCP; none available → say so and continue with the
-  other evidence layers.
+- Browser automation order: Orca's embedded browser when Orca is running, in a new tab of your own
+  (`orca tab create --url <url> --profile <id> --json`, never the `default` profile, never a tab you did not open),
+  then `orca snapshot`, `orca console`, `orca network` with `--page <browserPageId>`; only when Orca is not running:
+  Playwright MCP, else chrome-devtools MCP; none available → say so and continue with the other evidence layers.
 - A hidden button is not authorization: when UI and direct call differ, the backend gap is a security finding
   regardless of the UI.
 - A line that supports or refutes no hypothesis is dropped.

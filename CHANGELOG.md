@@ -2,6 +2,12 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [5.0.1] - 2026-11-20
+
+### Fixed
+
+- `dev-bugfix` (`references/diagnose.md`): khi Orca đang chạy, tái hiện lỗi giao diện bằng trình duyệt nhúng của Orca ở tab mới của riêng mình (`orca tab create`, không dùng profile `default`, không đụng tab người khác) và truyền `--page` cho mọi lệnh; Playwright MCP rồi chrome-devtools MCP chỉ dùng khi Orca không chạy.
+
 ## [5.0.0] - 2026-11-19
 
 Sửa theo benchmark ngày 18/11: `C1: statement-only` đã che việc backend chỉ đạt 87,9% nhánh.
