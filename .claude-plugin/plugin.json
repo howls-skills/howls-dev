@@ -1,6 +1,6 @@
 {
   "name": "howls-dev",
-  "version": "5.0.1",
+  "version": "6.0.0",
   "description": "Bộ skill vai Dev dùng chung mọi dự án, mọi tech stack: bản đồ codebase đã xác minh, làm task theo plan + TDD + unit test C1 ≥ 90%, sửa bug theo batch từ tester kèm test hồi quy, review chéo + lint/typecheck/build/unit/coverage, tài liệu README/CHANGELOG/flow; đầu ra dưới .howl/dev/.",
   "author": {
     "name": "Howl"

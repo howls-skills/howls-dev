@@ -2,6 +2,25 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [6.0.0] - 2026-12-04
+
+### Added
+
+- `dev-implement`: chế độ TDD **`vertical`** (tracer-bullet: viết 1 test tại seam → chạy đúng file/filter test đó → code tối thiểu cho xanh → lặp lại), tránh anti-pattern viết hàng loạt test rồi mới chạy (`horizontal slicing`).
+- `dev-review`: hỗ trợ cờ `--axis spec|standards` để chạy 2 reviewer độc lập song song trên nhánh tích hợp (giới hạn ≤ 400 từ/trục) và bổ sung **Fowler code-smell baseline** (mức `nit`, chuẩn repo luôn thắng) ở mục D.
+
+### Changed
+
+- **BREAKING:** đổi chế độ TDD mặc định trong run của `dev-implement` từ `deferred` sang `vertical` (`deferred` giữ làm dự phòng khi runner không chạy tăng dần được); dời refactor không thiết yếu sang bước review.
+- **BREAKING:** miễn bước tạo file `.howl/dev/plans/<task>.md` khi chạy dưới brief đầy đủ của `pm-orchestrate` / `pm-orca` (đã chốt `Files`, `Sources`, `Test seams`, `Verify`), vá xung đột với `pm-orca`; hỗ trợ đọc `context.md` và `## Technical notes & Test seams` nhúng trong SRS.
+- **BREAKING:** đặt `disable-model-invocation: true` (+ `agents/openai.yaml`) cho `dev-codemap` và `dev-docs`; rút gọn `description` của `dev-implement`, `dev-review`, `dev-bugfix` xuống ≤ 240 ký tự.
+
+## [5.0.2] - 2026-11-24
+
+### Changed
+
+- README: account agy gọi bằng `howl agy` thay cho `hag`.
+
 ## [5.0.1] - 2026-11-20
 
 ### Fixed

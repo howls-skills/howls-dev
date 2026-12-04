@@ -1,0 +1,5 @@
+interface:
+  display_name: "Dev Docs"
+  short_description: "Update README sections, CHANGELOG [Unreleased] bullets and flow docs."
+policy:
+  allow_implicit_invocation: false

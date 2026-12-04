@@ -9,12 +9,12 @@ Dùng độc lập được; cài cùng `howls-pm` thì `pm-orchestrate` giao ta
 | Skill | Gọi khi nói | Việc |
 |---|---|---|
 | `dev-codemap` | "learn the codebase", "map this project", "làm quen codebase", "refresh project map" | Dựng / làm mới `.howl/dev/project.md`: bản đồ con trỏ `path:line` (module, entry point, chuỗi endpoint → service → storage, màn hình, lưu ý khi chạy), mọi đường dẫn đều được kiểm tra tồn tại. |
-| `dev-implement` | "làm task", "implement", "TDD", "viết test trước", "coverage" | Plan task `.howl/dev/plans/<task>.md` (PM duyệt) → red → green → refactor → gate C1 (branch coverage) ≥ 90% trên file đổi; chế độ `deferred` / `strict`. |
+| `dev-implement` | "làm task", "implement", "TDD", "viết test trước", "coverage" | Chế độ mặc định `vertical` (tracer-bullet: 1 test tại seam → chạy targeted test → code tối thiểu → lặp) → cổng C1 (branch coverage) ≥ 90% trên file đổi; miễn file `.howl/dev/plans/<task>.md` khi chạy dưới brief đầy đủ của `pm-orchestrate`/`pm-orca`. |
 | `dev-bugfix` | "sửa batch bug", "lỗi", "không chạy", "regression", stack trace | Nhận batch `.howl/tester/batches/bug-NN.md`, tái hiện, xác nhận nguyên nhân gốc, test hồi quy trước, sửa, ghi batch fix `.howl/dev/fixes/fix-NN.md` (Status `fixed`, hoặc `wontdo` kèm lý do khi user/PM xác nhận không phải bug / không sửa); `diagnose` cho lỗi lẻ. |
-| `dev-review` | "review", "kiểm tra trước khi merge", "chạy lint/test" | Review chéo theo checklist (hai trục Spec / Standards, mức block / nit, có checklist bảo mật) và `check`: lint → typecheck → build → unit → C1 ≥ 90% → parity. |
+| `dev-review` | "review", "kiểm tra trước khi merge", "chạy lint/test" | Review 2 trục song song (`--axis spec` ∥ `--axis standards` + Fowler smell baseline, ≤ 400 từ/trục, bảo mật, mức `block`/`nit`) và `check`: lint → typecheck → build → unit → C1 ≥ 90% → parity. |
 | `dev-docs` | "cập nhật README", "thêm changelog", "viết flow của tính năng X" | Mục README do skill sở hữu, bullet `## [Unreleased]` trong CHANGELOG, flow doc trỏ `path:line`. |
 
-Luồng: `dev-codemap` → (sau Gate 1) mỗi task `dev-implement` → dev khác `dev-review` → merge → `devops-deploy` → tester chạy → `dev-bugfix` theo batch → `dev-docs`. Dev không viết test case blackbox, không sửa SRS/design, không deploy.
+Luồng: `dev-codemap` → (sau Gate 1) Frontier DAG `dev-implement` (targeted test) → `merger` → review 2 trục song song trên nhánh tích hợp (`dev-review --axis spec|standards`) → 1 lần `dev-review check` (full suite + C1 ≥ 90%) → `devops-deploy` → tester chạy → `dev-bugfix` theo batch → `dev-docs`. `dev-codemap` và `dev-docs` đặt `disable-model-invocation: true` để giảm tải context. Dev không viết test case blackbox, không sửa SRS/design, không deploy.
 
 Project override: có `.claude/skills/<skill>-x-*/SKILL.md` trong dự án thì skill đọc trước, luật trong đó thắng (quy tắc đặt tên: `pm-evolve` của howls-pm).
 
@@ -41,7 +41,7 @@ Cài global (bản gốc `~/.agents/skills`, symlink sang `~/.claude/skills`, `~
 npx skills add https://github.com/howls-skills/howls-dev.git -a claude-code -a codex -a antigravity-cli -y -g
 ```
 
-agy global: agy không đọc `~/.gemini/antigravity-cli/skills`; tạo một lần (thư mục config dùng chung cho mọi account hag):
+agy global: agy không đọc `~/.gemini/antigravity-cli/skills`; tạo một lần (thư mục config dùng chung cho mọi account `howl agy`):
 
 ```bash
 printf '{"entries":[{"path":"%s/.agents/skills"}]}\n' "$HOME" > ~/.gemini/config/skills.json

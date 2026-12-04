@@ -1,7 +1,7 @@
 ---
 name: dev-review
-description: 'Dev role: cross-reviews another developer''s change before merge, any stack — `review` grades the diff on two axes (Spec, Standards) with block/nit findings and owns the security checklist; `check` runs lint, typecheck, build, unit tests, the C1 gate and a parity grep. Use when a dev task is done, before merge, or "review", "kiểm tra trước khi merge", "chạy lint/test". Not for: writing code or tests (dev-implement), blackbox testing (tester-run).'
-argument-hint: "review <task|slug|path> [--deep] | check [<dir>]"
+description: 'Dev role: two-axis cross-review (Spec, Standards + Fowler smells, block/nit, security) and check (lint, typecheck, build, unit, C1 ≥ 90%, parity). Triggers: "review", "kiểm tra trước khi merge", "chạy lint/test". Not for: coding (dev-implement).'
+argument-hint: "review <task|slug|range> [--axis spec|standards] [--deep] | check [<dir>]"
 ---
 
 # Review
@@ -17,7 +17,7 @@ win over this file (naming: see pm-evolve (howls-pm) references/constitution.md)
 
 | Command | Input | Output |
 | --- | --- | --- |
-| `review <task\|slug\|path> [--deep]` | The diff since the task's base (or the given path), `.howl/dev/plans/<task>.md`, `.howl/ba/srs/<slug>.md`, `.howl/ba/design/<slug>.md`, `.howl/ba/DESIGN.md` when present | `### Findings — <scope>` block |
+| `review <task\|slug\|range> [--axis spec\|standards] [--deep]` | `git diff <base>...HEAD`, `.howl/ba/srs/<slug>.md`, optional `.howl/ba/design/<slug>.md`, `.howl/ba/DESIGN.md`, optional `.howl/dev/plans/<task>.md` | `### Findings — <scope>` block (≤400 words per axis) |
 | `check [<dir>]` | Repo or sub-project directory (default: repo root) | `### Check — <scope>` block |
 
 - Both blocks are also written to `.howl/dev/reviews/<task|slug>.md` (review first, check appended). Shown before

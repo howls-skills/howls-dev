@@ -1,6 +1,7 @@
 ---
 name: dev-docs
-description: 'Dev role: writes developer docs from evidence — the README sections it owns, CHANGELOG `[Unreleased]` bullets and flow docs `.howl/dev/flows/<feature>.md`, every claim at a verified path:line. Use for "update the README", "add a changelog entry", "cập nhật README", "thêm changelog", "document how <feature> works", "viết flow", or at run end with a user-visible change. Not for: the project map (dev-codemap), releases (devops-release).'
+description: 'Write evidence-based README sections, CHANGELOG [Unreleased] bullets and .howl/dev/flows/ docs.'
+disable-model-invocation: true
 argument-hint: "flow <feature|slug|paths> | changelog [<slug>|<from>..<to>] | sync [<slug>]"
 ---
 

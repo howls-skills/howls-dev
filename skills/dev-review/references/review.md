@@ -1,8 +1,6 @@
 # Review checklist
 
-Load for `review`. Input: the diff since the task's base commit, or a path. Two axes: **Spec** (section A) and
-**Standards** (sections B–G). With subagents available, the two axes run as two fresh reviewers in parallel; their
-findings are reported under `Spec` and `Standards`, never merged. Output is **only** this block:
+Load for `review`. Input: `git diff <base>...HEAD` (integration branch or task diff), or a path. Two axes: **Spec** (section A) and **Standards** (sections B–G + Fowler smell baseline). Always run the two axes as **two parallel fresh reviewers** (`--axis spec` ∥ `--axis standards`, via two subagents or two panes) so neither context pollutes the other, and report them side by side without merging or reranking. **Cap each axis report at ≤400 words.** Output is **only** this block:
 
 ```md
 ### Findings — <scope>
@@ -88,6 +86,15 @@ Rules owned by `dev-implement` (`references/tdd.md`, `references/writing-good-te
 - Unjustified type escape (`any`, `# type: ignore`, `@ts-ignore`, unchecked casts) → `block`.
 - Logic or a dependency duplicating what the repo, a few lines or the stdlib already give → `block`.
 - Dead code: unused exports, props, params, branches → `nit`.
+
+**Fowler smell baseline (`nit`, judgement calls only — documented repo standards always override, skip anything lint/tooling enforces):**
+- **Mysterious Name**: unclear function/variable/type name → rename to reveal intent.
+- **Duplicated Code**: same logic shape repeated across hunks/files in the diff → extract shared helper.
+- **Feature Envy**: method reaches into another object's data more than its own → move onto that data.
+- **Data Clumps / Primitive Obsession**: same params travelling together or raw string/number standing in for a domain concept → bundle into a small type/enum.
+- **Repeated Switches**: same `switch`/`if`-cascade on a type repeated across the diff → map or polymorphism.
+- **Speculative Generality / Middle Man**: abstraction, hook or pass-through wrapper added for unrequested future needs → inline/delete.
+- **Shotgun Surgery / Divergent Change**: one logical change scattered needlessly or one file changing for unrelated reasons → co-locate by responsibility.
 
 ## E. UX states & accessibility — deep (UI changes only)
 

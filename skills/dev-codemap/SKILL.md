@@ -1,6 +1,7 @@
 ---
 name: dev-codemap
-description: 'Dev role: builds or refreshes `.howl/dev/project.md`, a verified map of pointers into an existing codebase (modules, request chains, screens, runtime wiring, run caveats), using at most five read-only Explore agents and path-checking every claim. Any stack. Use when asked to "learn the codebase", "map this project", "refresh project map", "làm quen codebase", or when the map is missing or stale. Not for: SRS or design (ba-srs, ba-design).'
+description: 'Build or refresh .howl/dev/project.md, a verified pointer map of the codebase.'
+disable-model-invocation: true
 argument-hint: "learn [<dir>] [--refresh]"
 ---
 

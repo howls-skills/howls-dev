@@ -4,80 +4,74 @@ Load before `red`/`green`, and again whenever you catch yourself arguing with th
 
 ## Modes
 
-The mode decides **when** a test runs, never **whether** it is written first.
+The mode decides how tightly you run the loop, never whether a test is written first.
 
-| Mode | `red` | `green` | Evidence |
-| --- | --- | --- | --- |
-| `deferred` (default inside a `pm-orchestrate` run) | Write the test, do not run it | Once, in the task-end `coverage` run | `TEST-FIRST:` lines + that single log |
-| `strict` (standalone, bug fixes, or the user asks) | Write and run: must fail for the stated reason | Right after the minimal code, same command | `RED` → `GREEN` per behaviour |
+| Mode | Loop | Evidence |
+| --- | --- | --- |
+| `vertical` (default inside `pm-orchestrate` / `pm-orca`) | One tracer-bullet slice at a time: write 1 seam test → run ONLY that targeted test file/filter (fast RED) → write minimal code → run targeted test (GREEN) → repeat. Run full suite once at integration check, not per slice. | `RED:` → `GREEN:` targeted lines + `Verify` exit 0 |
+| `strict` (standalone, bug fixes, or when asked) | Same vertical RED → GREEN per behaviour, plus full test file + typecheck verification | `RED` → `GREEN` per behaviour |
+| `deferred` (fallback only when runner cannot execute incrementally) | Write test before editing production code, verify once at task end | `TEST-FIRST:` lines + task-end log |
 
-`deferred` keeps the ordering guarantee (the `TEST-FIRST:` line predates the production edit).
+**Avoid horizontal slicing (bulk test writing before running):** writing all tests up front before running the first one commits to imagined internal structure, lowers real branch coverage and creates brittle mock assertions. Prefer `vertical`: each passing slice informs the next.
 
 ## The Iron Law
 
 ```
 NO PRODUCTION LOGIC WITHOUT ITS TEST WRITTEN FIRST
-(strict: ...SEEN FAILING FIRST)
+(vertical / strict: ...SEEN FAILING ON TARGETED RUN FIRST)
 ```
 
-Wrote the code first? Delete it, then implement again from the test. No exception without an explicit user
-decision. Never edit a test, loosen an assertion, add a skip or widen a matcher to make a suite green: fix the
-code.
+Wrote code first? Delete it, then implement again from the test. Never edit a test, loosen an assertion, add a skip or widen a matcher to make a suite green: fix the code.
 
-## RED → verify → GREEN → verify → REFACTOR
+## RED → GREEN (vertical tracer-bullet)
 
 | Step | What you do | What proves it |
 | --- | --- | --- |
-| **RED** | One test, one behaviour, real code, name states the break | The test file; `deferred`: `TEST-FIRST:` line |
-| **verify RED** (`strict`) | Run the exact narrowed command | `RED: <cmd> exit <code> · <n> failed: <names>` |
-| **GREEN** | Simplest production code that passes. No extra option, flag or abstraction for a caller that does not exist | — |
-| **verify GREEN** | `strict`: same command, then the whole file | `GREEN: <cmd> exit 0 · <n> passed` |
-| **REFACTOR** | Remove duplication, improve names — behaviour unchanged | Same command still exits 0 |
+| **RED** | One seam, one behaviour, real public interface, name states the break | Targeted run: `RED: <cmd> exit <code> · <n> failed: <name>` |
+| **GREEN** | Simplest production code that passes — no speculative option, flag or abstraction | Same targeted run: `GREEN: <cmd> exit 0 · <n> passed` |
+| **NEXT SLICE** | Repeat for the next behaviour in the brief; run the slice's `Verify` command + typecheck once done | `Verify` exit 0 |
 
-Verify-RED outcomes (under `deferred`, read the same three cases off the task-end log):
+**Refactoring belongs after GREEN / at review stage:** keep the RED → GREEN loop tight and minimal; defer structural refactoring until the slice is green or the integration `dev-review` flags duplication/smells.
 
-- Fails with the expected message → GREEN.
-- Fails to compile/import because the unit does not exist yet → a legitimate RED for a new unit; say so. A typo
-  in the test is not.
-- **Passes** → you tested existing behaviour. Fix the test until it fails, or delete it.
+Verify-RED outcomes:
+- Fails with the expected assertion/status → GREEN.
+- Fails to compile/import because the unit does not exist yet → legitimate RED for a new unit (typos are not).
+- **Passes immediately** → you tested existing behaviour or wrote a tautology. Fix or delete the test.
 
 ## Rationalizations
 
 | Excuse | Reality |
 | --- | --- |
-| "Too simple to break" | One-line permission checks are where the worst findings live. The test costs a minute. |
-| "`deferred` means I can skip the test until the end" | It delays the *run*, never the *writing*. A task with no `TEST-FIRST:` line is a red flag. |
-| "I clicked through it, it works" | No record, no re-run, and no coverage of a direct API call bypassing the UI. |
-| "It is only a copied template" | Unmodified → out of scope. Change one line of logic and it needs a test. |
-| "This framework is hard to test" | Inject the boundary (storage, client, clock) through the constructor/parameters. A unit that truly needs the whole runtime is a design finding. |
-| "The test runner is not installed" | That is `pending`, not "no test". Write it and name the install command. |
-| "The SRS is not final yet" | Then the behaviour is not ready. Test the agreed row; leave the rest. |
+| "Too simple to break" | One-line permission checks are where the worst findings live. A targeted test takes seconds. |
+| "I'll write all tests first, then all code" | Horizontal slicing tests imagined shape instead of real behaviour and leaves uncovered branches. Go one slice at a time. |
+| "Running tests per slice is too slow" | Run ONLY the single test file or filter (`-Dtest=FooTest`, `vitest run foo.test.ts`), not the full repo suite. |
+| "I clicked through it, it works" | No record, no re-run, and no coverage of direct API calls bypassing the UI. |
+| "This framework is hard to test" | Test at the pre-agreed public seam (HTTP/controller/mounted view) and stub only external boundaries. |
+| "The test runner is not installed" | Report `pending: <missing>` and the install command; never fake `passed`. |
 
 ## Red flags — stop and restart the cycle
 
-- Production code exists and no `TEST-FIRST:` (or `RED:`) line predates it.
-- The new test passed on its first run against code it was not written for.
-- You cannot explain in one sentence why the test failed.
-- The evidence is "should pass now", "looks right", or a subagent's word.
-- The test only asserts that a mock was called.
+- Production code exists with no `RED:` (or `TEST-FIRST:`) predating it.
+- The new test passed on its first run before the production code existed.
+- Expected values were recomputed using production logic (tautological assertion) or the test only asserts mock calls.
 - "And" in a test name; "just this once" in your reasoning.
 
 ## When stuck
 
 | Problem | Move |
 | --- | --- |
-| Don't know how to test it | Write the call you wish existed, then the assertion. The API falls out of it. |
-| Test needs six mocks | The unit is too coupled. Inject the boundary; keep the rest real. |
+| Don't know how to test it | Write the call at the public seam and the expected response first; the implementation falls out of it. |
+| Test needs six mocks | The unit is too coupled or the seam is too low. Move up to the public seam and keep local collaborators real. |
 | Setup longer than the test | Extract a fixture/builder in the test tree, never in production code. |
-| Behaviour needs the database | Split: the rule goes to a service test with a stubbed repository; the query goes to a real-engine test (`pending` if none). |
-| Behaviour needs a running app/browser | Not a unit test. Blackbox runtime checks belong to the tester (`tester-run`); unit-test the logic underneath. |
-| The test keeps changing shape | The requirement is ambiguous. Report it to the PM for the BA (`ba-srs`); do not guess. |
+| Behaviour needs the database | Use the real test engine at the seam (`H2`/test Postgres); flag `pending` only if no engine exists. |
+| Behaviour needs a running browser | Blackbox runtime checks belong to `tester-run`; unit-test the view/service seam underneath. |
+| Test keeps changing shape | Requirement is ambiguous — report to PM for BA (`ba-srs`), do not guess. |
 
-## Bug fix, worked example
+## Bug fix, worked example (`strict`)
 
 **Bug:** a reviewer can approve a record they submitted themselves.
 
-**RED** (`strict`) — real authorization, storage stubbed at the boundary:
+**RED** — real authorization, storage stubbed at the boundary:
 
 ```python
 def test_reviewer_cannot_approve_own_submission():
@@ -94,10 +88,9 @@ def test_reviewer_cannot_approve_own_submission():
 
 ```
 RED: pytest tests/test_approval.py -k own_submission exit 1 · 1 failed: test_reviewer_cannot_approve_own_submission
-  DID NOT RAISE Forbidden — status APPROVED
 ```
 
-**GREEN** — minimal, in the application service (not the handler, not the UI):
+**GREEN** — minimal, in the application service:
 
 ```python
 if actor.username == rec.submitted_by:
@@ -108,7 +101,4 @@ if actor.username == rec.submitted_by:
 GREEN: pytest tests/test_approval.py exit 0 · 9 passed
 ```
 
-**REFACTOR** — the same predicate belongs in `allowedActions`, so the UI hides the button for the same reason the
-server refuses. Add the gating test first, then move the predicate into one function used by both.
-
-Never fix a bug without the test that reproduces it: the test is what stops it coming back.
+Never fix a bug without the regression test that reproduces it.

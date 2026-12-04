@@ -1,6 +1,6 @@
 ---
 name: dev-bugfix
-description: 'Dev role: fixes bugs from evidence — takes a tester bug batch or one symptom, reproduces it with one command, confirms the root cause by layer, writes the regression test first, fixes, and writes the fix batch. Use when the PM forwards a bug batch, or for an error text, stack trace, failing screenshot, "it does not work", "không chạy", "lỗi", a regression or a failed build. Not for: feature work (dev-implement), retesting (tester-run).'
+description: 'Dev role: reproduces bugs with one command, confirms root cause by layer, writes a regression test first, fixes and outputs a fix batch. Triggers: bug batch, stack trace, "không chạy", "lỗi", regression. Not for: features (dev-implement).'
 argument-hint: "batch <bug-NN> | diagnose <symptom|error|screenshot|paths> | reproduce <slug>"
 ---
 

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Dev Codemap"
+  short_description: "Build or refresh .howl/dev/project.md verified codebase map."
+policy:
+  allow_implicit_invocation: false
