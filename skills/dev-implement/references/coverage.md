@@ -10,6 +10,9 @@ Lookup order, launcher and monorepo rules: `dev-review` `references/check.md` §
 produce a machine-readable report). Manifest step: this table, with the runner already configured. No branch tool
 in the repo → measure out of tree (§1b); `pending` only when §1b itself cannot run.
 
+`resolve-cmds.mjs` (`dev-review` `references/check.md` §1) already emits the Jest, Vitest, c8, pytest-cov, JaCoCo and Go
+rows when the tool is in the manifest; the other rows are yours to apply.
+
 | Ecosystem / runner | Command (branch coverage, machine-readable report) | Branch numbers in |
 | --- | --- | --- |
 | Jest | `jest --coverage --coverageReporters=json-summary --coverageReporters=lcov` | `coverage/coverage-summary.json` → `branches`; lcov `BRF`/`BRH` per file |
@@ -45,13 +48,20 @@ The measurement never changes what is committed.
 
 ## 2. Scope: changed source files
 
-1. Changed files: `git diff --name-only <task base>` plus untracked new files of the task. `<task base>` = the commit of `feat/<slug>` when the PM handed out the
-   task brief (pm-orchestrate flow step 3).
-2. Keep source files only: drop tests, fixtures, generated, vendored, config, markup, styles. A test is a file
-   the runner collects; a script with its own logic stays source even under `tests/`.
-3. Sum hit / total branches over those files from the report; files with 0 branches count toward nothing.
-   Nothing left in scope → `C1: n/a (no source in scope)`; the gate passes.
-4. The whole-repo percentage may be reported, but the gate is the changed-file number.
+After the §1 command, one call computes the gate:
+`<lib>/c1-gate.mjs --base <task base> [--report <file>] [--dir <package>] [--cmd "<§1 command>"]`
+(`<lib>` = `../howls-lib/scripts` beside this skill; `HOWLS_LIB` overrides). `<task base>` = the commit of
+`feat/<slug>` when the PM handed out the task brief (pm-orchestrate flow step 3).
+
+- Scope = `git diff --name-only <task base>` plus untracked files, source only (tests, fixtures, generated,
+  vendored, config, markup, styles dropped); hit/total branches summed from lcov, `coverage-summary.json`,
+  coverage.py JSON or JaCoCo XML (found under `coverage/`, `target/`, `build/` when `--report` is omitted).
+- Output, exit 0 / 1: `COVERAGE: … = n% on k changed files ✓` (copy it as the evidence line) ·
+  `✗` with `file:line` per uncovered branch (§3) · `C1: n/a (…)` passes · `C1: pending (…)` = no or unsupported
+  report (Cobertura, Clover, SimpleCov, gcovr, Go) — read that report by hand with the same scope.
+- `not in report: <file>` = a changed source file no test loaded; decide whether it is really source (a script
+  with its own logic under `tests/` is) and, if so, test it.
+- The whole-repo percentage may be reported, but the gate is the changed-file number.
 
 ## 3. Below the gate
 

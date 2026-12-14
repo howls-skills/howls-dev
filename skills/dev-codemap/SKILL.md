@@ -10,6 +10,9 @@ argument-hint: "learn [<dir>] [--refresh]"
 Project overrides: if `.claude/skills/dev-codemap-x-*/SKILL.md` exists in the project, read it first; its rules win
 over this file (naming: see pm-evolve (howls-pm) references/constitution.md).
 
+`<lib>` = `../howls-lib/scripts/` beside this skill (`HOWLS_LIB` overrides); requires the howls-lib skill installed
+next to the howls-dev skills.
+
 Produces a **map of pointers**, not a narrative: every line of `.howl/dev/project.md` names a path that existed
 at a known commit.
 
@@ -18,7 +21,7 @@ at a known commit.
 | Command | Input | Output |
 | --- | --- | --- |
 | `learn [<dir>]` | Repo directory (default: cwd), `git rev-parse HEAD` | `.howl/dev/project.md` ≤ 120 lines |
-| `learn [<dir>] --refresh` | The existing map and its `verified_sha`, when stale ([rule](references/project-map.md#staleness-rule)) | The same file, only the affected scopes re-run |
+| `learn [<dir>] --refresh` | The existing map and its `verified_sha`, when `<lib>/git-stale.sh stale .howl/dev/project.md` says `STALE` ([rule](references/project-map.md#staleness-rule)) | The same file, only the affected scopes re-run |
 
 - Frontmatter: `verified_at, verified_sha, stack, modules[]` ([templates/project.template.md](templates/project.template.md)).
 - `stack` is a short phrase detected from manifests (e.g. "TypeScript · Node · PostgreSQL"), never assumed.
@@ -42,8 +45,8 @@ Scopes: 1 Build & modules · 2 Server map · 3 Client map · 4 Runtime & wiring 
 
 1. Never read every file. Discovery is `git ls-files` plus targeted globs and greps; an agent reads only the
    lines it cites.
-2. Every claimed path is checked with `test -e` in the main session before it enters the document; a line whose
-   path does not resolve is **dropped**, not softened into a guess.
+2. Every claimed path is checked in the main session (`<lib>/git-stale.sh verify-paths`) before it enters the
+   document; a line whose path does not resolve is **dropped**, not softened into a guess.
 3. The map is pointers, not content: no pasted code, no directory dump longer than 15 lines, at most one clause
    of meaning per line.
 4. At most 5 Explore agents, fixed scopes, brief copied verbatim; each returns ≤ 40 lines of

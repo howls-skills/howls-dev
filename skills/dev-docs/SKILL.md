@@ -10,6 +10,9 @@ argument-hint: "flow <feature|slug|paths> | changelog [<slug>|<from>..<to>] | sy
 Project overrides: if `.claude/skills/dev-docs-x-*/SKILL.md` exists in the project, read it first; its rules win
 over this file (naming: see pm-evolve (howls-pm) references/constitution.md).
 
+Scripts: `scripts/` of this skill; `<lib>` = `../howls-lib/scripts/` beside it (`HOWLS_LIB` overrides). Requires
+the howls-lib skill installed next to the howls-dev skills.
+
 Documentation from evidence: README and CHANGELOG derive from the map, the SRS and the diff, never from memory.
 
 ## Input / Output
@@ -17,7 +20,7 @@ Documentation from evidence: README and CHANGELOG derive from the map, the SRS a
 | Command | Input | Output |
 | --- | --- | --- |
 | `flow <feature\|slug\|paths>` | `.howl/dev/project.md` (required), `.howl/ba/srs/<slug>.md` when present, ≤ 2 Explore returns | `.howl/dev/flows/<feature>.md` ≤ 120 lines per [templates/flow.template.md](templates/flow.template.md), shown before written |
-| `changelog [<slug>\|<from>..<to>]` | SRS frontmatter or run ledger, `git diff --stat`, `git log --oneline` for the range | Bullets under `## [Unreleased]` of `CHANGELOG.md` (created from [templates/CHANGELOG.template.md](templates/CHANGELOG.template.md) when absent); diff shown first |
+| `changelog [<slug>\|<from>..<to>]` | SRS frontmatter or run ledger, `git diff --stat`, `git log --oneline` for the range | Bullets under `## [Unreleased]` of `CHANGELOG.md` via `<lib>/changelog.mjs` (`init` when absent); bullets shown first |
 | `sync [<slug>]` | The two above plus `README.md` and existing flow docs | Changelog, owned README sections and stale flow docs refreshed |
 
 - `pm-orchestrate` ending a run with a user-visible change calls `changelog <slug>`; an SRS reaching `done` →
@@ -29,8 +32,7 @@ Documentation from evidence: README and CHANGELOG derive from the map, the SRS a
 | --- | --- |
 | Any command: sources per document, README owned sections, CHANGELOG mapping, flow procedure and briefs, staleness, red flags | [references/write-docs.md](references/write-docs.md) |
 | Writing a flow doc | [templates/flow.template.md](templates/flow.template.md) |
-| Target repo has no `CHANGELOG.md` | [templates/CHANGELOG.template.md](templates/CHANGELOG.template.md) |
-| Path-verification recipe (reused, not restated) | `dev-codemap` → `references/project-map.md` "Merge and verification" |
+| Path verification, staleness | `<lib>/git-stale.sh verify-paths <doc>` · `<lib>/git-stale.sh changed <flow doc>` |
 
 ## Rules
 
@@ -41,7 +43,8 @@ Documentation from evidence: README and CHANGELOG derive from the map, the SRS a
 3. SRS is the source of intent, code is the source of behaviour. Where they disagree, Known pitfalls records
    `SRS says X · code does Y — path:line`. Never reconcile silently; never edit SRS or code from here.
 4. Writes only `README.md`, `CHANGELOG.md` and `.howl/dev/flows/*.md`. Link ADRs, never write them.
-5. README: only the owned sections change ([references/write-docs.md](references/write-docs.md) §1).
+5. README: only the owned sections change, through `scripts/readme-section.mjs`
+   ([references/write-docs.md](references/write-docs.md) §1).
 6. CHANGELOG follows Keep a Changelog: one bullet per user-visible change, one line; internal refactors without
    user effect get no bullet. This skill only ever adds bullets under `[Unreleased]` — never a version heading,
    a date, a version bump or a tag; the repo's own release process owns those (a repo with no unreleased section:

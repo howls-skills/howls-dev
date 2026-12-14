@@ -31,15 +31,17 @@ that does not apply says `none found` in one line.
 The map is stale when **any** of these holds; `pm-orchestrate` (or the user) then runs `dev-codemap learn --refresh`:
 
 1. `.howl/dev/project.md` is missing.
-2. `verified_sha` is more than 30 commits behind `HEAD` (`git rev-list --count <verified_sha>..HEAD`).
+2. `verified_sha` is more than 30 commits behind `HEAD`.
 3. A path named in the map no longer exists.
+
+Check: `<lib>/git-stale.sh stale .howl/dev/project.md` → `FRESH: …` (exit 0) or `STALE: <reasons>` plus one
+`UNRESOLVED`/`BADLINE` line per dead path (exit 1). `verified_sha … unknown to git` (rebased away) → full `learn`.
 
 `--refresh` procedure:
 
-- `git log --diff-filter=DR --name-only <sha>..HEAD` → drop dead rows, rewrite renamed ones.
-- `git diff --name-only <sha>..HEAD` → decide which of the five scopes own the changed files.
+- `<lib>/git-stale.sh changed <verified_sha>` → `D` / `R old -> new` lines: drop dead rows, rewrite renamed ones;
+  `A` / `M` lines: decide which of the five scopes own the changed files.
 - Re-run **only** those scopes → bump `verified_at` and `verified_sha`.
-- `verified_sha` unknown to git (rebased away) → full `learn`.
 
 ## Consumers
 
@@ -129,28 +131,20 @@ Scope: README*, docs/**, any ADR directory, .howl/**/*.md, CLAUDE.md, AGENTS.md,
 Do: (a) one line per document: path — what it is authoritative about;
     (b) existing SRS documents: path and title only;
     (c) ADRs: number, title, status;
-    (d) top-10 churn files: `git log --since=6.months --name-only --pretty=format: | sort | uniq -c |
-        sort -rn | head -10` (run it, report the counts);
-    (e) lesson ids already in .howl/pm/study/index.md;
-    (f) any caveat CLAUDE.md/AGENTS.md states that is NOT derivable from the repo.
+    (d) lesson ids already in .howl/pm/study/index.md;
+    (e) any caveat CLAUDE.md/AGENTS.md states that is NOT derivable from the repo.
 Do not: copy document content or summarise an SRS.
-Return ≤40 lines, each `path:line — role` (the churn list may use `path — n commits`).
+Return ≤40 lines, each `path:line — role`.
 ```
 
 ## Merge and verification, in the main session
 
-1. Concatenate the returns; drop duplicate paths, keeping the more specific line.
-2. `test -e` every path (and `sed -n '<line>p'` when a line number carries meaning). Unverifiable → drop the
-   line and count it for the done report. Recipe, run in the target repo:
-
-```sh
-grep -oE '`[^`]+`' .howl/dev/project.md | tr -d '`' | sed -E 's/:[0-9,]+$//' \
-  | grep -E '/|\.[a-z]{1,5}$' | grep -v '^[A-Z]\+ /' | sort -u \
-  | while read -r p; do test -e "$p" || echo "UNRESOLVED $p"; done
-```
-
-   - Routes (`GET /users`) are not files and are skipped; paths relative to a base declared in the same section
-     are re-checked with that base prefixed.
+1. Concatenate the returns; drop duplicate paths, keeping the more specific line. Add the churn list for scope 5:
+   `<lib>/git-stale.sh churn` (top 10 over 6 months, `path — n commits`).
+2. Write the draft, then `<lib>/git-stale.sh verify-paths <draft>` from the target repo: every backticked path is
+   `test -e`'d from the repo root and every `:line` checked against the file length; commands (tokens with
+   spaces), routes, globs, URLs and `@scope` names are skipped. Each `UNRESOLVED` / `BADLINE` → drop the line and
+   count it for the done report. Still yours: paths relative to a base declared in the same section (re-check with
+   the base prefixed), dotted names that are not files, and `sed -n '<line>p'` where a line number carries meaning.
 3. Fill the nine sections in order, respecting every cap; nothing verified → `none found`, never invent.
-4. Frontmatter: `verified_at` (ISO date), `verified_sha` (`git rev-parse HEAD`), `stack`, `modules[]`.
-5. Show the whole document, then write it. Never commit.
+4. Frontmatter: `verified_at` (ISO date), `verified_sha` (`git rev-parse HEAD`), `stack`, `modules[]`.5. Show the whole document, then write it. Never commit.

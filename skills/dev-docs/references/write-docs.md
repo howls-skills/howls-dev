@@ -32,30 +32,30 @@ and level the README already uses.
 ```
 
 - `Remaining work`: drop items whose SRS is `done`; never add items — plans own future work.
-- Refresh an owned section from its sources; every other byte of the file stays identical. An owned section absent
-  from the file is appended at the end, never inserted between the user's own text.
+- Refresh an owned section from its sources, one section per call:
+  `<skill>/scripts/readme-section.mjs README.md "<heading>" <body-file|-> [--level N]` prints the diff (preview);
+  the same call with `--apply` writes it. It replaces only that section's body (sub-headings included, fenced code
+  ignored), appends an absent section at the end, and keeps every other byte identical. Pass the heading text
+  and `--level` the README already uses.
 
 ## 2. CHANGELOG
 
-Keep a Changelog. `CHANGELOG.md` absent → create it from
-[../templates/CHANGELOG.template.md](../templates/CHANGELOG.template.md).
+Keep a Changelog, through `<lib>/changelog.mjs` (cwd = the target repo): `init` when `CHANGELOG.md` is absent,
+then one `add --type <type> --bullet "<bullet>"` per bullet — it owns the type → `###` section mapping and writes
+only under `## [Unreleased]`. `read-unreleased` shows what is already there; never `cut` (versioning belongs to
+`devops-release`). Show the bullets before adding them.
 
-| Change type | Section |
-| --- | --- |
-| feature | `### Added` |
-| bug / bugfix | `### Fixed` |
-| refactor / chore | `### Changed` — only when a command, path, config key or behaviour the user sees changed; otherwise no bullet |
-| anything removed (endpoint, screen, field, command) | `### Removed` |
-| security fix | `### Security` |
+Yours to judge:
 
+- Type: `feature` · `bugfix` · `refactor`/`chore` only when a command, path, config key or behaviour the user sees
+  changed (otherwise no bullet) · anything removed (endpoint, screen, field, command) · `security`.
 - A breaking change is written as a bullet starting with `**BREAKING:**` (`devops-release` looks for that marker to
   pick a major bump).
 - Bullet: `- <area>: <user-visible change> — SRS \`<slug>\`` (drop the suffix when no SRS exists). One line, one
   change; every bullet has a diff hunk or commit behind it.
-- Bullets go under `## [Unreleased]`, in the matching `###` (created when absent), keeping the file's existing
-  order and style. Repo uses another changelog convention → follow it, still only under the unreleased section. The convention has
-  no unreleased section (every change is versioned in its own commit) → return the bullets to the PM as a
-  `changelog:` block; the version heading belongs to `devops-release` or the user.
+- Repo uses another changelog convention → follow it by hand, still only under the unreleased section. The
+  convention has no unreleased section (every change is versioned in its own commit) → return the bullets to the PM
+  as a `changelog:` block; the version heading belongs to `devops-release` or the user.
 - A diff invisible to the user (tests, comments, formatting) → `changelog: none`, no bullet.
 
 ## 3. Flow doc
@@ -63,8 +63,8 @@ Keep a Changelog. `CHANGELOG.md` absent → create it from
 1. Read the map rows for the feature.
 2. Read the SRS sections listed in §0.
 3. Fan out the briefs below (SKILL rule 8; `<feature>`/`<dir>` replaced).
-4. Verify every returned `path:line` with the recipe in `dev-codemap` `references/project-map.md` "Merge and
-   verification" step 2 — `test -e` each path, `sed -n '<line>p'` each line that carries meaning.
+4. Verify every returned `path:line`: `<lib>/git-stale.sh verify-paths <draft>` (`dev-codemap`
+   `references/project-map.md` "Merge and verification" step 2), `sed -n '<line>p'` each line that carries meaning.
 5. Fill [../templates/flow.template.md](../templates/flow.template.md).
 6. Show the whole document → write `.howl/dev/flows/<feature>.md` with `verified_sha = git rev-parse HEAD`.
 
@@ -92,9 +92,9 @@ Key files ≤ 15 rows; Known pitfalls ≤ 6; Extension points ≤ 5.
 
 ## 4. Staleness (`sync`)
 
-For each `.howl/dev/flows/*.md`: `git diff --name-only <verified_sha>..HEAD` intersected with the paths in its Key
-files table. Non-empty → re-run `flow` for that feature; empty → the file stays byte-identical. A `verified_sha`
-unknown to git (rebased away) → re-trace.
+For each `.howl/dev/flows/*.md`: `<lib>/git-stale.sh changed <flow doc>` (its `verified_sha`..HEAD, only the paths
+the doc names). Exit 1 with file lines → re-run `flow` for that feature; `changed: none` → the file stays
+byte-identical; `verified_sha … unknown to git` (rebased away) → re-trace.
 
 ## 5. Red flags
 

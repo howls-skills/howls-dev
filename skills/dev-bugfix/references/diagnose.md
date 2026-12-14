@@ -56,8 +56,8 @@ line that matters.
 - A hidden button is not authorization: when UI and direct call differ, the backend gap is a security finding
   regardless of the UI.
 - A line that supports or refutes no hypothesis is dropped.
-- Temporary debug logs carry `[DEBUG-<4 chars>]`; one `grep -rn "\[DEBUG-"` over the changed paths returns
-  nothing before the fix batch is written.
+- Temporary debug logs carry `[DEBUG-<4 chars>]`; `scripts/debug-clean.sh [--base <sha>]` over the changed paths
+  returns `none` (exit 0) before the fix batch is written.
 - Never print secrets from logs or env; redact tokens and personal data.
 
 ## 3. Hypotheses
