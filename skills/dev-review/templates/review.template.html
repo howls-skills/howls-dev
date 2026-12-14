@@ -1,0 +1,51 @@
+<meta name="howl:scope" content="{{SCOPE}}">
+<meta name="howl:base" content="{{BASE}}">
+<!-- Written by dev-review: review fills Findings, check fills Check (references/review.md, references/check.md §5).
+     Replace every &lt;…&gt; hint, drop the HTML comments. block = badge fail, nit = badge warn; blocks first. -->
+<h1>Review — {{SCOPE}}</h1>
+
+<p>&lt;Plain-language verdict, ≤ 3 sentences a non-developer understands: can this change be merged, how many
+must-fix problems (block) and optional ones (nit) were found, and what happens next.&gt;</p>
+
+<h2>Findings</h2>
+
+<!-- An axis with no finding is dropped; no finding at all → <p>No findings.</p> and the count line. -->
+<h3>Spec</h3>
+
+<table>
+<thead><tr><th>Severity</th><th>Kind</th><th>Where</th><th>Spec</th><th>Problem</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td><span class="badge fail">block</span></td><td>missing | scope creep | wrong</td><td><code>&lt;file&gt;:&lt;line&gt;</code></td><td>"&lt;quoted SRS / design row&gt;" (<code>&lt;path&gt;</code> §&lt;n&gt;)</td><td>&lt;problem&gt;</td><td>&lt;fix&gt;</td></tr>
+</tbody>
+</table>
+
+<h3>Standards</h3>
+
+<table>
+<thead><tr><th>Severity</th><th>Section</th><th>Where</th><th>Problem</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td><span class="badge fail">block</span></td><td>&lt;B–G&gt;</td><td><code>&lt;file&gt;:&lt;line&gt;</code></td><td>&lt;problem&gt;</td><td>&lt;fix&gt;</td></tr>
+<tr><td><span class="badge warn">nit</span></td><td>D</td><td><code>&lt;file&gt;:&lt;line&gt;</code></td><td>&lt;problem&gt;</td><td>&lt;fix&gt;</td></tr>
+</tbody>
+</table>
+
+<p><strong>block N · nit N</strong></p>
+
+<h2>Check</h2>
+
+<!-- From the ### Check block of scripts/check.sh. Status: ok = passed, fail = red or below the gate, warn = pending.
+     Not run yet → one row "check — pending". -->
+<table>
+<thead><tr><th>Step</th><th>Command and result</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>lint</td><td><code>&lt;cmd&gt;</code> exit &lt;code&gt;</td><td><span class="badge ok">passed</span></td></tr>
+<tr><td>typecheck</td><td><code>&lt;cmd&gt;</code> exit &lt;code&gt;</td><td><span class="badge ok">passed</span></td></tr>
+<tr><td>build</td><td><code>&lt;cmd&gt;</code> exit &lt;code&gt;</td><td><span class="badge ok">passed</span></td></tr>
+<tr><td>unit</td><td>&lt;n&gt; passed · trail ✓</td><td><span class="badge ok">passed</span></td></tr>
+<tr><td>coverage</td><td>branches &lt;hit&gt;/&lt;total&gt; = &lt;n&gt;% on &lt;k&gt; changed files</td><td><span class="badge ok">passed</span></td></tr>
+<tr><td>parity</td><td>&lt;matches or clean&gt;</td><td><span class="badge ok">passed</span></td></tr>
+<tr><td>evidence</td><td>&lt;change type&gt; ✓ or pending: &lt;row — command for the owner&gt;</td><td><span class="badge warn">pending</span></td></tr>
+</tbody>
+</table>
+
+<p>remaining: &lt;what is left, or none&gt;</p>

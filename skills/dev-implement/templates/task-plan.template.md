@@ -1,7 +1,7 @@
 ---
 task: <slug>-t<n>       # task T-0<n> of the PM plan .howl/pm/plans/<slug>.md
-srs: .howl/ba/srs/<slug>.md
-design: .howl/ba/design/<slug>.md
+srs: .howl/ba/srs/<slug>.html
+design: .howl/ba/design/<slug>.html
 mode: deferred         # deferred | strict
 status: draft          # draft | approved | done
 ---

@@ -18,7 +18,7 @@ next to the howls-dev skills.
 
 | Command | Input | Output |
 | --- | --- | --- |
-| `plan <task>` | Standalone or when PM asks: task + `.howl/ba/srs/<slug>.md`, optional `.howl/ba/design/<slug>.md`, `DESIGN.md`, `context.md` | `.howl/dev/plans/<task>.md` per [templates/task-plan.template.md](templates/task-plan.template.md) (skipped under `pm-orchestrate`/`pm-orca` when the brief already fixes `Files`, `Sources`, `Test seams` and `Verify`) |
+| `plan <task>` | Standalone or when PM asks: task + `.howl/ba/srs/<slug>.html`, optional `.howl/ba/design/<slug>.html` (legacy `.md` too), `DESIGN.md`, `context.md` | `.howl/dev/plans/<task>.md` per [templates/task-plan.template.md](templates/task-plan.template.md) (skipped under `pm-orchestrate`/`pm-orca` when the brief already fixes `Files`, `Sources`, `Test seams` and `Verify`) |
 | `red <behaviour>` | One behaviour row of the approved plan | Test file(s), one behaviour per test, plus the evidence line |
 | `green` | The test(s) from the last `red`, after the minimal implementation | Evidence line; output pristine (no warnings, no stack traces) |
 | `coverage` | The changed source files of the task | `COVERAGE:` line; gate pass or the uncovered branches |

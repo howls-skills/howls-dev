@@ -20,11 +20,13 @@ the howls-lib skill installed next to the howls-dev skills.
 
 | Command | Input | Output |
 | --- | --- | --- |
-| `review <task\|slug\|range> [--axis spec\|standards] [--deep]` | `git diff <base>...HEAD`, `.howl/ba/srs/<slug>.md`, optional `.howl/ba/design/<slug>.md`, `.howl/ba/DESIGN.md`, optional `.howl/dev/plans/<task>.md` | `### Findings — <scope>` block (≤400 words per axis) |
+| `review <task\|slug\|range> [--axis spec\|standards] [--deep]` | `git diff <base>...HEAD`, `.howl/ba/srs/<slug>.html`, optional `.howl/ba/design/<slug>.html` (legacy `.md` too), `.howl/ba/DESIGN.md`, optional `.howl/dev/plans/<task>.md` | `### Findings — <scope>` block (≤400 words per axis) |
 | `check [<dir>]` | Repo or sub-project directory (default: repo root), the task base | `### Check — <scope>` block from `scripts/check.sh` |
 
-- Both blocks are also written to `.howl/dev/reviews/<task|slug>.md` (review first, check appended). Shown before
-  writing.
+- Both blocks are also written to `.howl/dev/reviews/<task|slug>.html` per
+  [templates/review.template.html](templates/review.template.html) (`<lib>/html-doc.mjs new`, rules in
+  `../howls-lib/references/html-doc.md`): `review` fills the findings tables, `check` the check table (creating the
+  file when absent, editing it in place on a later pass). Chat blocks stay as they are. Shown before writing.
 - Findings go to the PM, who hands them to the implementer; the reviewer never edits.
 - No tester in the run → `pm-orchestrate` uses `review --deep` + `check` as its Gate 2 evidence.
 

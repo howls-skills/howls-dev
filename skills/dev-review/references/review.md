@@ -36,7 +36,7 @@ A basic pass never reads a deep section; a deep finding reported from a basic pa
 
 ## A. Spec parity — basic
 
-The SRS is `.howl/ba/srs/<slug>.md` (from `ba-srs`), the design `.howl/ba/design/<slug>.md` (from `ba-design`),
+The SRS is `.howl/ba/srs/<slug>.html` (from `ba-srs`), the design `.howl/ba/design/<slug>.html` (from `ba-design`; legacy `.md` too),
 the task plan `.howl/dev/plans/<task>.md`. None present (S run, or `howls-ba` not installed) → skip A and say so
 (the `DESIGN.md` item below still applies when that file exists). Every finding quotes the row it grades against.
 

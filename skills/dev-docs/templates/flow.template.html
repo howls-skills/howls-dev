@@ -1,0 +1,93 @@
+<meta name="howl:feature" content="{{FEATURE}}">
+<meta name="howl:srs" content="{{SRS}}">
+<meta name="howl:verified_at" content="{{DATE}}">
+<meta name="howl:verified_sha" content="{{SHA}}">
+<!-- Written by dev-docs flow. Every path:line below existed at verified_sha. Body ≤ 120 lines. Replace every
+     &lt;…&gt; hint, drop the HTML comments. Paths stay in <code>…</code> (git-stale.sh verify-paths checks them). -->
+<h1>{{FEATURE}} — flow</h1>
+
+<p>&lt;Plain-language summary, ≤ 3 sentences a non-developer understands: what the feature does, for whom, and what
+happens from the user's action to the saved result.&gt; SRS: <code>{{SRS}}</code>.</p>
+
+<h2>Entry points</h2>
+
+<table>
+<thead><tr><th>Screen / trigger</th><th>File</th><th>Call</th><th>Handler</th></tr></thead>
+<tbody>
+<tr><td><code>&lt;Screen&gt;</code> <code>&lt;action&gt;</code></td><td><code>&lt;path&gt;:&lt;line&gt;</code></td><td><code>POST /v1/&lt;resources&gt;/{id}/submit</code></td><td><code>&lt;handler&gt;</code> <code>&lt;path&gt;:&lt;line&gt;</code></td></tr>
+</tbody>
+</table>
+
+<h2>Sequence</h2>
+
+<figure>
+<pre class="mermaid">
+sequenceDiagram
+  participant UI as &lt;Screen&gt;
+  participant API as &lt;Handler&gt;
+  participant SVC as &lt;Service&gt;
+  participant AUTHZ as &lt;Authorization&gt;
+  participant REPO as &lt;Repository&gt;
+  participant DB as &lt;table&gt;
+  UI-&gt;&gt;API: POST /v1/&lt;resources&gt;/{id}/submit
+  API-&gt;&gt;SVC: submit(id, version)
+  %% &lt;path&gt;:&lt;line&gt;
+  SVC-&gt;&gt;AUTHZ: can(SUBMIT, record)
+  %% &lt;path&gt;:&lt;line&gt;
+  SVC-&gt;&gt;REPO: update(status, version+1)
+  %% &lt;path&gt;:&lt;line&gt;
+  REPO-&gt;&gt;DB: UPDATE &lt;table&gt;
+  SVC--&gt;&gt;API: dto + allowedActions · audit &lt;EVENT&gt;
+  %% &lt;path&gt;:&lt;line&gt;
+</pre>
+<figcaption>&lt;1–2 sentences: the request path from the screen to storage, and the step to notice (guard, version
+check, audit).&gt;</figcaption>
+</figure>
+
+<!-- UI feature only: one real screenshot of the screen (html-doc.md "Screenshots"); API-only feature → drop it. -->
+<figure>
+<img src="{{FEATURE}}.assets/&lt;screen&gt;.png" alt="&lt;what the screen shows&gt;">
+<figcaption>&lt;1–2 sentences: which screen, which action starts the flow.&gt;</figcaption>
+</figure>
+
+<h2>Lifecycle &amp; states</h2>
+
+<!-- SRS ≠ code → the row records what the code does; the discrepancy goes to Known pitfalls. -->
+<table>
+<thead><tr><th>Transition</th><th>From → to</th><th>Enforced at</th><th>Audit written at</th></tr></thead>
+<tbody>
+<tr><td><code>submit</code></td><td><code>DRAFT</code> → <code>PENDING_APPROVAL</code></td><td><code>&lt;path&gt;:&lt;line&gt;</code> (guard), <code>&lt;path&gt;:&lt;line&gt;</code> (role)</td><td><code>&lt;path&gt;:&lt;line&gt;</code></td></tr>
+</tbody>
+</table>
+
+<h2>Key files</h2>
+
+<table>
+<thead><tr><th>Layer</th><th>File</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td>Transport</td><td><code>&lt;path&gt;:&lt;line&gt;</code></td><td>route, error mapping</td></tr>
+<tr><td>Service</td><td><code>&lt;path&gt;:&lt;line&gt;</code></td><td>transitions, version check</td></tr>
+<tr><td>Storage</td><td><code>&lt;path&gt;:&lt;line&gt;</code></td><td>repository / model / table</td></tr>
+<tr><td>Migration</td><td><code>&lt;path&gt;:&lt;line&gt;</code></td><td>schema change</td></tr>
+<tr><td>Client</td><td><code>&lt;path&gt;:&lt;line&gt;</code></td><td>screen / service / API client</td></tr>
+</tbody>
+</table>
+
+<h2>Extension points</h2>
+
+<ul>
+<li>&lt;Where a new transition / field / screen plugs in&gt; — <code>&lt;path&gt;:&lt;line&gt;</code>.</li>
+</ul>
+
+<h2>Known pitfalls</h2>
+
+<ul>
+<li>&lt;One line, imperative&gt; — <code>&lt;path&gt;:&lt;line&gt;</code>.</li>
+<li>SRS says &lt;X&gt; · code does &lt;Y&gt; — <code>&lt;path&gt;:&lt;line&gt;</code>.</li>
+</ul>
+
+<h2>Related</h2>
+
+<ul>
+<li>SRS <code>{{SRS}}</code> · ADR <code>.howl/ba/adr/NNNN-&lt;slug&gt;.html</code> · <code>CHANGELOG.md</code> <code>[Unreleased]</code>.</li>
+</ul>

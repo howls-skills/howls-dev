@@ -2,7 +2,7 @@
 
 Plugin Claude Code gồm **5 skill vai Dev**, dùng chung cho mọi dự án và mọi tech stack: lập bản đồ codebase đã xác minh, làm task theo plan + TDD + unit test C1 ≥ 90%, sửa bug theo batch, review chéo, viết tài liệu từ bằng chứng. Không skill nào giả định ngôn ngữ hay framework: lệnh build/test/coverage và cấu trúc được phát hiện từ repo (`package.json`, `pyproject.toml`, `pom.xml`, `go.mod`, `Makefile`, `CLAUDE.md` / `AGENTS.md`) hoặc lấy từ `.howl/config.yaml`.
 
-Cần skill thư viện `howls-lib` (script dùng chung: `resolve-cmds`, `c1-gate`, `git-stale`, `scaffold`, `changelog`, `batch_table`) cài cạnh các skill dev; ngoài ra dùng độc lập được; cài cùng `howls-pm` thì `pm-orchestrate` giao task và chuyển batch bug/fix, cài cùng `howls-ba` thì SRS (`ba-srs`), design (`ba-design`) và `.howl/ba/DESIGN.md` (`ba-ui`, nguồn sự thật UI: token, component, màn hình) là đầu vào chỉ đọc — task UI chỉ dùng những gì `.howl/ba/DESIGN.md` có, thiếu thì báo PM chuyển `ba-ui`, `dev-review` chấm `block` khi UI lệch `DESIGN.md`, cài cùng `howls-tester` thì bug đến từ `tester-run`.
+Cần skill thư viện `howls-lib` (script dùng chung: `resolve-cmds`, `c1-gate`, `git-stale`, `scaffold`, `changelog`, `batch_table`, `html-doc`) cài cạnh các skill dev; ngoài ra dùng độc lập được; cài cùng `howls-pm` thì `pm-orchestrate` giao task và chuyển batch bug/fix, cài cùng `howls-ba` thì SRS (`ba-srs`), design (`ba-design`) và `.howl/ba/DESIGN.md` (`ba-ui`, nguồn sự thật UI: token, component, màn hình) là đầu vào chỉ đọc — task UI chỉ dùng những gì `.howl/ba/DESIGN.md` có, thiếu thì báo PM chuyển `ba-ui`, `dev-review` chấm `block` khi UI lệch `DESIGN.md`, cài cùng `howls-tester` thì bug đến từ `tester-run`.
 
 ## Skill
 
@@ -54,8 +54,8 @@ printf '{"entries":[{"path":"%s/.agents/skills"}]}\n' "$HOME" > ~/.gemini/config
 .howl/dev/plans/<task>.md       plan task + bằng chứng TDD/coverage (dev-implement)
 .howl/dev/fixes/fix-NN.md       batch fix trả lời bug-NN (dev-bugfix)
 .howl/dev/debug/<slug>.md       chẩn đoán lỗi lẻ (dev-bugfix diagnose)
-.howl/dev/reviews/<slug>.md     kết quả review + check (dev-review)
-.howl/dev/flows/<feature>.md    flow doc (dev-docs)
+.howl/dev/reviews/<slug>.html   kết quả review + check, trang HTML (dev-review)
+.howl/dev/flows/<feature>.html  flow doc, trang HTML có sơ đồ (dev-docs)
 README.md, CHANGELOG.md         giữ nguyên vị trí thường dùng (dev-docs)
 ```
 

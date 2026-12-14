@@ -61,7 +61,7 @@ and acceptance belong to `tester-run`; pipelines and deploys to howls-devops.
 
 ## 5. Report
 
-`check.sh` prints the block; fill the two lines it cannot know, then copy it into the review file:
+`check.sh` prints the block; fill the two lines it cannot know, then copy it into the Check table of the review file:
 
 - `unit: … · trail: reviewer` → `trail ✓` or the missing `TEST-FIRST:` / `RED:` lines (§2).
 - `evidence: <reviewer — check.md §4>` → `<change type> ✓ …` or `pending: <row — command for the owner>`.

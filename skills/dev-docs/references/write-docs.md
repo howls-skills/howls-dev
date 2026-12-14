@@ -7,9 +7,11 @@ result.
 
 | Document | Read | Never read |
 | --- | --- | --- |
-| `README.md` | The map (modules, caveats), manifests for toolchain versions, SRS frontmatter (`title`, `status`), flow-doc names | Source files |
-| `CHANGELOG.md` | SRS frontmatter (`type`, `title`) or the run ledger, `git diff --stat <range>`, `git log --oneline <range>` | File bodies beyond the stat, unless one bullet cannot be phrased without it |
-| `.howl/dev/flows/<feature>.md` | Map rows for the feature, the SRS's entity/lifecycle/role/audit/screen/endpoint sections, the Explore returns | Whole modules; files the map does not name |
+| `README.md` | The map (modules, caveats), manifests for toolchain versions, SRS meta (`title`, `status`), flow-doc names | Source files |
+| `CHANGELOG.md` | SRS meta (`type`, `title`) or the run ledger, `git diff --stat <range>`, `git log --oneline <range>` | File bodies beyond the stat, unless one bullet cannot be phrased without it |
+| `.howl/dev/flows/<feature>.html` | Map rows for the feature, the SRS's entity/lifecycle/role/audit/screen/endpoint sections, the Explore returns | Whole modules; files the map does not name |
+
+SRS meta: `<lib>/html-doc.mjs meta get <srs> <key>` (`.html`; a legacy `.md` SRS answers from its frontmatter).
 
 Range for `changelog <slug>`: the run's `baseline_commit` from `pm-orchestrate`'s ledger `.howl/pm/runs/<slug>.md` (or
 `done/`) when present, else the given `<from>..<to>`, else ask.
@@ -28,7 +30,7 @@ and level the README already uses.
 
 | Feature | SRS | Flow doc | Status |
 | --- | --- | --- | --- |
-| <title> | `.howl/ba/srs/<slug>.md` | `.howl/dev/flows/<feature>.md` | done |
+| <title> | `.howl/ba/srs/<slug>.html` | `.howl/dev/flows/<feature>.html` | done |
 ```
 
 - `Remaining work`: drop items whose SRS is `done`; never add items — plans own future work.
@@ -65,8 +67,12 @@ Yours to judge:
 3. Fan out the briefs below (SKILL rule 8; `<feature>`/`<dir>` replaced).
 4. Verify every returned `path:line`: `<lib>/git-stale.sh verify-paths <draft>` (`dev-codemap`
    `references/project-map.md` "Merge and verification" step 2), `sed -n '<line>p'` each line that carries meaning.
-5. Fill [../templates/flow.template.md](../templates/flow.template.md).
-6. Show the whole document → write `.howl/dev/flows/<feature>.md` with `verified_sha = git rev-parse HEAD`.
+5. Create the doc: `<lib>/html-doc.mjs new <skill>/templates/flow.template.html .howl/dev/flows/<feature>.html
+   FEATURE=<feature> SRS=<srs path|none> DATE=<YYYY-MM-DD> SHA=$(git rev-parse HEAD) --lang <DOC_LANG>` (preview,
+   then `--apply`; it never overwrites — a re-trace edits the doc in place and sets `verified_sha`/`verified_at`
+   with `<lib>/html-doc.mjs meta set`). Fill [../templates/flow.template.html](../templates/flow.template.html) per
+   `../howls-lib/references/html-doc.md`: plain-language summary, a screenshot of the screen for a UI feature.
+6. Show the whole document, then write it.
 
 Server brief:
 
@@ -87,14 +93,15 @@ Client brief:
 
 Skip the client brief for an API-only feature; skip the server brief for a pure UI change.
 
-Caps: ≤ 120 lines; `sequenceDiagram` only, ≤ 20 lines, one `%% path:line` comment per arrow that carries logic;
+Caps: body ≤ 120 lines; `sequenceDiagram` only, ≤ 20 lines, one `%% path:line` comment per arrow that carries logic;
 Key files ≤ 15 rows; Known pitfalls ≤ 6; Extension points ≤ 5.
 
 ## 4. Staleness (`sync`)
 
-For each `.howl/dev/flows/*.md`: `<lib>/git-stale.sh changed <flow doc>` (its `verified_sha`..HEAD, only the paths
+For each `.howl/dev/flows/*.html` (and a legacy `*.md`): `<lib>/git-stale.sh changed <flow doc>` (its `verified_sha`..HEAD, only the paths
 the doc names). Exit 1 with file lines → re-run `flow` for that feature; `changed: none` → the file stays
-byte-identical; `verified_sha … unknown to git` (rebased away) → re-trace.
+byte-identical; `verified_sha … unknown to git` (rebased away) → re-trace. A re-traced legacy `.md` is rewritten as `.html` and the
+`.md` removed.
 
 ## 5. Red flags
 

@@ -19,8 +19,8 @@ Documentation from evidence: README and CHANGELOG derive from the map, the SRS a
 
 | Command | Input | Output |
 | --- | --- | --- |
-| `flow <feature\|slug\|paths>` | `.howl/dev/project.md` (required), `.howl/ba/srs/<slug>.md` when present, ≤ 2 Explore returns | `.howl/dev/flows/<feature>.md` ≤ 120 lines per [templates/flow.template.md](templates/flow.template.md), shown before written |
-| `changelog [<slug>\|<from>..<to>]` | SRS frontmatter or run ledger, `git diff --stat`, `git log --oneline` for the range | Bullets under `## [Unreleased]` of `CHANGELOG.md` via `<lib>/changelog.mjs` (`init` when absent); bullets shown first |
+| `flow <feature\|slug\|paths>` | `.howl/dev/project.md` (required), `.howl/ba/srs/<slug>.html` when present (legacy `.md` too), ≤ 2 Explore returns | `.howl/dev/flows/<feature>.html`, body ≤ 120 lines, per [templates/flow.template.html](templates/flow.template.html), shown before written |
+| `changelog [<slug>\|<from>..<to>]` | SRS meta (`<lib>/html-doc.mjs meta get`) or run ledger, `git diff --stat`, `git log --oneline` for the range | Bullets under `## [Unreleased]` of `CHANGELOG.md` via `<lib>/changelog.mjs` (`init` when absent); bullets shown first |
 | `sync [<slug>]` | The two above plus `README.md` and existing flow docs | Changelog, owned README sections and stale flow docs refreshed |
 
 - `pm-orchestrate` ending a run with a user-visible change calls `changelog <slug>`; an SRS reaching `done` →
@@ -31,7 +31,7 @@ Documentation from evidence: README and CHANGELOG derive from the map, the SRS a
 | Situation | File |
 | --- | --- |
 | Any command: sources per document, README owned sections, CHANGELOG mapping, flow procedure and briefs, staleness, red flags | [references/write-docs.md](references/write-docs.md) |
-| Writing a flow doc | [templates/flow.template.md](templates/flow.template.md) |
+| Writing a flow doc | [templates/flow.template.html](templates/flow.template.html) · HTML rules: `../howls-lib/references/html-doc.md` |
 | Path verification, staleness | `<lib>/git-stale.sh verify-paths <doc>` · `<lib>/git-stale.sh changed <flow doc>` |
 
 ## Rules
@@ -42,7 +42,7 @@ Documentation from evidence: README and CHANGELOG derive from the map, the SRS a
    → stop and ask for `dev-codemap`; this skill never re-explores the repo. `changelog` alone needs no map.
 3. SRS is the source of intent, code is the source of behaviour. Where they disagree, Known pitfalls records
    `SRS says X · code does Y — path:line`. Never reconcile silently; never edit SRS or code from here.
-4. Writes only `README.md`, `CHANGELOG.md` and `.howl/dev/flows/*.md`. Link ADRs, never write them.
+4. Writes only `README.md`, `CHANGELOG.md` and `.howl/dev/flows/*.html`. Link ADRs, never write them.
 5. README: only the owned sections change, through `scripts/readme-section.mjs`
    ([references/write-docs.md](references/write-docs.md) §1).
 6. CHANGELOG follows Keep a Changelog: one bullet per user-visible change, one line; internal refactors without

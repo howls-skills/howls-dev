@@ -4,6 +4,23 @@ Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semant
 
 ## [Unreleased]
 
+## [8.0.0] - 2026-12-15
+
+### Added
+
+- `dev-review`: mẫu `templates/review.template.html` cho trang kết quả review: bảng finding gắn nhãn `block`/`nit` theo từng trục, bảng kết quả check, đoạn kết luận bằng lời thường cho người không đọc code.
+
+### Changed
+
+- **BREAKING:** `dev-docs flow` ghi flow doc ra `.howl/dev/flows/<feature>.html` thay cho `.md`, tạo bằng `howls-lib/html-doc.mjs new` từ `templates/flow.template.html`: có đoạn tóm tắt dễ hiểu, sơ đồ `sequenceDiagram` đường đi của request và chỗ đặt ảnh chụp màn hình khi tính năng có UI; `verified_sha` nằm trong thẻ meta `howl:verified_sha`.
+- **BREAKING:** `dev-review` ghi kết quả review + check ra `.howl/dev/reviews/<task|slug>.html` thay cho `.md`; khối `### Findings` / `### Check` trong chat giữ nguyên.
+- `dev-docs changelog` và `sync` đọc `title`, `status`, `type` của SRS bằng `html-doc.mjs meta get` (SRS `.md` cũ vẫn đọc từ frontmatter); `sync` kiểm độ cũ của cả flow doc `.html` lẫn `.md` cũ, flow `.md` cũ khi dò lại sẽ được viết lại thành `.html`.
+- `dev-implement`, `dev-bugfix`, `dev-review`: đọc SRS và design ở `.howl/ba/srs|design/<slug>.html`, vẫn nhận file `.md` của run cũ.
+
+### Removed
+
+- `dev-docs`: `templates/flow.template.md`, thay bằng `templates/flow.template.html`.
+
 ## [7.0.0] - 2026-12-14
 
 ### Added

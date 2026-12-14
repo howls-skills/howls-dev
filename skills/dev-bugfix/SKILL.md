@@ -67,7 +67,7 @@ the howls-lib skill installed next to the howls-dev skills.
 4. Evidence in layer order, stop at the first layer that shows the mechanism (diagnose.md §2).
 5. Before reading code: grep the exact error tokens (diagnose.md §0). A past-case hit is a hypothesis, not a
    conclusion.
-6. The expected behaviour is the SRS (`.howl/ba/srs/<slug>.md`). Tester's Expected disagrees with the SRS, or the
+6. The expected behaviour is the SRS (`.howl/ba/srs/<slug>.html`, legacy `.md`). Tester's Expected disagrees with the SRS, or the
    SRS is silent → `Not fixed: <why> (to PM)`; never decide the requirement here. A `wontdo` row needs the user's
    or PM's confirmation.
 7. Never write to a shared database, deploy, migrate or push. Commit only when the PM's brief says so.
