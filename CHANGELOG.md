@@ -4,6 +4,8 @@ Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semant
 
 ## [Unreleased]
 
+## [7.0.0] - 2026-12-14
+
 ### Added
 
 - `dev-review`: `scripts/check.sh` chạy lint → typecheck → build → test → coverage bằng lệnh phân giải từ `howls-lib/resolve-cmds.mjs` (`--set` thay lệnh theo caveat, `--plan` chỉ xem), tính cổng C1 bằng `c1-gate.mjs`, grep parity, in sẵn khối `### Check`.
