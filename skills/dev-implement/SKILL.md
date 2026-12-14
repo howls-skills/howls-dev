@@ -11,6 +11,9 @@ One assigned task, end to end: vertical tracer-bullet tests first → minimal co
 Project overrides: if `.claude/skills/dev-implement-x-*/SKILL.md` exists in the project, read it first; its
 rules win over this file (naming: see pm-evolve (howls-pm) references/constitution.md).
 
+`<lib>` = `../howls-lib/scripts/` beside this skill (`HOWLS_LIB` overrides); requires the howls-lib skill installed
+next to the howls-dev skills.
+
 ## Input / Output
 
 | Command | Input | Output |
@@ -28,7 +31,8 @@ rules win over this file (naming: see pm-evolve (howls-pm) references/constituti
   - `RED: <targeted cmd> exit <code> · <n> failed: <names>` (`vertical` / `strict`)
   - `GREEN: <targeted cmd> exit 0 · <n> passed` (`vertical` / `strict`)
   - `TEST-FIRST: <names> before <files>` (`deferred` fallback only)
-  - `COVERAGE: <cmd> exit 0 · branches <hit>/<total> = <n>% on <k> changed files` (at task end or integration `dev-review check`)
+  - `COVERAGE: <cmd> exit 0 · branches <hit>/<total> = <n>% on <k> changed files` (at task end or integration `dev-review check`;
+    printed by `<lib>/c1-gate.mjs`, [references/coverage.md](references/coverage.md) §2)
 
 ## Modes and commands
 

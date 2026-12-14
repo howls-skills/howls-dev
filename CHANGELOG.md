@@ -2,6 +2,23 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+
+### Added
+
+- `dev-review`: `scripts/check.sh` chạy lint → typecheck → build → test → coverage bằng lệnh phân giải từ `howls-lib/resolve-cmds.mjs` (`--set` thay lệnh theo caveat, `--plan` chỉ xem), tính cổng C1 bằng `c1-gate.mjs`, grep parity, in sẵn khối `### Check`.
+- `dev-bugfix`: `scripts/bug-rows.py` liệt kê dòng `open`/`reopened` của batch theo thứ tự `block` → `major` → `minor` kèm trạng thái fix gần nhất; `scripts/debug-clean.sh` chặn log `[DEBUG-…]` còn sót trước khi ghi fix batch.
+- `dev-docs`: `scripts/readme-section.mjs` thay đúng một mục README do skill sở hữu (thiếu thì nối cuối), xem diff trước, ghi bằng `--apply`.
+
+### Changed
+
+- **BREAKING:** các skill dev cần skill thư viện `howls-lib` cài cạnh (`../howls-lib/scripts/`, hoặc biến `HOWLS_LIB`): `dev-codemap` / `dev-docs` kiểm độ cũ và đường dẫn bằng `git-stale.sh`, `dev-implement` tính C1 bằng `c1-gate.mjs`, `dev-docs` ghi CHANGELOG bằng `changelog.mjs`, `dev-bugfix` tạo fix batch bằng `scaffold.sh`.
+- `dev-codemap`: danh sách churn do phiên chính chạy (`git-stale.sh churn`), không còn trong brief Explore số 5.
+
+### Removed
+
+- `dev-docs`: `templates/CHANGELOG.template.md` — thay bằng `changelog.mjs init`.
+
 ## [6.0.0] - 2026-12-04
 
 ### Added

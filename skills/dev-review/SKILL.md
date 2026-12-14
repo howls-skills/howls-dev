@@ -13,12 +13,15 @@ tester, not here.
 Project overrides: if `.claude/skills/dev-review-x-*/SKILL.md` exists in the project, read it first; its rules
 win over this file (naming: see pm-evolve (howls-pm) references/constitution.md).
 
+Scripts: `scripts/` of this skill; `<lib>` = `../howls-lib/scripts/` beside it (`HOWLS_LIB` overrides). Requires
+the howls-lib skill installed next to the howls-dev skills.
+
 ## Input / Output
 
 | Command | Input | Output |
 | --- | --- | --- |
 | `review <task\|slug\|range> [--axis spec\|standards] [--deep]` | `git diff <base>...HEAD`, `.howl/ba/srs/<slug>.md`, optional `.howl/ba/design/<slug>.md`, `.howl/ba/DESIGN.md`, optional `.howl/dev/plans/<task>.md` | `### Findings — <scope>` block (≤400 words per axis) |
-| `check [<dir>]` | Repo or sub-project directory (default: repo root) | `### Check — <scope>` block |
+| `check [<dir>]` | Repo or sub-project directory (default: repo root), the task base | `### Check — <scope>` block from `scripts/check.sh` |
 
 - Both blocks are also written to `.howl/dev/reviews/<task|slug>.md` (review first, check appended). Shown before
   writing.
@@ -45,8 +48,8 @@ win over this file (naming: see pm-evolve (howls-pm) references/constitution.md)
    implementer's. A reviewer never edits.
 5. The `check` loop is capped: **1 combined inspect pass → 1 confirmation pass after the implementer's fix**, then
    stop and report what is left.
-6. Commands: [references/check.md](references/check.md#1-resolve-commands). Never invent a command, never add a
-   script to the repo.
+6. Commands: [references/check.md](references/check.md#1-resolve-commands) — `scripts/check.sh` resolves and runs
+   them (needs howls-lib beside this skill). Never invent a command, never add a script to the repo.
 7. Runner unavailable (no dependencies installed, no database, offline) → `pending: <what is missing>`, never
    `passed`.
 8. A subagent's "tests pass" is a claim (`pm-orchestrate` rule 4): require command, exit code and counts, or re-run.

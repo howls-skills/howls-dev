@@ -12,6 +12,9 @@ reproduced or a root cause that was only guessed.
 Project overrides: if `.claude/skills/dev-bugfix-x-*/SKILL.md` exists in the project, read it first; its rules
 win over this file (naming: see pm-evolve (howls-pm) references/constitution.md).
 
+Scripts: `scripts/` of this skill; `<lib>` = `../howls-lib/scripts/` beside it (`HOWLS_LIB` overrides). Requires
+the howls-lib skill installed next to the howls-dev skills.
+
 ## Input / Output
 
 | Command | Input | Output |
@@ -22,14 +25,15 @@ win over this file (naming: see pm-evolve (howls-pm) references/constitution.md)
 
 - Bug and fix batch formats, `wontdo` and numbering: `pm-orchestrate` `references/handoff.md`.
 - Evidence line: `REPRO: <cmd> exit <code> · <what it showed>`.
-- `diagnose` is diagnosis only; the fix follows `batch` steps 3–6 once the user or PM says go. A bug whose
+- `diagnose` is diagnosis only; the fix follows `batch` steps 3–7 once the user or PM says go. A bug whose
   reproducing test already exists goes straight to `dev-implement red` (`strict`).
 - `<slug>` = the run slug when `pm-orchestrate` has a run open, else a short kebab-case name of the symptom.
 
 ## Steps for `batch`
 
-1. Read the batch; order rows `block` → `major` → `minor`. Bugs sharing one mechanism are fixed once, each row
-   still listed.
+1. `scripts/bug-rows.py <bug-NN>` lists the `open` / `reopened` rows ordered `block` → `major` → `minor`, with
+   evidence and the last `fix-NN` status (needs howls-lib `batch_table.py`). Bugs sharing one mechanism are fixed
+   once, each row still listed.
 2. Per bug: reproduce from the tester's Steps/Expected/Actual and evidence, then confirm the root cause
    ([references/diagnose.md](references/diagnose.md)).
 3. Regression unit test first, `strict` cycle of `dev-implement`: `RED` for the stated reason → minimal fix →
@@ -37,8 +41,11 @@ win over this file (naming: see pm-evolve (howls-pm) references/constitution.md)
 4. Sweep: per fixed mechanism, run the matched case's Sweep command (`pm-case-study`), else one grep for the
    faulty pattern; same-mechanism hits are fixed in this batch or listed under `## Not fixed` as `sweep: <path>`.
 5. After the last fix: the full unit suite once and the coverage gate of `dev-implement` on the changed files.
-6. Write `fix-NN.md`: one row per fixed bug, Status `fixed`; one row per confirmed `wontdo` bug with the reason;
-   everything else under `## Not fixed` with the reason (to PM).
+6. `scripts/debug-clean.sh` (`--base <sha>` once fixes are committed) prints `none`, exit 0.
+7. Write `fix-NN.md` — a new one from
+   `<lib>/scaffold.sh copy <skill>/templates/fix-batch.template.md .howl/dev/fixes/fix-NN.md NN=<NN> --apply`
+   (never overwrites; a later round appends rows): one row per fixed bug, Status `fixed`; one row per confirmed
+   `wontdo` bug with the reason; everything else under `## Not fixed` with the reason (to PM).
    Report to the PM, who hands it to `tester-run retest fix-NN`.
 
 ## References to load

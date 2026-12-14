@@ -13,7 +13,8 @@ Standalone Claude Code plugin (5 Dev-role skills in `skills/`); the `howls-skill
 - Semver: patch = fix, docs, refactor with no behaviour change; minor = new skill/reference/template/feature, backward-compatible behaviour change; major = renaming a skill, an output path under `.howl/`, a `.howl/config.yaml` key, or default behaviour.
 - Several changes in one commit ⇒ take the highest level, bump once.
 - Changelog entry: `## [x.y.z] - YYYY-MM-DD` (today, ISO), groups `### Added / Changed / Fixed / Removed`, each line says what changed for the user.
-- No smoke test (the plugin is Markdown only); before committing check that relative links between files still resolve and grep for old skill names.
+- Before committing: run `--self-check` of every `skills/*/scripts/*` (with `HOWLS_LIB` pointing at a howls-lib checkout), check that relative links between files still resolve and grep for old skill names.
+- Deterministic steps live in `skills/<skill>/scripts/` or, when shared across howls plugins, in the `howls-lib` skill (`../howls-lib/scripts/`); SKILL.md keeps orchestration and judgment only.
 - After committing: `git tag v<version>`.
 - Commit messages follow Conventional Commits, in Vietnamese.
 
