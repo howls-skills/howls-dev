@@ -1,0 +1,49 @@
+<meta name="howl:status" content="empty">
+<!-- Readers: operator. Answers: what is watched, where logs are, which alerts exist and what to do when one fires. Evidence, required figure and what never to write: references/wiki.md. -->
+<h1>Giám sát</h1>
+
+<p class="todo">Summary: the monitoring tools, where alerts go, and the signal that matters most.</p>
+
+<h2>Chỉ số theo dõi</h2>
+
+<p class="todo">Metrics that are actually collected, with thresholds and the dashboard link.</p>
+
+<table>
+<thead><tr><th>Chỉ số</th><th>Nguồn</th><th>Ngưỡng cảnh báo</th><th>Xem tại</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Tỉ lệ lỗi 5xx›</td><td>‹reverse proxy log›</td><td>‹&gt; 2 % trong 5 phút›</td><td>‹…›</td></tr>
+</tbody>
+</table>
+
+<h2>Log</h2>
+
+<p class="todo">Where each service logs, how to read it, retention. Logs must not hold secrets or personal data.</p>
+
+<table>
+<thead><tr><th>Dịch vụ</th><th>Log ở đâu</th><th>Cách xem</th><th>Thời gian lưu</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹app›</td><td>‹stdout của container›</td><td><code>‹docker compose logs -f app›</code></td><td>‹7 ngày›</td></tr>
+</tbody>
+</table>
+
+<h2>Cảnh báo</h2>
+
+<p class="todo">Each alert, its condition, where it goes, and the runbook row that handles it.</p>
+
+<table>
+<thead><tr><th>Cảnh báo</th><th>Điều kiện</th><th>Gửi tới</th><th>Xử lý theo</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹App không phản hồi›</td><td>‹/health lỗi 3 lần liên tiếp›</td><td>‹Nhóm chat sự cố›</td><td>‹Runbook: khởi động lại app›</td></tr>
+</tbody>
+</table>
+
+<h2>Kiểm tra sức khỏe</h2>
+
+<p class="todo">Health endpoints and the expected answer.</p>
+
+<table>
+<thead><tr><th>Endpoint</th><th>Kết quả mong đợi</th></tr></thead>
+<tbody>
+<tr class="todo"><td><code>‹GET /health›</code></td><td>‹200, kèm phiên bản đang chạy›</td></tr>
+</tbody>
+</table>

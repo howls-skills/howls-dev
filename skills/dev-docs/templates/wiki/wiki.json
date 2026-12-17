@@ -1,0 +1,61 @@
+{ "project": "{{PROJECT}}", "lang": "vi",
+  "sections": [
+    { "id": "overview", "title": "Tổng quan",
+    "pages": [
+      {"id":"index","title":"Giới thiệu","figures":["flowchart"]},
+      {"id":"status","title":"Hiện trạng hệ thống"},
+      {"id":"glossary","title":"Thuật ngữ"},
+      {"id":"team","title":"Thành viên và liên hệ"},
+      {"id":"partners","title":"Đối tác"} ] },
+    { "id": "requirements", "title": "Yêu cầu",
+    "pages": [
+      {"id":"index","title":"Yêu cầu và use case","figures":["flowchart"]},
+      {"id":"roles","title":"Vai trò và phân quyền"} ],
+    "collect": [
+      {"id":"srs","title":"Đặc tả tính năng (SRS)","glob":["ba/srs/*"]} ] },
+    { "id": "architecture", "title": "Kiến trúc và thiết kế",
+    "pages": [
+      {"id":"index","title":"Kiến trúc tổng thể","figures":["flowchart"]},
+      {"id":"modules","title":"Module","figures":["flowchart"]},
+      {"id":"database","title":"Cơ sở dữ liệu","figures":["erDiagram"]},
+      {"id":"api","title":"API và tích hợp","figures":["sequenceDiagram"]},
+      {"id":"security","title":"Bảo mật"} ],
+    "collect": [
+      {"id":"design","title":"Thiết kế tính năng","glob":["ba/design/*"]},
+      {"id":"adr","title":"Quyết định kiến trúc (ADR)","glob":["ba/adr/*"]},
+      {"id":"ui","title":"Hệ thống giao diện","glob":["ba/DESIGN.md"]} ] },
+    { "id": "code", "title": "Mã nguồn",
+    "pages": [
+      {"id":"index","title":"Cấu trúc mã nguồn"},
+      {"id":"conventions","title":"Quy ước"} ],
+    "collect": [
+      {"id":"flows","title":"Luồng xử lý","glob":["dev/flows/*"]},
+      {"id":"map","title":"Bản đồ mã nguồn","glob":["dev/project.md"]} ] },
+    { "id": "operations", "title": "Vận hành",
+    "pages": [
+      {"id":"index","title":"Môi trường","figures":["flowchart"]},
+      {"id":"deploy","title":"Deploy và CI/CD","figures":["flowchart"]},
+      {"id":"runbook","title":"Runbook, sao lưu và sự cố","figures":["flowchart"]},
+      {"id":"monitoring","title":"Giám sát"} ] },
+    { "id": "quality", "title": "Chất lượng",
+    "pages": [
+      {"id":"index","title":"Chiến lược kiểm thử"},
+      {"id":"load","title":"Kiểm thử tải"} ],
+    "collect": [
+      {"id":"reports","title":"Báo cáo kiểm thử","glob":["tester/Report_*","tester/reports/*"],"reverse":true},
+      {"id":"reviews","title":"Báo cáo review","glob":["dev/reviews/*"]} ] },
+    { "id": "guides", "title": "Hướng dẫn",
+    "pages": [
+      {"id":"index","title":"Cài đặt cho developer"},
+      {"id":"user","title":"Hướng dẫn người dùng"},
+      {"id":"admin","title":"Hướng dẫn quản trị"} ] },
+    { "id": "planning", "title": "Kế hoạch và lịch sử",
+    "pages": [
+      {"id":"index","title":"Đang làm","figures":["gantt|flowchart"]},
+      {"id":"roadmap","title":"Kế hoạch tiếp","figures":["timeline|gantt"]},
+      {"id":"debt","title":"Nợ kỹ thuật"},
+      {"id":"changelog","title":"Changelog","from":"CHANGELOG.md"} ],
+    "collect": [
+      {"id":"plans","title":"Kế hoạch chi tiết","glob":["pm/plans/*"]},
+      {"id":"releases","title":"Ghi chú phát hành","glob":["devops/releases/*"],"reverse":true},
+      {"id":"runs","title":"Báo cáo run","glob":["pm/reports/*"],"reverse":true} ] } ] }

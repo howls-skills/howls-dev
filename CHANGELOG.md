@@ -4,6 +4,20 @@ Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semant
 
 ## [Unreleased]
 
+## [9.0.0] - 2026-12-17
+
+### Added
+
+- `dev-docs wiki init | wiki update | wiki page <trang>`: viết wiki dự án nhiều trang, mở từ `.howl/index.html`. Bộ template gồm 26 trang chia 8 phần: tổng quan, yêu cầu, kiến trúc và thiết kế, mã nguồn, vận hành, chất lượng, hướng dẫn, kế hoạch và lịch sử. Mỗi trang quy định rõ nguồn bằng chứng, sơ đồ bắt buộc và điều không được viết.
+- `dev-docs`: `references/wiki.md` mô tả cách viết từng trang, cách chia việc cho nhiều agent và cách gom câu hỏi để hỏi bạn một lần. Thiếu dữ liệu thì trang hiện "Chưa có thông tin", không đoán.
+
+### Changed
+
+- **BREAKING:** mọi thay đổi đều phải có một dòng changelog. Thay đổi người dùng không nhìn thấy (refactor, test, CI, build, tài liệu) ghi vào nhóm `Internal`; trước đây các thay đổi này được bỏ qua.
+- **BREAKING:** `dev-docs` bỏ `disable-model-invocation`, nên skill tự chạy khi bạn nói "viết tài liệu", "cập nhật tài liệu", "cập nhật wiki" hoặc "ghi changelog".
+- `dev-docs sync` cập nhật cả wiki và chỉ xong khi `wiki.mjs check` đạt; flow doc được đóng dấu nguồn bằng `wiki.mjs stamp`. Cần `howls-lib` 1.2.0 trở lên.
+- `dev-review`: khi chạy ngoài `pm-orchestrate`, thiếu dòng changelog cho bất kỳ thay đổi nào là lỗi `block`. Trong một run của PM, bước tài liệu chạy sau review nên review không xét điểm này.
+
 ## [8.0.0] - 2026-12-15
 
 ### Added

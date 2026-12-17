@@ -1,0 +1,63 @@
+<meta name="howl:status" content="empty">
+<!-- Readers: operator, newcomer. Answers: which environments exist, where they run, which services and ports, which variables must be set. Variable NAMES only; values never leave .env. Evidence, required figure and what never to write: references/wiki.md. -->
+<h1>Môi trường</h1>
+
+<p class="todo">Summary: the environments, where production runs, and how to get access.</p>
+
+<h2>Danh sách môi trường</h2>
+
+<p class="todo">URL and host from deploy scripts, compose files or CI config. A host nobody confirmed → div.warn.missing.</p>
+
+<table>
+<thead><tr><th>Môi trường</th><th>URL</th><th>Máy chủ</th><th>Dùng cho</th><th>Ai truy cập</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Production›</td><td>‹https://…›</td><td>‹VM 4 vCPU, Ubuntu 24.04›</td><td>‹Người dùng thật›</td><td>‹Quản trị viên›</td></tr>
+<tr class="todo"><td>‹Staging›</td><td>‹…›</td><td>‹…›</td><td>‹Kiểm thử trước khi phát hành›</td><td>‹Đội dự án›</td></tr>
+</tbody>
+</table>
+
+<h2>Sơ đồ triển khai</h2>
+
+<p class="todo">Deployment view: one subgraph per host, containers inside, ports on arrows. Only what the compose or deploy files declare.</p>
+
+<figure>
+<pre class="mermaid">
+flowchart LR
+  NET["Internet"] --&gt;|"HTTPS 443"| RP["‹reverse proxy›"]
+  subgraph H1["‹Máy chủ production›"]
+    RP --&gt;|"chuyển tiếp tới 8080"| APP["‹container app›"]
+    APP --&gt;|"TCP 5432"| DB[("‹PostgreSQL›")]
+  end
+  APP --&gt;|"gọi API"| EXT["‹Dịch vụ ngoài›"]
+</pre>
+<figcaption class="todo">Caption: what runs on which host and the only port open to the Internet.</figcaption>
+</figure>
+
+<h2>Dịch vụ và cổng</h2>
+
+<p class="todo">One row per service per environment, with its health check.</p>
+
+<table>
+<thead><tr><th>Môi trường</th><th>Dịch vụ</th><th>Cổng</th><th>Image hoặc bản build</th><th>Kiểm tra sức khỏe</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Production›</td><td>‹app›</td><td>‹8080›</td><td><code>‹registry/app:1.4.2›</code></td><td><code>‹GET /health›</code></td></tr>
+</tbody>
+</table>
+
+<h2>Biến cấu hình</h2>
+
+<p class="todo">Variable NAMES from .env.example and the config loader, with where the value lives (".env" on host X, CI secret Y). Never a value, not even a default that is a real credential.</p>
+
+<table>
+<thead><tr><th>Tên biến</th><th>Dùng cho</th><th>Giá trị nằm ở</th><th>Bắt buộc ở</th></tr></thead>
+<tbody>
+<tr class="todo"><td><code>‹DATABASE_URL›</code></td><td>‹Kết nối cơ sở dữ liệu›</td><td><code>.env</code> ‹trên máy chủ production›</td><td>‹Mọi môi trường›</td></tr>
+<tr class="todo"><td><code>‹SMTP_PASSWORD›</code></td><td>‹Gửi email›</td><td>‹Secret của CI›</td><td>‹Production›</td></tr>
+</tbody>
+</table>
+
+<h2>Xin quyền truy cập</h2>
+
+<p class="todo">Whom to ask for SSH, database or dashboard access, and what to send them.</p>
+
+<p class="todo">‹Gửi yêu cầu cho … kèm khóa SSH công khai.›</p>

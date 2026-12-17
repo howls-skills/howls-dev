@@ -1,0 +1,44 @@
+<meta name="howl:status" content="empty">
+<!-- Readers: admin, partner, newcomer. Answers: which role may do what and where the code enforces it. Evidence, required figure and what never to write: references/wiki.md. -->
+<h1>Vai trò và phân quyền</h1>
+
+<p class="todo">Summary: the roles, who holds them, and the one rule most likely to surprise a reader.</p>
+
+<h2>Vai trò</h2>
+
+<p class="todo">Role names exactly as in code (enum, seed data). Data scope = which records the role sees.</p>
+
+<table>
+<thead><tr><th>Vai trò</th><th>Tên trong code</th><th>Ai giữ vai trò</th><th>Phạm vi dữ liệu</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Giáo viên›</td><td><code>‹TEACHER›</code></td><td>‹Giáo viên đang dạy›</td><td>‹Lớp mình phụ trách›</td></tr>
+</tbody>
+</table>
+
+<h2>Ma trận quyền</h2>
+
+<p class="todo">Rows = actions, columns = roles; ✓ allowed, — refused. Each row cites the check in code. Read from the authorization layer, not from the UI.</p>
+
+<table>
+<thead><tr><th>Chức năng</th><th>‹Quản trị›</th><th>‹Giáo viên›</th><th>‹Học viên›</th><th>Kiểm tra tại</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Sửa điểm›</td><td>✓</td><td>✓</td><td>—</td><td><code>‹src/grades/policy.ts:42›</code></td></tr>
+</tbody>
+</table>
+
+<h2>Cấp và thu hồi quyền</h2>
+
+<p class="todo">Steps an admin follows, and what happens to open sessions after a role is removed.</p>
+
+<ol>
+<li class="todo">‹Vào màn hình … , chọn tài khoản, đổi vai trò.›</li>
+<li class="todo">‹Phiên đăng nhập cũ hết hiệu lực sau …›</li>
+</ol>
+
+<h2>Lưu ý</h2>
+
+<p class="todo">Known gaps: rules the SRS states but the code does not enforce (SRS says X · code does Y — path:line).</p>
+
+<ul>
+<li class="todo">‹…›</li>
+</ul>

@@ -1,5 +1,5 @@
 interface:
   display_name: "Dev Docs"
-  short_description: "Update README sections, CHANGELOG [Unreleased] bullets and flow docs."
+  short_description: "Write the project wiki, README sections, CHANGELOG bullets and flow docs from evidence."
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

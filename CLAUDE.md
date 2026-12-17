@@ -20,7 +20,7 @@ Standalone Claude Code plugin (5 Dev-role skills in `skills/`); the `howls-skill
 
 ## Conventions
 
-- CLAUDE.md in English; README + CHANGELOG follow DOC_LANG (Vietnamese); commit messages Conventional Commits in Vietnamese; skill content (SKILL.md, references, templates) in English.
+- CLAUDE.md in English; README + CHANGELOG follow DOC_LANG (Vietnamese); commit messages Conventional Commits in Vietnamese; skill content (SKILL.md, references, templates) in English. Exception: `skills/dev-docs/templates/wiki/` holds Vietnamese headings and table headers (guidance text stays English), because the page text is what the reader sees.
 - Do not put project names, URLs, personal names or machine paths in skills; skills are not tied to any stack: commands and structure are always detected from the repo or `.howl/config.yaml`.
 - Each rule lives in exactly one skill; other skills only point to that skill by name. Skills of other plugins (`pm-*`, `ba-*`, `tester-*`, `devops-*`) are mentioned by name only, with a fallback when not installed.
 - Skill names are `dev-<function>`; each skill has one line loading the project override `.claude/skills/<skill>-x-*` (naming rules: `pm-evolve` of howls-pm, `references/constitution.md`).

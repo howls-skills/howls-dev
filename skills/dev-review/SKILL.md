@@ -67,4 +67,4 @@ the howls-lib skill installed next to the howls-dev skills.
 ## Done report (< 30 lines)
 
 The `### Findings` and/or `### Check` block, then: file written, `block N · nit N`, `remaining:` and the next
-phase: no `block` → merge; findings → PM → implementer; user-visible change → `dev-docs changelog`.
+phase: no `block` → merge; findings → PM → implementer; then the docs pass (`dev-docs sync`).

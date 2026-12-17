@@ -2,7 +2,7 @@
 
 Plugin Claude Code gồm **5 skill vai Dev**, dùng chung cho mọi dự án và mọi tech stack: lập bản đồ codebase đã xác minh, làm task theo plan + TDD + unit test C1 ≥ 90%, sửa bug theo batch, review chéo, viết tài liệu từ bằng chứng. Không skill nào giả định ngôn ngữ hay framework: lệnh build/test/coverage và cấu trúc được phát hiện từ repo (`package.json`, `pyproject.toml`, `pom.xml`, `go.mod`, `Makefile`, `CLAUDE.md` / `AGENTS.md`) hoặc lấy từ `.howl/config.yaml`.
 
-Cần skill thư viện `howls-lib` (script dùng chung: `resolve-cmds`, `c1-gate`, `git-stale`, `scaffold`, `changelog`, `batch_table`, `html-doc`) cài cạnh các skill dev; ngoài ra dùng độc lập được; cài cùng `howls-pm` thì `pm-orchestrate` giao task và chuyển batch bug/fix, cài cùng `howls-ba` thì SRS (`ba-srs`), design (`ba-design`) và `.howl/ba/DESIGN.md` (`ba-ui`, nguồn sự thật UI: token, component, màn hình) là đầu vào chỉ đọc — task UI chỉ dùng những gì `.howl/ba/DESIGN.md` có, thiếu thì báo PM chuyển `ba-ui`, `dev-review` chấm `block` khi UI lệch `DESIGN.md`, cài cùng `howls-tester` thì bug đến từ `tester-run`.
+Cần skill thư viện `howls-lib` (script dùng chung: `resolve-cmds`, `c1-gate`, `git-stale`, `scaffold`, `changelog`, `batch_table`, `html-doc`, `wiki`) cài cạnh các skill dev; ngoài ra dùng độc lập được; cài cùng `howls-pm` thì `pm-orchestrate` giao task và chuyển batch bug/fix, cài cùng `howls-ba` thì SRS (`ba-srs`), design (`ba-design`) và `.howl/ba/DESIGN.md` (`ba-ui`, nguồn sự thật UI: token, component, màn hình) là đầu vào chỉ đọc — task UI chỉ dùng những gì `.howl/ba/DESIGN.md` có, thiếu thì báo PM chuyển `ba-ui`, `dev-review` chấm `block` khi UI lệch `DESIGN.md`, cài cùng `howls-tester` thì bug đến từ `tester-run`.
 
 ## Skill
 
@@ -12,9 +12,9 @@ Cần skill thư viện `howls-lib` (script dùng chung: `resolve-cmds`, `c1-gat
 | `dev-implement` | "làm task", "implement", "TDD", "viết test trước", "coverage" | Chế độ mặc định `vertical` (tracer-bullet: 1 test tại seam → chạy targeted test → code tối thiểu → lặp) → cổng C1 (branch coverage) ≥ 90% trên file đổi; miễn file `.howl/dev/plans/<task>.md` khi chạy dưới brief đầy đủ của `pm-orchestrate`/`pm-orca`. |
 | `dev-bugfix` | "sửa batch bug", "lỗi", "không chạy", "regression", stack trace | Nhận batch `.howl/tester/batches/bug-NN.md`, tái hiện, xác nhận nguyên nhân gốc, test hồi quy trước, sửa, ghi batch fix `.howl/dev/fixes/fix-NN.md` (Status `fixed`, hoặc `wontdo` kèm lý do khi user/PM xác nhận không phải bug / không sửa); `diagnose` cho lỗi lẻ. |
 | `dev-review` | "review", "kiểm tra trước khi merge", "chạy lint/test" | Review 2 trục song song (`--axis spec` ∥ `--axis standards` + Fowler smell baseline, ≤ 400 từ/trục, bảo mật, mức `block`/`nit`) và `check`: lint → typecheck → build → unit → C1 ≥ 90% → parity. |
-| `dev-docs` | "cập nhật README", "thêm changelog", "viết flow của tính năng X" | Mục README do skill sở hữu, bullet `## [Unreleased]` trong CHANGELOG, flow doc trỏ `path:line`. |
+| `dev-docs` | "viết tài liệu", "cập nhật tài liệu", "cập nhật wiki", "ghi changelog" | Wiki dự án nhiều trang mở từ `.howl/index.html` (`wiki init`, `wiki update`, `wiki page`), mục README do skill sở hữu, bullet `## [Unreleased]` trong CHANGELOG cho mọi thay đổi, flow doc trỏ `path:line`. `sync` làm tất cả một lượt. |
 
-Luồng: `dev-codemap` → (sau Gate 1) Frontier DAG `dev-implement` (targeted test) → `merger` → review 2 trục song song trên nhánh tích hợp (`dev-review --axis spec|standards`) → 1 lần `dev-review check` (full suite + C1 ≥ 90%) → `devops-deploy` → tester chạy → `dev-bugfix` theo batch → `dev-docs`. `dev-codemap` và `dev-docs` đặt `disable-model-invocation: true` để giảm tải context. Dev không viết test case blackbox, không sửa SRS/design, không deploy.
+Luồng: `dev-codemap` → (sau Gate 1) Frontier DAG `dev-implement` (targeted test) → `merger` → review 2 trục song song trên nhánh tích hợp (`dev-review --axis spec|standards`) → 1 lần `dev-review check` (full suite + C1 ≥ 90%) → `devops-deploy` → tester chạy → `dev-bugfix` theo batch → `dev-docs sync` (trước Gate 2). `dev-codemap` đặt `disable-model-invocation: true` để giảm tải context. Dev không viết test case blackbox, không sửa SRS/design, không deploy.
 
 Project override: có `.claude/skills/<skill>-x-*/SKILL.md` trong dự án thì skill đọc trước, luật trong đó thắng (quy tắc đặt tên: `pm-evolve` của howls-pm).
 
@@ -56,8 +56,21 @@ printf '{"entries":[{"path":"%s/.agents/skills"}]}\n' "$HOME" > ~/.gemini/config
 .howl/dev/debug/<slug>.md       chẩn đoán lỗi lẻ (dev-bugfix diagnose)
 .howl/dev/reviews/<slug>.html   kết quả review + check, trang HTML (dev-review)
 .howl/dev/flows/<feature>.html  flow doc, trang HTML có sơ đồ (dev-docs)
+.howl/index.html                cổng vào wiki dự án, sinh bằng howls-lib/wiki.mjs build (dev-docs)
+.howl/wiki/                     các trang wiki, manifest wiki.json, chỉ mục tìm kiếm (dev-docs)
 README.md, CHANGELOG.md         giữ nguyên vị trí thường dùng (dev-docs)
 ```
+
+## Wiki dự án
+
+Mở `.howl/index.html` bằng trình duyệt là đọc được, không cần chạy server. Wiki có 8 phần: tổng quan, yêu cầu, kiến trúc và thiết kế, mã nguồn, vận hành, chất lượng, hướng dẫn, kế hoạch và lịch sử. SRS, design, ADR, flow, báo cáo và release notes giữ nguyên chỗ cũ, wiki chỉ gom chúng vào cây trang.
+
+- **Tìm kiếm:** gõ `/` rồi nhập từ khoá, có dấu hay không dấu đều ra kết quả.
+- **Xuất tài liệu:** nút "Xuất" tạo PDF hoặc DOCX, cho riêng trang đang mở hoặc kèm các trang con.
+- **Không ghi mật khẩu:** trang môi trường chỉ ghi tên biến và nơi lưu giá trị. `wiki.mjs check` báo lỗi khi một giá trị trong `.env` xuất hiện trong tài liệu.
+- **Cổng kiểm tra:** `wiki.mjs check` báo lỗi khi code đổi mà CHANGELOG không đổi, khi trang trích dẫn một file đã thay đổi, khi thiếu trang hoặc thiếu sơ đồ bắt buộc. `pm-orchestrate` chạy lệnh này trước Gate 2, `devops-release` chạy trước khi chốt version. Muốn chặn ngay lúc commit thì cài hook bằng `wiki.mjs hook --apply`.
+
+Sơ đồ dùng Mermaid tải từ CDN, nên khi không có mạng trang sẽ hiện mã nguồn sơ đồ thay cho hình.
 
 ## Cấu hình dự án (tuỳ chọn): `.howl/config.yaml`
 

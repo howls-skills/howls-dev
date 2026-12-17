@@ -1,0 +1,50 @@
+<meta name="howl:status" content="empty">
+<!-- Readers: manager, team. Answers: what is being worked on now, by whom, until when, and what blocks it. Source: pm plans, run ledgers, open SRS; people and dates from the user. Evidence, required figure and what never to write: references/wiki.md. -->
+<h1>Đang làm</h1>
+
+<p class="todo">Summary: the current goal, how far along it is, and the main blocker.</p>
+
+<h2>Mục tiêu giai đoạn</h2>
+
+<p class="todo">One or two sentences: what “done” means for the current iteration.</p>
+
+<p class="todo">‹…›</p>
+
+<h2>Việc đang làm</h2>
+
+<p class="todo">One row per open item, linked to its plan or SRS (collected below).</p>
+
+<table>
+<thead><tr><th>Việc</th><th>Người làm</th><th>Trạng thái</th><th>Hạn</th><th>Plan hoặc SRS</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Thanh toán học phí online›</td><td>‹…›</td><td><span class="badge warn">‹Đang làm›</span></td><td>‹2027-01-15›</td><td><code>‹.howl/pm/plans/…›</code></td></tr>
+</tbody>
+</table>
+
+<h2>Tiến độ</h2>
+
+<p class="todo">Gantt of the open items; dates from plans or the user, never guessed. A flowchart of task dependencies is accepted instead when there are no dates.</p>
+
+<figure>
+<pre class="mermaid">
+gantt
+  title ‹Giai đoạn hiện tại›
+  dateFormat YYYY-MM-DD
+  section ‹Tính năng A›
+    Phân tích : done, a1, {{DATE}}, 5d
+    Lập trình : active, a2, after a1, 10d
+    Kiểm thử : a3, after a2, 5d
+</pre>
+<figcaption class="todo">Caption: what finishes first and which item the deadline depends on.</figcaption>
+</figure>
+
+<h2>Vướng mắc</h2>
+
+<p class="todo">Blockers that need a decision, and who decides.</p>
+
+<table>
+<thead><tr><th>Vấn đề</th><th>Ảnh hưởng</th><th>Cần ai quyết</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Chưa có tài khoản thử của cổng thanh toán›</td><td>‹Chậm kiểm thử 1 tuần›</td><td>‹…›</td></tr>
+</tbody>
+</table>

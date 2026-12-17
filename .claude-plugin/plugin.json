@@ -1,7 +1,7 @@
 {
   "name": "howls-dev",
-  "version": "8.0.0",
-  "description": "Bộ skill vai Dev dùng chung mọi dự án, mọi tech stack: bản đồ codebase đã xác minh, làm task theo plan + TDD + unit test C1 ≥ 90%, sửa bug theo batch từ tester kèm test hồi quy, review chéo + lint/typecheck/build/unit/coverage, tài liệu README/CHANGELOG/flow; đầu ra dưới .howl/dev/.",
+  "version": "9.0.0",
+  "description": "Bộ skill vai Dev dùng chung mọi dự án, mọi tech stack: bản đồ codebase đã xác minh, làm task theo plan + TDD + unit test C1 ≥ 90%, sửa bug theo batch từ tester kèm test hồi quy, review chéo + lint/typecheck/build/unit/coverage, tài liệu README/CHANGELOG/flow và wiki dự án nhiều trang HTML (mở từ .howl/index.html); đầu ra dưới .howl/dev/ và .howl/wiki/.",
   "author": {
     "name": "Howl"
   },

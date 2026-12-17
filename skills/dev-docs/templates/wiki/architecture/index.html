@@ -1,0 +1,68 @@
+<meta name="howl:status" content="empty">
+<!-- Readers: newcomer, partner, reviewer. Answers: which deployable parts exist, how they talk, why they were chosen (arc42 §2–4, C4 container). Evidence, required figure and what never to write: references/wiki.md. -->
+<h1>Kiến trúc tổng thể</h1>
+
+<p class="todo">Summary: the architecture style in one sentence, the main containers, and the decision that shapes the rest.</p>
+
+<h2>Ràng buộc</h2>
+
+<p class="todo">Fixed constraints (technical, organisational, legal) with their source. A constraint without a source is a guess: ask.</p>
+
+<table>
+<thead><tr><th>Ràng buộc</th><th>Lý do</th><th>Nguồn</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Chạy trên một máy chủ 4 GB RAM›</td><td>‹Ngân sách›</td><td>‹ADR 0009›</td></tr>
+</tbody>
+</table>
+
+<h2>Sơ đồ container</h2>
+
+<p class="todo">C4 container view: each box is something that runs or stores data, with its technology. Main request path first, top to bottom; a protocol or verb on every arrow. Only containers found in compose files, manifests or deploy scripts.</p>
+
+<figure>
+<pre class="mermaid">
+flowchart TB
+  U["‹Người dùng›"]
+  subgraph SYS["{{PROJECT}}"]
+    W["‹Web app›&lt;br/&gt;‹framework›"]
+    API["‹API›&lt;br/&gt;‹ngôn ngữ, framework›"]
+    DB[("‹Cơ sở dữ liệu›")]
+  end
+  X["‹Hệ thống ngoài›"]
+  U --&gt;|"dùng qua HTTPS"| W
+  W --&gt;|"gọi REST, JSON"| API
+  API --&gt;|"đọc, ghi SQL"| DB
+  API --&gt;|"gửi yêu cầu"| X
+</pre>
+<figcaption class="todo">Caption: the containers and the main request path; point out the container that holds the state.</figcaption>
+</figure>
+
+<h2>Các container</h2>
+
+<p class="todo">One row per box of the diagram, with the folder that holds its code.</p>
+
+<table>
+<thead><tr><th>Container</th><th>Công nghệ</th><th>Trách nhiệm</th><th>Cổng, giao thức</th><th>Mã nguồn</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹API›</td><td>‹…›</td><td>‹Nghiệp vụ, xác thực›</td><td>‹8080, HTTP›</td><td><code>‹backend/›</code></td></tr>
+</tbody>
+</table>
+
+<h2>Quyết định chính</h2>
+
+<p class="todo">The few decisions that explain the shape (arc42 §4 solution strategy), each linked to its ADR. Never write the ADR here.</p>
+
+<table>
+<thead><tr><th>Quyết định</th><th>Vì sao</th><th>ADR</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Một cơ sở dữ liệu dùng chung›</td><td>‹Đội nhỏ, ít vận hành›</td><td>‹link: ../../ba/adr/0001-….html›</td></tr>
+</tbody>
+</table>
+
+<h2>Rủi ro kiến trúc</h2>
+
+<p class="todo">Architecture risks only (arc42 §11); the full list lives on the debt page.</p>
+
+<ul>
+<li class="todo">‹Một điểm lỗi duy nhất: …›</li>
+</ul>

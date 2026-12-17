@@ -1,0 +1,63 @@
+<meta name="howl:status" content="empty">
+<!-- Readers: reviewer, operator, partner. Answers: how users prove who they are, where secrets live, which personal data is kept, which threats are covered. Evidence, required figure and what never to write: references/wiki.md. -->
+<h1>Bảo mật</h1>
+
+<p class="todo">Summary: authentication method, where secrets live, and the most important open security risk.</p>
+
+<h2>Xác thực</h2>
+
+<p class="todo">Mechanism, token lifetime, password or OTP rules, with path:line of the middleware.</p>
+
+<table>
+<thead><tr><th>Mục</th><th>Giá trị</th><th>Bằng chứng</th></tr></thead>
+<tbody>
+<tr class="todo"><td>Cơ chế</td><td>‹JWT, hết hạn sau 8 giờ›</td><td><code>‹src/auth/jwt.ts:12›</code></td></tr>
+</tbody>
+</table>
+
+<h2>Phân quyền</h2>
+
+<p class="todo">One or two sentences; the matrix lives on the roles page.</p>
+
+<p class="todo">‹Quyền kiểm tra ở tầng service. Xem <a href="../requirements/roles.html">Vai trò và phân quyền</a>.›</p>
+
+<h2>Bí mật và cấu hình</h2>
+
+<p class="todo">Variable NAMES only, with where the value lives and who rotates it. Never a value, never a partial value, never an example that looks real.</p>
+
+<table>
+<thead><tr><th>Tên biến</th><th>Dùng cho</th><th>Giá trị nằm ở</th><th>Ai đổi giá trị</th></tr></thead>
+<tbody>
+<tr class="todo"><td><code>‹JWT_SECRET›</code></td><td>‹Ký token đăng nhập›</td><td><code>.env</code> trên máy chủ</td><td>‹Trưởng nhóm kỹ thuật›</td></tr>
+</tbody>
+</table>
+
+<h2>Dữ liệu cá nhân</h2>
+
+<p class="todo">Personal data kept, where, how long, and how it is deleted on request.</p>
+
+<table>
+<thead><tr><th>Dữ liệu</th><th>Lưu ở</th><th>Bảo vệ</th><th>Thời gian lưu</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Số điện thoại phụ huynh›</td><td><code>‹users.phone›</code></td><td>‹Chỉ quản trị xem›</td><td>‹Đến khi học viên nghỉ›</td></tr>
+</tbody>
+</table>
+
+<h2>Mối đe dọa và biện pháp</h2>
+
+<p class="todo">Threats that apply to this system, the control in place, and its evidence. Missing control → say so.</p>
+
+<table>
+<thead><tr><th>Mối đe dọa</th><th>Biện pháp</th><th>Bằng chứng</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Dò mật khẩu›</td><td>‹Giới hạn 5 lần mỗi phút›</td><td><code>‹path:line›</code></td></tr>
+</tbody>
+</table>
+
+<h2>Rủi ro còn mở</h2>
+
+<p class="todo">Known holes not fixed yet: effect on users, evidence, where the fix is tracked. Never a working exploit. None known → one sentence saying so, with the date of the last review.</p>
+
+<ul>
+<li class="todo">‹Giới hạn đăng nhập sai tính theo IP của proxy, nên nhiều người dùng có thể bị chặn cùng lúc (<code>src/limit.ts:20</code>).›</li>
+</ul>

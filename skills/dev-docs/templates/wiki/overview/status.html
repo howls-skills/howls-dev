@@ -1,0 +1,46 @@
+<meta name="howl:status" content="empty">
+<!-- Readers: manager, partner, operator. Answers: what works today, which version runs where, what does not work. Evidence, required figure and what never to write: references/wiki.md. -->
+<h1>Hiện trạng hệ thống</h1>
+
+<p class="todo">Summary: one sentence on overall health, the version in production, and the most important known limit.</p>
+
+<h2>Phiên bản đang chạy</h2>
+
+<p class="todo">One row per environment. Version from the deploy log, release notes or the running health endpoint; never from memory. Unknown → div.warn.missing.</p>
+
+<table>
+<thead><tr><th>Môi trường</th><th>Phiên bản</th><th>Ngày triển khai</th><th>Bằng chứng</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Production›</td><td>‹1.4.2›</td><td>‹2026-12-01›</td><td><code>‹.howl/devops/deploys/…›</code></td></tr>
+<tr class="todo"><td>‹Staging›</td><td>‹1.5.0-rc1›</td><td>‹…›</td><td>‹…›</td></tr>
+</tbody>
+</table>
+
+<h2>Trạng thái module</h2>
+
+<p class="todo">Module × state × evidence. State badge: <code>ok</code> = in use and tested, <code>warn</code> = works with limits, <code>fail</code> = broken or not started. Evidence = SRS status, test report or flow doc, cited.</p>
+
+<table>
+<thead><tr><th>Module</th><th>Trạng thái</th><th>Bằng chứng</th><th>Ghi chú</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Điểm danh›</td><td><span class="badge ok">Đang dùng</span></td><td>‹SRS done, báo cáo test›</td><td>‹…›</td></tr>
+<tr class="todo"><td>‹Thanh toán›</td><td><span class="badge warn">Có giới hạn</span></td><td>‹…›</td><td>‹Chưa hỗ trợ hoàn tiền›</td></tr>
+</tbody>
+</table>
+
+<h2>Giới hạn đã biết</h2>
+
+<p class="todo">What users or operators will hit, with the workaround. Source: SRS out-of-scope, open bugs, flow doc pitfalls, review reports.</p>
+
+<table>
+<thead><tr><th>Giới hạn</th><th>Ảnh hưởng tới ai</th><th>Cách xử lý tạm</th><th>Theo dõi tại</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Xuất Excel trên 10.000 dòng bị chậm›</td><td>‹Kế toán›</td><td>‹Lọc theo tháng trước khi xuất›</td><td>‹Nợ kỹ thuật TD-03›</td></tr>
+</tbody>
+</table>
+
+<h2>Việc đang mở</h2>
+
+<p class="todo">Two or three lines linking to the plan and the debt pages; no duplicate lists here.</p>
+
+<p class="todo">‹Xem <a href="../planning/index.html">Đang làm</a> và <a href="../planning/debt.html">Nợ kỹ thuật</a>.›</p>

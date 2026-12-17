@@ -1,0 +1,35 @@
+<meta name="howl:status" content="empty">
+<!-- Readers: manager, reviewer. Answers: what is known to be wrong or fragile in the code, what it costs, what to fix first. Source: review reports, flow doc pitfalls, TODO/FIXME, load test bottlenecks. Evidence, required figure and what never to write: references/wiki.md. -->
+<h1>Nợ kỹ thuật</h1>
+
+<p class="todo">Summary: how many items, how many high priority, and the one to fix first.</p>
+
+<h2>Danh sách</h2>
+
+<p class="todo">One row per item. Impact in user or operator terms; cost as an estimate (S/M/L or days); location as path:line. End the problem cell with where it was recorded (review report, deferred list).</p>
+
+<table>
+<thead><tr><th>Mã</th><th>Vấn đề</th><th>Ảnh hưởng</th><th>Chi phí sửa</th><th>Ưu tiên</th><th>Vị trí trong code</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹TD-01›</td><td>‹Thiếu chỉ mục trên bảng điểm danh›</td><td>‹Màn hình lớp chậm khi lớp có hơn 500 học viên›</td><td>‹S, 1 ngày›</td><td><span class="badge fail">‹Cao›</span></td><td><code>‹migrations/V7__attendance.sql›</code></td></tr>
+</tbody>
+</table>
+
+<h2>Cách xếp ưu tiên</h2>
+
+<p class="todo">State the scale used: impact × likelihood, or cost of delay. Keep it the same for every row.</p>
+
+<ul>
+<li class="todo">‹Cao: ảnh hưởng người dùng hằng ngày hoặc rủi ro mất dữ liệu.›</li>
+</ul>
+
+<h2>Đã xử lý gần đây</h2>
+
+<p class="todo">Items paid off, with the release that fixed them.</p>
+
+<table>
+<thead><tr><th>Mã</th><th>Vấn đề</th><th>Sửa trong phiên bản</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹TD-00›</td><td>‹…›</td><td>‹1.4.0›</td></tr>
+</tbody>
+</table>

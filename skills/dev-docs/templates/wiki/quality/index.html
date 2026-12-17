@@ -1,0 +1,47 @@
+<meta name="howl:status" content="empty">
+<!-- Readers: manager, reviewer, newcomer. Answers: how the system is tested, which gates block a release, latest results (collected reports below). Evidence, required figure and what never to write: references/wiki.md. -->
+<h1>Chiến lược kiểm thử</h1>
+
+<p class="todo">Summary: test levels in use, the gate before release, and the result of the latest test run.</p>
+
+<h2>Các mức kiểm thử</h2>
+
+<p class="todo">Only levels that exist in the repo or the tester checklists.</p>
+
+<table>
+<thead><tr><th>Mức</th><th>Công cụ</th><th>Nằm ở</th><th>Chạy khi</th><th>Chặn phát hành?</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Unit›</td><td>‹…›</td><td><code>‹backend/tests/›</code></td><td>‹Mỗi lần đẩy code›</td><td>‹Có›</td></tr>
+<tr class="todo"><td>‹Blackbox theo checklist›</td><td>‹tester-run›</td><td><code>‹.howl/tester/checklists/›</code></td><td>‹Trước phát hành›</td><td>‹Có›</td></tr>
+</tbody>
+</table>
+
+<h2>Độ phủ và cổng chặn</h2>
+
+<p class="todo">Coverage gate and its current value, with the report it comes from.</p>
+
+<table>
+<thead><tr><th>Cổng</th><th>Ngưỡng</th><th>Hiện tại</th><th>Nguồn</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Độ phủ nhánh C1›</td><td>‹90 %›</td><td>‹…›</td><td>‹…›</td></tr>
+</tbody>
+</table>
+
+<h2>Dữ liệu và môi trường test</h2>
+
+<p class="todo">Test accounts by role (names only, passwords stay in .env or the password manager), seed data, test environment.</p>
+
+<ul>
+<li class="todo">‹…›</li>
+</ul>
+
+<h2>Kết quả gần nhất</h2>
+
+<p class="todo">One line per recent report; the full list is collected in this section.</p>
+
+<table>
+<thead><tr><th>Ngày</th><th>Phạm vi</th><th>Kết quả</th><th>Báo cáo</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹2026-12-10›</td><td>‹Điểm danh›</td><td>‹48 đạt, 2 lỗi›</td><td><code>‹.howl/tester/…›</code></td></tr>
+</tbody>
+</table>

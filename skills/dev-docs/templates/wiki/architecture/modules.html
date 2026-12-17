@@ -1,0 +1,48 @@
+<meta name="howl:status" content="empty">
+<!-- Readers: newcomer, reviewer. Answers: how the code is split inside a container and which dependencies are allowed (C4 component). Evidence, required figure and what never to write: references/wiki.md. -->
+<h1>Module</h1>
+
+<p class="todo">Summary: how many modules, how they are layered, and the dependency rule to respect.</p>
+
+<h2>Sơ đồ phụ thuộc</h2>
+
+<p class="todo">One node per module from the map (.howl/dev/project.md); an arrow means “imports”. Draw real imports only; a cycle is drawn and called out in the caption.</p>
+
+<figure>
+<pre class="mermaid">
+flowchart LR
+  WEB["‹web›"] --&gt;|"gọi"| AUTH["‹auth›"]
+  WEB --&gt;|"gọi"| CORE["‹nghiệp vụ›"]
+  CORE --&gt;|"đọc, ghi qua"| DATA["‹data›"]
+  AUTH --&gt;|"đọc qua"| DATA
+  CORE --&gt;|"gửi qua"| INT["‹integrations›"]
+</pre>
+<figcaption class="todo">Caption: dependency direction between modules; name any cycle or surprising dependency.</figcaption>
+</figure>
+
+<h2>Danh sách module</h2>
+
+<p class="todo">Same modules as the diagram.</p>
+
+<table>
+<thead><tr><th>Module</th><th>Trách nhiệm</th><th>Thư mục</th><th>Phụ thuộc vào</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹nghiệp vụ›</td><td>‹Quy tắc điểm danh, học phí›</td><td><code>‹src/core/›</code></td><td>‹data, integrations›</td></tr>
+</tbody>
+</table>
+
+<h2>Quy tắc phụ thuộc</h2>
+
+<p class="todo">Allowed and forbidden directions, and the tool that enforces them if any (lint rule, module boundaries).</p>
+
+<ul>
+<li class="todo">‹Lớp web không gọi thẳng data.›</li>
+</ul>
+
+<h2>Điểm mở rộng</h2>
+
+<p class="todo">Where a new feature, integration or report plugs in, with path:line.</p>
+
+<ul>
+<li class="todo">‹Thêm cổng thanh toán mới: cài interface … tại <code>‹path:line›</code>.›</li>
+</ul>

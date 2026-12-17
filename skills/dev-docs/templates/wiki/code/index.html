@@ -1,0 +1,46 @@
+<meta name="howl:status" content="empty">
+<!-- Readers: newcomer. Answers: where things are, which stack, which commands to run, where to start reading for a feature. Source: .howl/dev/project.md and manifests. Evidence, required figure and what never to write: references/wiki.md. -->
+<h1>Cấu trúc mã nguồn</h1>
+
+<p class="todo">Summary: languages and frameworks, how the repo is split, and the first file a newcomer should open.</p>
+
+<h2>Cây thư mục</h2>
+
+<p class="todo">Top level only, ≤ 15 lines, one comment per folder, from the map.</p>
+
+<pre class="todo">‹backend/     API và nghiệp vụ
+frontend/    giao diện web
+ops/         script triển khai›</pre>
+
+<h2>Công nghệ</h2>
+
+<p class="todo">Versions from the manifests and lock files, never from memory.</p>
+
+<table>
+<thead><tr><th>Lớp</th><th>Ngôn ngữ, framework</th><th>Phiên bản</th><th>Khai báo tại</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Backend›</td><td>‹…›</td><td>‹…›</td><td><code>‹backend/Cargo.toml›</code></td></tr>
+</tbody>
+</table>
+
+<h2>Lệnh thường dùng</h2>
+
+<p class="todo">Commands from .howl/config.yaml or the manifests; each one run once before writing it here.</p>
+
+<table>
+<thead><tr><th>Việc</th><th>Lệnh</th><th>Ghi chú</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Chạy test›</td><td><code>‹…›</code></td><td>‹Cần cơ sở dữ liệu test›</td></tr>
+</tbody>
+</table>
+
+<h2>Bắt đầu đọc từ đâu</h2>
+
+<p class="todo">Feature → entry file → flow doc (collected in this section).</p>
+
+<table>
+<thead><tr><th>Tính năng</th><th>Mở file</th><th>Flow doc</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Điểm danh›</td><td><code>‹src/routes/attendance.ts:10›</code></td><td><code>‹.howl/dev/flows/attendance.html›</code></td></tr>
+</tbody>
+</table>

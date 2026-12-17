@@ -1,0 +1,50 @@
+<meta name="howl:status" content="empty">
+<!-- Readers: manager, partner, operator. Answers: which organisations we depend on, what we exchange, the contract and whom to escalate to. Organisation, contact and SLA come from the user; the integration column comes from code. Evidence, required figure and what never to write: references/wiki.md. -->
+<h1>Đối tác</h1>
+
+<p class="todo">Summary: how many partners, which one the business depends on most, and where escalation starts.</p>
+
+<h2>Danh sách đối tác</h2>
+
+<p class="todo">Organisation, role for us and the named contact person (work channel). Unknown contact → div.warn.missing.</p>
+
+<table>
+<thead><tr><th>Tổ chức</th><th>Vai trò với dự án</th><th>Đầu mối</th><th>Liên hệ</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Công ty ABC›</td><td>‹Cổng gửi tin nhắn›</td><td>‹Họ và tên, phụ trách kỹ thuật›</td><td>‹Email công việc›</td></tr>
+</tbody>
+</table>
+
+<h2>Tích hợp</h2>
+
+<p class="todo">What we integrate, in which direction, by which protocol, and where in code. Credentials appear as variable names only.</p>
+
+<table>
+<thead><tr><th>Đối tác</th><th>Dự án tích hợp gì</th><th>Chiều</th><th>Giao thức</th><th>Mã nguồn</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Công ty ABC›</td><td>‹Gửi thông báo học phí›</td><td>‹Dự án gọi đối tác›</td><td>‹REST, khóa API trong <code>ABC_API_KEY</code> (.env)›</td><td><code>‹src/integrations/abc.ts›</code></td></tr>
+</tbody>
+</table>
+
+<h2>Hợp đồng và SLA</h2>
+
+<p class="todo">Contract reference, the service level each side promises, and the renewal date. The user supplies these.</p>
+
+<table>
+<thead><tr><th>Đối tác</th><th>Hợp đồng</th><th>Cam kết dịch vụ</th><th>Hiệu lực đến</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Công ty ABC›</td><td>‹Số HĐ, nơi lưu bản ký›</td><td>‹Sẵn sàng 99,5 %, phản hồi sự cố trong 4 giờ›</td><td>‹2027-06-30›</td></tr>
+</tbody>
+</table>
+
+<h2>Leo thang</h2>
+
+<p class="todo">Ordered steps when the partner side fails: who we contact first, when we go one level up.</p>
+
+<table>
+<thead><tr><th>Mức</th><th>Khi nào</th><th>Liên hệ</th><th>Chờ phản hồi tối đa</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹1›</td><td>‹Lỗi tích hợp kéo dài 30 phút›</td><td>‹Kỹ thuật đối tác›</td><td>‹1 giờ›</td></tr>
+<tr class="todo"><td>‹2›</td><td>‹Mức 1 không phản hồi›</td><td>‹Quản lý tài khoản của đối tác›</td><td>‹4 giờ›</td></tr>
+</tbody>
+</table>

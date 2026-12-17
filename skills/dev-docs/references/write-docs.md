@@ -1,7 +1,7 @@
 # Write docs
 
-Load for every `dev-docs` command. Read-only until the final write, done by the main session after showing the
-result.
+Load for `flow`, `changelog` and `sync` (the wiki commands load [wiki.md](wiki.md)). Read-only until the final
+write, done by the main session after showing the result.
 
 ## 0. Sources per document
 
@@ -49,16 +49,17 @@ only under `## [Unreleased]`. `read-unreleased` shows what is already there; nev
 
 Yours to judge:
 
-- Type: `feature` · `bugfix` · `refactor`/`chore` only when a command, path, config key or behaviour the user sees
-  changed (otherwise no bullet) · anything removed (endpoint, screen, field, command) · `security`.
+- Every change gets a bullet. Type: `feature` · `bugfix` · `change` (a command, path, config key or behaviour the
+  user sees changed) · `removed` (endpoint, screen, field, command) · `security` · `internal` for what users do not
+  see (refactor, tests, CI, build, docs, chore), which lands in the `Internal` group.
 - A breaking change is written as a bullet starting with `**BREAKING:**` (`devops-release` looks for that marker to
   pick a major bump).
-- Bullet: `- <area>: <user-visible change> — SRS \`<slug>\`` (drop the suffix when no SRS exists). One line, one
+- Bullet: `- <area>: <what changed, in the reader's words> — SRS \`<slug>\`` (drop the suffix when no SRS exists). One line, one
   change; every bullet has a diff hunk or commit behind it.
 - Repo uses another changelog convention → follow it by hand, still only under the unreleased section. The
   convention has no unreleased section (every change is versioned in its own commit) → return the bullets to the PM
   as a `changelog:` block; the version heading belongs to `devops-release` or the user.
-- A diff invisible to the user (tests, comments, formatting) → `changelog: none`, no bullet.
+- An `Internal` bullet says what changed for maintainers (`- tests: cover the refund guard`), still one line.
 
 ## 3. Flow doc
 
@@ -72,7 +73,7 @@ Yours to judge:
    then `--apply`; it never overwrites — a re-trace edits the doc in place and sets `verified_sha`/`verified_at`
    with `<lib>/html-doc.mjs meta set`). Fill [../templates/flow.template.html](../templates/flow.template.html) per
    `../howls-lib/references/html-doc.md`: plain-language summary, a screenshot of the screen for a UI feature.
-6. Show the whole document, then write it.
+6. Show the whole document, then write it and stamp it: `<lib>/wiki.mjs stamp <flow doc>`.
 
 Server brief:
 
@@ -103,11 +104,13 @@ the doc names). Exit 1 with file lines → re-run `flow` for that feature; `chan
 byte-identical; `verified_sha … unknown to git` (rebased away) → re-trace. A re-traced legacy `.md` is rewritten as `.html` and the
 `.md` removed.
 
+Then, when `.howl/index.html` exists, `wiki update` ([wiki.md](wiki.md) §3) and `<lib>/wiki.mjs check` until green.
+
 ## 5. Red flags
 
 - A sequence arrow, key-file row, transition or pitfall without `path:line`.
 - "should", "probably", "likely", "chắc là", "có lẽ" — a guess written as a fact.
-- A CHANGELOG bullet with no hunk or commit behind it; a version heading nobody asked for.
+- A CHANGELOG bullet with no hunk or commit behind it; a change with no bullet; a version heading nobody asked for.
 - A README section rewritten that this skill does not own, or a `Remaining work` item invented.
 - A flow doc for a feature the map does not know — run `dev-codemap` first.
 - An ADR-shaped paragraph ("we decided … because …") — belongs to `ba-design`; link the ADR instead.

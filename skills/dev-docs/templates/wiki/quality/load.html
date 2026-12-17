@@ -1,0 +1,87 @@
+<meta name="howl:status" content="empty">
+<!-- Readers: manager, operator, partner. Answers: the load the system is meant to carry, how it was measured, what it achieved, where it breaks. No result without a run behind it. Evidence, required figure and what never to write: references/wiki.md. -->
+<h1>Kiểm thử tải</h1>
+
+<p class="todo">Summary: the target, the result of the last run against it, and the first bottleneck.</p>
+
+<h2>Mục tiêu</h2>
+
+<p class="todo">Targets from the SRS or the owner. Nobody set one → ask once; never invent a target.</p>
+
+<table>
+<thead><tr><th>Chỉ số</th><th>Mục tiêu</th><th>Nguồn yêu cầu</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Thời gian phản hồi p95›</td><td>‹&lt; 500 ms với 200 người dùng đồng thời›</td><td>‹SRS …›</td></tr>
+<tr class="todo"><td>‹Tỉ lệ lỗi›</td><td>‹&lt; 1 %›</td><td>‹…›</td></tr>
+</tbody>
+</table>
+
+<h2>Kịch bản</h2>
+
+<p class="todo">What virtual users do, how many, for how long, with which tool and script.</p>
+
+<table>
+<thead><tr><th>Kịch bản</th><th>Người dùng làm gì</th><th>Số người dùng ảo</th><th>Thời gian</th><th>Script</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Giờ cao điểm điểm danh›</td><td>‹Đăng nhập, mở lớp, điểm danh›</td><td>‹50 → 400›</td><td>‹10 phút›</td><td><code>‹load/attendance.js›</code></td></tr>
+</tbody>
+</table>
+
+<h2>Môi trường đo</h2>
+
+<p class="todo">Hardware, data volume, versions; results are only comparable on the same setup.</p>
+
+<table>
+<thead><tr><th>Mục</th><th>Giá trị</th></tr></thead>
+<tbody>
+<tr class="todo"><td>Máy chủ</td><td>‹…›</td></tr>
+<tr class="todo"><td>Dữ liệu</td><td>‹…›</td></tr>
+<tr class="todo"><td>Phiên bản</td><td>‹…›</td></tr>
+</tbody>
+</table>
+
+<h2>Giới hạn đã có trong code</h2>
+
+<p class="todo">Limits the code or config sets (connection pool, rate limit, upload size, replicas): configured values, not measurements.</p>
+
+<table>
+<thead><tr><th>Giới hạn</th><th>Giá trị</th><th>Nguồn</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Pool kết nối cơ sở dữ liệu›</td><td>‹20 kết nối›</td><td><code>‹src/db.rs:11›</code></td></tr>
+</tbody>
+</table>
+
+<h2>Kết quả</h2>
+
+<p class="todo">Numbers from the tool output of a dated run. The chart plots p95 against load; keep the table as the source of the chart. No run yet → one sentence saying so, and remove the table and the chart.</p>
+
+<table>
+<thead><tr><th>Số người dùng</th><th>Yêu cầu/giây</th><th>p95 (ms)</th><th>Tỉ lệ lỗi</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹50›</td><td>‹…›</td><td>‹120›</td><td>‹0 %›</td></tr>
+<tr class="todo"><td>‹400›</td><td>‹…›</td><td>‹1.600›</td><td>‹4 %›</td></tr>
+</tbody>
+</table>
+
+<figure>
+<pre class="mermaid">
+xychart-beta
+  title "Thời gian phản hồi p95 theo số người dùng"
+  x-axis "Người dùng đồng thời" ["50", "100", "200", "400"]
+  y-axis "p95 (ms)" 0 --&gt; 2000
+  bar [120, 180, 450, 1600]
+  line [120, 180, 450, 1600]
+</pre>
+<figcaption class="todo">Caption: where the curve leaves the target and at which load.</figcaption>
+</figure>
+
+<h2>Điểm nghẽn và đề xuất</h2>
+
+<p class="todo">Each bottleneck with its evidence (profile, slow query log) and the proposed fix; link debt items.</p>
+
+<table>
+<thead><tr><th>Điểm nghẽn</th><th>Bằng chứng</th><th>Đề xuất</th><th>Trạng thái</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Truy vấn danh sách lớp không có chỉ mục›</td><td>‹slow query log›</td><td>‹Thêm chỉ mục …›</td><td>‹Nợ kỹ thuật TD-05›</td></tr>
+</tbody>
+</table>

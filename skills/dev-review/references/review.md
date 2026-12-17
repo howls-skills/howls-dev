@@ -69,8 +69,8 @@ Rules owned by `dev-implement` (`references/tdd.md`, `references/writing-good-te
 - The C1 gate failed, or no `COVERAGE:` line → `block` (`dev-implement` `references/coverage.md`). Coverage
   exclusion or pragma added in the diff → `block`.
 - A transition or role × action row the task implements with no unit test → `block`.
-- A user-visible change with no bullet under `## [Unreleased]` in `CHANGELOG.md` → `block`. Fix: `dev-docs
-  changelog`.
+- Outside a `pm-orchestrate` run (its docs pass comes after the review), any change with no bullet under
+  `## [Unreleased]` in `CHANGELOG.md` → `block`. Fix: `dev-docs sync`.
 
 ## D. Code quality — basic
 

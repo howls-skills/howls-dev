@@ -1,0 +1,69 @@
+<meta name="howl:status" content="empty">
+<!-- Readers: manager, partner, newcomer. Answers: who does what with the system, which SRS covers it, which qualities are promised. Evidence, required figure and what never to write: references/wiki.md. -->
+<h1>Yêu cầu và use case</h1>
+
+<p class="todo">Summary: the main actors, the number of use cases and how many are done, and the quality the system promises.</p>
+
+<h2>Tác nhân</h2>
+
+<p class="todo">People and systems that start a use case. Same names as the glossary and the roles page.</p>
+
+<table>
+<thead><tr><th>Tác nhân</th><th>Mô tả</th><th>Mục tiêu chính</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Giáo viên›</td><td>‹Người dạy một hoặc nhiều lớp›</td><td>‹Điểm danh và nhập điểm nhanh›</td></tr>
+</tbody>
+</table>
+
+<h2>Sơ đồ use case</h2>
+
+<p class="todo">Actors outside the system box, use cases (stadium shapes) inside, an arrow from actor to each use case it starts. Main use cases only, ≤ 15 nodes; split by actor when bigger.</p>
+
+<figure>
+<pre class="mermaid">
+flowchart LR
+  GV(("‹Giáo viên›"))
+  QT(("‹Quản trị viên›"))
+  subgraph HT["{{PROJECT}}"]
+    UC1(["‹UC-01 Đăng nhập›"])
+    UC2(["‹UC-02 Điểm danh buổi học›"])
+    UC3(["‹UC-03 Quản lý tài khoản›"])
+  end
+  GV --&gt;|"thực hiện"| UC1
+  GV --&gt;|"thực hiện"| UC2
+  QT --&gt;|"thực hiện"| UC1
+  QT --&gt;|"thực hiện"| UC3
+</pre>
+<figcaption class="todo">Caption: which actor starts which use case; name the use case most users depend on.</figcaption>
+</figure>
+
+<h2>Danh sách use case</h2>
+
+<p class="todo">One row per use case, linked to its SRS (collected in this section). Status = what runs today (in use, in development, planned), from releases and code; the SRS meta status alone may lag behind. "Có từ bản" = the release that shipped it, from CHANGELOG.</p>
+
+<table>
+<thead><tr><th>Mã</th><th>Use case</th><th>Tác nhân</th><th>SRS</th><th>Trạng thái</th><th>Có từ bản</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹UC-02›</td><td>‹Điểm danh buổi học›</td><td>‹Giáo viên›</td><td>‹link: ../../ba/srs/attendance.html›</td><td><span class="badge ok">‹Đang dùng›</span></td><td>‹1.2.0›</td></tr>
+</tbody>
+</table>
+
+<h2>Yêu cầu phi chức năng</h2>
+
+<p class="todo">Quality goals as measurable targets (arc42 §1.2, §10). Source: SRS non-functional sections; targets nobody set → div.warn.missing, never invented.</p>
+
+<table>
+<thead><tr><th>Thuộc tính</th><th>Mục tiêu đo được</th><th>Nguồn</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Hiệu năng›</td><td>‹95 % yêu cầu trả lời dưới 500 ms với 200 người dùng›</td><td>‹SRS …›</td></tr>
+<tr class="todo"><td>‹Sẵn sàng›</td><td>‹Giờ hành chính, 99 % theo tháng›</td><td>‹…›</td></tr>
+</tbody>
+</table>
+
+<h2>Ngoài phạm vi</h2>
+
+<p class="todo">Requests explicitly refused or postponed, with where that was decided.</p>
+
+<ul>
+<li class="todo">‹Ứng dụng di động riêng: hoãn, xem Kế hoạch tiếp›</li>
+</ul>

@@ -1,0 +1,67 @@
+<meta name="howl:status" content="empty">
+<!-- Readers: operator on call. Answers: how to start and stop, back up and restore, handle an incident, fix the usual failures. Every command tried once or marked untested. Evidence, required figure and what never to write: references/wiki.md. -->
+<h1>Runbook, sao lưu và sự cố</h1>
+
+<p class="todo">Summary: the three things an operator must know at 2 a.m.: where the system runs, how to restart it, whom to call.</p>
+
+<h2>Khởi động và dừng</h2>
+
+<p class="todo">Exact commands per service and what proves it worked.</p>
+
+<table>
+<thead><tr><th>Việc</th><th>Lệnh</th><th>Kiểm tra sau khi chạy</th><th>Đã thử</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Khởi động lại app›</td><td><code>‹docker compose restart app›</code></td><td>‹/health trả 200›</td><td>‹2026-12-01, hoặc "chưa"›</td></tr>
+</tbody>
+</table>
+
+<h2>Sao lưu và khôi phục</h2>
+
+<p class="todo">What is backed up, when, where, for how long, the restore command, and the date of the last restore test. A backup never restored is reported as untested.</p>
+
+<table>
+<thead><tr><th>Dữ liệu</th><th>Lịch</th><th>Lưu ở</th><th>Thời gian lưu</th><th>Khôi phục bằng</th><th>Thử khôi phục lần cuối</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Cơ sở dữ liệu›</td><td>‹2:00 hằng ngày›</td><td>‹…›</td><td>‹30 ngày›</td><td><code>‹…›</code></td><td>‹2026-11-30›</td></tr>
+</tbody>
+</table>
+
+<h2>Quy trình xử lý sự cố</h2>
+
+<p class="todo">From detection to post-mortem; the severity decides who is called (team page).</p>
+
+<figure>
+<pre class="mermaid">
+flowchart TD
+  D["Phát hiện: cảnh báo hoặc người dùng báo"] --&gt; S{"Mức độ?"}
+  S --&gt;|"SEV1"| C["Gọi người trực ngay"]
+  S --&gt;|"SEV2, SEV3"| Q["Ghi vào kênh sự cố"]
+  C --&gt; M["Khắc phục tạm: rollback hoặc tắt tính năng"]
+  Q --&gt; M
+  M --&gt; R["Xác nhận dịch vụ hoạt động lại"]
+  R --&gt; PM["Viết báo cáo sau sự cố"]
+</pre>
+<figcaption class="todo">Caption: the incident path; say how severity changes who is woken up.</figcaption>
+</figure>
+
+<h2>Mức độ sự cố</h2>
+
+<p class="todo">Severity scale with examples from this system.</p>
+
+<table>
+<thead><tr><th>Mức</th><th>Ví dụ</th><th>Phản hồi trong</th><th>Báo cho</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹SEV1›</td><td>‹Không ai đăng nhập được›</td><td>‹15 phút›</td><td>‹Người trực, trưởng nhóm›</td></tr>
+</tbody>
+</table>
+
+<h2>Lỗi thường gặp</h2>
+
+<p class="todo">Symptom first (what the operator sees), then cause and fix, from incident logs and bug fixes.</p>
+
+<table>
+<thead><tr><th>Triệu chứng</th><th>Nguyên nhân</th><th>Cách xử lý</th><th>Nguồn</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Trang trắng sau khi deploy›</td><td>‹Cache trình duyệt giữ bản cũ›</td><td>‹…›</td><td><code>‹.howl/devops/incidents/…›</code></td></tr>
+</tbody>
+</table>

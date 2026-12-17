@@ -1,0 +1,52 @@
+<meta name="howl:status" content="empty">
+<!-- Readers: operator, newcomer. Answers: how a commit reaches production, how to deploy by hand, how to roll back. Source: CI files, deploy scripts, devops-deploy logs. Evidence, required figure and what never to write: references/wiki.md. -->
+<h1>Deploy và CI/CD</h1>
+
+<p class="todo">Summary: what triggers a deploy, how long it takes, and how to roll back.</p>
+
+<h2>Luồng pipeline</h2>
+
+<p class="todo">From push to production; decision diamonds for gates; failure branches drawn. Only jobs that exist in the CI files.</p>
+
+<figure>
+<pre class="mermaid">
+flowchart LR
+  P["Đẩy code lên ‹main›"] --&gt; CI["CI: lint, test"]
+  CI --&gt;|"đạt"| B["Build ‹image›"]
+  CI --&gt;|"lỗi"| F["Báo lỗi, dừng"]
+  B --&gt; STG["Triển khai staging"]
+  STG --&gt; SM{"Smoke test đạt?"}
+  SM --&gt;|"có"| PRD["Triển khai production"]
+  SM --&gt;|"không"| RB["Giữ bản cũ"]
+</pre>
+<figcaption class="todo">Caption: the path of a commit and the gate that stops a bad build.</figcaption>
+</figure>
+
+<h2>Các bước</h2>
+
+<p class="todo">One row per pipeline step or job, with the file that defines it.</p>
+
+<table>
+<thead><tr><th>Bước</th><th>Làm gì</th><th>Điều kiện qua</th><th>Định nghĩa tại</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹test›</td><td>‹Chạy unit test›</td><td>‹Không test nào lỗi›</td><td><code>‹.github/workflows/ci.yml›</code></td></tr>
+</tbody>
+</table>
+
+<h2>Triển khai thủ công</h2>
+
+<p class="todo">Numbered steps with the exact commands and what to check after each one.</p>
+
+<ol>
+<li class="todo">‹Chạy <code>‹./deploy.sh production›</code>.›</li>
+<li class="todo">‹Mở <code>/health</code>, kiểm tra phiên bản mới.›</li>
+</ol>
+
+<h2>Rollback</h2>
+
+<p class="todo">When to roll back, the steps, how long it takes, and what happens to database migrations.</p>
+
+<ol>
+<li class="todo">‹Triển khai lại tag trước: <code>‹…›</code>.›</li>
+<li class="todo">‹Migration đã chạy: ‹giữ nguyên hoặc chạy script đảo ngược›.›</li>
+</ol>

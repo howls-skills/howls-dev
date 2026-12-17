@@ -1,0 +1,74 @@
+<meta name="howl:status" content="empty">
+<!-- Readers: partner, newcomer. Answers: how to call the API, what a typical call does, which external systems we call and how failures are handled. Evidence, required figure and what never to write: references/wiki.md. -->
+<h1>API và tích hợp</h1>
+
+<p class="todo">Summary: API style, authentication, where the full reference lives (OpenAPI file or route list) and how many external integrations exist.</p>
+
+<h2>Tổng quan API</h2>
+
+<p class="todo">Facts from the router, the OpenAPI file and the auth middleware.</p>
+
+<table>
+<thead><tr><th>Mục</th><th>Giá trị</th></tr></thead>
+<tbody>
+<tr class="todo"><td>Đường dẫn gốc</td><td><code>‹/api/v1›</code></td></tr>
+<tr class="todo"><td>Xác thực</td><td>‹Bearer token trong header Authorization›</td></tr>
+<tr class="todo"><td>Định dạng</td><td>‹JSON, UTF-8›</td></tr>
+<tr class="todo"><td>Tài liệu đầy đủ</td><td><code>‹openapi.yaml›</code></td></tr>
+</tbody>
+</table>
+
+<h2>Nhóm endpoint</h2>
+
+<p class="todo">Group by resource; one row per group, not per endpoint. Cite the route file.</p>
+
+<table>
+<thead><tr><th>Nhóm</th><th>Endpoint tiêu biểu</th><th>Vai trò được gọi</th><th>Mã nguồn</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Điểm danh›</td><td><code>‹POST /api/v1/sessions/{id}/attendance›</code></td><td>‹Giáo viên›</td><td><code>‹src/routes/attendance.ts›</code></td></tr>
+</tbody>
+</table>
+
+<h2>Luồng gọi tiêu biểu</h2>
+
+<p class="todo">The request most partners or clients make, end to end. Every arrow is a real call found in code; put a %% path:line comment under arrows that carry logic.</p>
+
+<figure>
+<pre class="mermaid">
+sequenceDiagram
+  autonumber
+  actor U as ‹Người dùng›
+  participant W as ‹Web app›
+  participant A as ‹API›
+  participant D as ‹Cơ sở dữ liệu›
+  U-&gt;&gt;W: ‹thao tác trên màn hình›
+  W-&gt;&gt;A: POST /api/v1/‹tài nguyên›
+  A-&gt;&gt;A: kiểm tra token và quyền
+  A-&gt;&gt;D: ghi ‹bảng›
+  D--&gt;&gt;A: kết quả
+  A--&gt;&gt;W: 201 Created
+</pre>
+<figcaption class="todo">Caption: the call path and the step that can fail (authorization, validation, external call).</figcaption>
+</figure>
+
+<h2>Tích hợp bên ngoài</h2>
+
+<p class="todo">One row per external system. Credentials as variable NAMES with where the value lives, never values.</p>
+
+<table>
+<thead><tr><th>Hệ thống</th><th>Chiều</th><th>Giao thức</th><th>Thông tin xác thực</th><th>Xử lý khi lỗi</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Cổng tin nhắn›</td><td>‹Dự án gọi›</td><td>‹REST›</td><td><code>‹SMS_API_KEY›</code> trong <code>.env</code></td><td>‹Thử lại 3 lần, ghi log›</td></tr>
+</tbody>
+</table>
+
+<h2>Mã lỗi</h2>
+
+<p class="todo">Error codes a client must handle, from the error mapper.</p>
+
+<table>
+<thead><tr><th>Mã</th><th>Nghĩa</th><th>Client nên làm gì</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹409›</td><td>‹Dữ liệu đã bị người khác sửa›</td><td>‹Tải lại rồi thử lại›</td></tr>
+</tbody>
+</table>

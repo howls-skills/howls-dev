@@ -1,0 +1,66 @@
+<meta name="howl:status" content="empty">
+<!-- Readers: everyone, first. Answers: what the system is, who uses it, what it talks to, where to read next. Evidence, required figure and what never to write: references/wiki.md. -->
+<h1>Giới thiệu {{PROJECT}}</h1>
+
+<p class="todo">Summary (2–3 sentences a non-technical reader understands): what the system does, for whom, and its current stage. This paragraph becomes the summary on .howl/index.html.</p>
+
+<h2>Hệ thống giải quyết việc gì</h2>
+
+<p class="todo">State the business problem and the goals as measurable outcomes. Source: SRS summaries, README; the owner confirms goals the repo cannot show.</p>
+
+<table>
+<thead><tr><th>Mục tiêu</th><th>Đo bằng</th><th>Nguồn</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Giảm thời gian lập hóa đơn hằng tháng›</td><td>‹Từ 2 ngày xuống 2 giờ›</td><td>‹link: ../../ba/srs/slug.html›</td></tr>
+</tbody>
+</table>
+
+<h2>Ai dùng hệ thống</h2>
+
+<p class="todo">One row per user group (C4 person). Say what each group needs, not which screen it opens.</p>
+
+<table>
+<thead><tr><th>Nhóm người dùng</th><th>Cần gì</th><th>Truy cập bằng</th></tr></thead>
+<tbody>
+<tr class="todo"><td>‹Giáo viên›</td><td>‹Điểm danh, nhập điểm›</td><td>‹Web trên điện thoại›</td></tr>
+<tr class="todo"><td>‹Quản trị viên›</td><td>‹Quản lý tài khoản, cấu hình›</td><td>‹Web trên máy tính›</td></tr>
+</tbody>
+</table>
+
+<h2>Sơ đồ ngữ cảnh</h2>
+
+<p class="todo">C4 system context: the system as one box, people on the left, external systems on the right. Draw only actors and systems you can cite (config, API client, SRS). A verb on every arrow.</p>
+
+<figure>
+<pre class="mermaid">
+flowchart LR
+  U["‹Người dùng chính›"] --&gt;|"dùng qua trình duyệt"| S["{{PROJECT}}"]
+  A["‹Quản trị viên›"] --&gt;|"cấu hình, phân quyền"| S
+  S --&gt;|"gửi thông báo"| E1["‹Hệ thống ngoài 1›"]
+  S --&gt;|"đồng bộ dữ liệu"| E2["‹Hệ thống ngoài 2›"]
+</pre>
+<figcaption class="todo">Caption: what the diagram shows and the one thing to notice (for example which external system the business depends on).</figcaption>
+</figure>
+
+<h2>Phạm vi</h2>
+
+<p class="todo">Two short lists. Out of scope matters as much as in scope: it stops wrong expectations.</p>
+
+<ul>
+<li class="todo">Trong phạm vi: ‹…›</li>
+<li class="todo">Ngoài phạm vi: ‹…›</li>
+</ul>
+
+<h2>Đọc tiếp theo vai trò</h2>
+
+<p class="todo">Keep this table; drop a row whose page was removed from wiki.json.</p>
+
+<table>
+<thead><tr><th>Bạn là</th><th>Đọc trước</th></tr></thead>
+<tbody>
+<tr><td>Thành viên mới</td><td><a href="../guides/index.html">Cài đặt cho developer</a>, <a href="../code/index.html">Cấu trúc mã nguồn</a>, <a href="glossary.html">Thuật ngữ</a></td></tr>
+<tr><td>Người vận hành</td><td><a href="../operations/index.html">Môi trường</a>, <a href="../operations/runbook.html">Runbook</a>, <a href="../operations/monitoring.html">Giám sát</a></td></tr>
+<tr><td>Quản lý</td><td><a href="status.html">Hiện trạng hệ thống</a>, <a href="../planning/roadmap.html">Kế hoạch tiếp</a>, <a href="../planning/debt.html">Nợ kỹ thuật</a></td></tr>
+<tr><td>Đối tác</td><td><a href="partners.html">Đối tác</a>, <a href="../architecture/api.html">API và tích hợp</a>, <a href="team.html">Thành viên và liên hệ</a></td></tr>
+</tbody>
+</table>

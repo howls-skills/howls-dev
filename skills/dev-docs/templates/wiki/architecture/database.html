@@ -1,0 +1,63 @@
+<meta name="howl:status" content="empty">
+<!-- Readers: newcomer, operator, reviewer. Answers: which tables exist, how they relate, how the schema changes and which data is sensitive. Evidence, required figure and what never to write: references/wiki.md. -->
+<h1>Cơ sở dữ liệu</h1>
+
+<p class="todo">Summary: database engine and version, number of tables, the central entity, and where migrations live.</p>
+
+<h2>Sơ đồ ERD</h2>
+
+<p class="todo">Tables and relations from migrations or the ORM models, not from memory. Main entities only (≤ 15); split by domain when bigger. Table and column names exactly as in the schema; Vietnamese labels on relations.</p>
+
+<figure>
+<pre class="mermaid">
+erDiagram
+  users ||--o{ enrollments : "đăng ký"
+  classes ||--o{ enrollments : "có"
+  classes ||--o{ sessions : "gồm"
+  users {
+    bigint id PK
+    string email UK
+    string role
+  }
+  enrollments {
+    bigint user_id FK
+    bigint class_id FK
+  }
+</pre>
+<figcaption class="todo">Caption: the central entity and the relation readers get wrong most often.</figcaption>
+</figure>
+
+<h2>Bảng chính</h2>
+
+<p class="todo">One row per table of the diagram; meaning in business words.</p>
+
+<table>
+<thead><tr><th>Bảng</th><th>Ý nghĩa</th><th>Khóa chính, khóa ngoại</th><th>Tạo bởi migration</th></tr></thead>
+<tbody>
+<tr class="todo"><td><code>‹enrollments›</code></td><td>‹Học viên ghi danh vào lớp›</td><td>‹user_id → users, class_id → classes›</td><td><code>‹migrations/V3__enroll.sql›</code></td></tr>
+</tbody>
+</table>
+
+<h2>Thay đổi schema</h2>
+
+<p class="todo">Migration tool, folder, naming rule, the command to apply, and whether a migration may be edited after release.</p>
+
+<table>
+<thead><tr><th>Mục</th><th>Giá trị</th></tr></thead>
+<tbody>
+<tr class="todo"><td>Công cụ</td><td>‹…›</td></tr>
+<tr class="todo"><td>Thư mục</td><td><code>‹migrations/›</code></td></tr>
+<tr class="todo"><td>Lệnh chạy</td><td><code>‹…›</code></td></tr>
+</tbody>
+</table>
+
+<h2>Dữ liệu nhạy cảm</h2>
+
+<p class="todo">Columns holding personal or secret data and how they are protected. Column names only, never sample values.</p>
+
+<table>
+<thead><tr><th>Bảng.cột</th><th>Loại dữ liệu</th><th>Bảo vệ bằng</th></tr></thead>
+<tbody>
+<tr class="todo"><td><code>‹users.phone›</code></td><td>‹Số điện thoại›</td><td>‹Chỉ quản trị xem được›</td></tr>
+</tbody>
+</table>
